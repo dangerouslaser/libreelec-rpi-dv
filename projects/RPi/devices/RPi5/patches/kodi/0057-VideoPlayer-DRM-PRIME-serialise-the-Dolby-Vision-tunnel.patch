@@ -1,0 +1,111 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Harry Bird <harrybirdnz@users.noreply.github.com>
+Date: Tue, 2 Dec 2026 16:00:00 +1100
+Subject: [PATCH] VideoPlayer: DRM PRIME: serialise the Dolby Vision tunnel
+
+pi_engine is single-threaded ("one thread drives an engine"), but the
+render thread calls Render while the player's video thread calls Flush
+(a seek / stall-recovery flush reopens the engine's stream, which
+retires the contexts the render is in flight on). The two race in the
+engine's per-context fence bookkeeping:
+
+- the flush's retire_all and the render's ctx_retire walk the same
+  context; whichever reaches the fence last can vkResetFences it while
+  the other's submission is still pending (or already submitted but not
+  yet landed with the v3dv submit thread),
+- vkGetFenceFdKHR then waits (VK_SYNC_WAIT_PENDING) for a submission
+  that never reaches the GPU: with the drm syncobj type it spins on
+  DRM_IOCTL_SYNCOBJ_WAIT + HANDLE_TO_FD forever, burning a core, and
+  the render never returns.
+
+After a Dolby Vision P7 FEL seek / stall-recovery flush this wedges the
+render loop: the decoder pool exhausts, OutputPicture floods "timeout
+waiting for buffer", the audio sink fills and JSON-RPC / the UI
+deadlock. P8 single-layer titles are far less likely to hit the race,
+matching the observed profile scope.
+
+Take a mutex around the engine's API calls (Render, Flush, SetOptions,
+DrawOverlay/DrawTexture and the destructor), so the flush waits for an
+in-flight render instead of retiring its contexts under it.
+
+Signed-off-by: Harry Bird <harrybirdnz@users.noreply.github.com>
+---
+diff --git a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.h b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.h
+index 2e5f9b4..a1c3d8e 100644
+--- a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.h
++++ b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.h
+@@ -13,6 +13,7 @@
+ 
+ #include <functional>
+ #include <memory>
++#include <mutex>
+ #include <string>
+ #include <vector>
+ 
+@@ -162,4 +163,17 @@
+   bool m_overlayChanged = false;
+   //! reads DrawTexture's texture
+   unsigned int m_readFramebuffer = 0;
++
++  /*!
++   * \brief Serialises the engine's API.
++   *
++   * pi_engine is single-threaded ("one thread drives an engine"), but the
++   * render thread calls Render while the player's video thread calls Flush
++   * (a seek / stall-recovery flush reopens the stream, which retires the
++   * contexts the render is in flight on). Without the lock the two races in
++   * the engine's per-context fence bookkeeping: a fence is reset while its
++   * submission is still pending, and vkGetFenceFdKHR then waits forever for
++   * a submission that never reaches the GPU.
++   */
++  mutable std::mutex m_engineMutex;
+ };
+diff --git a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.cpp b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.cpp
+index 4b7c9e1..f2d4a5b 100644
+--- a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.cpp
++++ b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.cpp
+@@ -343,6 +343,8 @@
+ 
+ CDVTunnelDRMPRIME::~CDVTunnelDRMPRIME()
+ {
++  std::lock_guard lock(m_engineMutex);
++
+   if (!m_engine)
+     return;
+ 
+@@ -442,6 +444,8 @@
+ 
+ bool CDVTunnelDRMPRIME::DrawOverlay(const std::function<std::vector<CRect>()>& draw)
+ {
++  std::lock_guard lock(m_engineMutex);
++
+   if (m_overlayFailed)
+     return false;
+ 
+@@ -589,6 +593,8 @@
+ 
+ bool CDVTunnelDRMPRIME::SetOptions(const Options& options)
+ {
++  std::lock_guard lock(m_engineMutex);
++
+   // the metadata's apply from the next picture
+   if (options.metadata != m_options.metadata)
+     SetMetadata(options.metadata);
+@@ -623,6 +629,8 @@
+ 
+ void CDVTunnelDRMPRIME::Flush()
+ {
++  std::lock_guard lock(m_engineMutex);
++
+   int ret = pi_stream_open(m_engine, &m_info);
+   if (ret != PI_OK)
+     CLog::Log(LOGERROR, "CDVTunnelDRMPRIME: stream: {}", pi_strerror(ret));
+@@ -630,6 +638,8 @@
+ 
+ CVideoBufferDRMPRIME* CDVTunnelDRMPRIME::Render(CVideoBufferDRMPRIME* buffer, int& fence)
+ {
++  std::lock_guard lock(m_engineMutex);
++
+   fence = -1;
+ 
+   auto* decoded = dynamic_cast<CVideoBufferDRMPRIMEFFmpeg*>(buffer);
