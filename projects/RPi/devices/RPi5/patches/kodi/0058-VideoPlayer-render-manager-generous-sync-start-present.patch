@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Harry Bird <harrybirdnz@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 20:00:00 +1100
+Subject: [PATCH] VideoPlayer: render manager: give the sync-start forced
+ present a generous window
+
+While the video stream is starting (after a flush: a seek or a
+stall-recovery flush) the renderer is hidden and AddVideoPicture
+forces each picture's presentation so the queue drains and the pool
+does not fill. The wait for that forced present is 200 ms, but the
+app thread that presents can be busy with a long present - the
+Dolby Vision tunnel renders each picture on it - and miss the window.
+The frame then stays queued while the video is still hidden: the pool
+fills, OutputPicture blocks in WaitForBuffer forever, the sync never
+completes and the renderer is never shown again (the P7 FEL freeze).
+
+Give the forced present a 2 s window instead: the app thread gets
+through its present and drains the queue, the pool recovers and the
+sync completes.
+
+Signed-off-by: Harry Bird <harrybirdnz@users.noreply.github.com>
+---
+diff --git a/xbmc/cores/VideoPlayer/VideoRenderers/RenderManager.cpp b/xbmc/cores/VideoPlayer/VideoRenderers/RenderManager.cpp
+index a1b2c3d..e4f5a6b 100644
+--- a/xbmc/cores/VideoPlayer/VideoRenderers/RenderManager.cpp
++++ b/xbmc/cores/VideoPlayer/VideoRenderers/RenderManager.cpp
+@@ -960,6 +960,11 @@
+   if (wait)
+   {
+     m_forceNext = true;
++    // The app thread that presents can be busy with a long present (the
++    // Dolby Vision tunnel renders on it), so give the forced present a
++    // generous window: if it expires, the frame stays queued while the
++    // video is still hidden, the pool fills and OutputPicture deadlocks
++    // against the hidden renderer.
+-    XbmcThreads::EndTime<> endtime(200ms);
++    XbmcThreads::EndTime<> endtime(2000ms);
+     while (m_presentstep == PRESENT_READY)
+     {
