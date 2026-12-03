@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Harry Bird <harrybirdnz@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 23:30:00 +1100
+Subject: [PATCH] VideoPlayer: DRM PRIME: do not leak the overlay fence dup
+
+Render dups the overlay's sync_file for the engine on every render, but
+the engine only takes the fence together with the overlay: when nothing
+is composited that frame (m_overlayShown < 0 while the previous
+DrawOverlay's fence is still around) the dup is never consumed or
+closed. A sync_file leaks per render (~24/s for 24fps video), the fd
+table exhausts (16k of 16k), and from there every open fails with
+EMFILE: JSON-RPC drops, the sink breaks and the freeze never recovers.
+
+Only dup the fence when the engine will get the overlay with it, and
+drop the stale fence when a draw leaves nothing shown.
+
+Signed-off-by: Harry Bird <harrybirdnz@users.noreply.github.com>
+---
+--- a/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.cpp
++++ b/xbmc/cores/VideoPlayer/VideoRenderers/HwDecRender/DVTunnelDRMPRIME.cpp
+@@ -509,6 +509,11 @@
+   if (areas.empty())
+   {
+     m_overlayChanged |= m_overlayShown >= 0;
++    // nothing shown: the fence stays behind, and without the overlay the
++    // engine never takes a dup of it
++    if (m_overlayFence >= 0)
++      close(m_overlayFence);
++    m_overlayFence = -1;
+     m_overlayShown = -1;
+     return true;
+   }
+@@ -683,7 +688,9 @@
+   // the overlay's sync_file: each render takes one
+   auto overlayFence = [this] { return m_overlayFence >= 0 ? dup(m_overlayFence) : -1; };
+ 
+-  frame.overlay_fd = overlayFence();
++  // the engine only takes the fence with the overlay: a dup without it is
++  // never consumed and would leak a sync_file per render
++  frame.overlay_fd = frame.overlay ? overlayFence() : -1;
+   int ret = pi_render(m_engine, &frame, output->m_output, &fence);
+   if (ret == PI_E_UNSUPPORTED_PLAN && el && !frame.el)
+   {
+@@ -692,7 +699,7 @@
+       CLog::Log(LOGWARNING, "CDVTunnelDRMPRIME: full enhancement layer: rendered with it");
+     m_warnedEnhancementLayer = true;
+     frame.el = el;
+-    frame.overlay_fd = overlayFence();
++    frame.overlay_fd = frame.overlay ? overlayFence() : -1;
+     ret = pi_render(m_engine, &frame, output->m_output, &fence);
+   }
+   if (ret != PI_OK)
