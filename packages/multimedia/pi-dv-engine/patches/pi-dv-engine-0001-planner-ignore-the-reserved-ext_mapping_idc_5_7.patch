@@ -1,0 +1,34 @@
+From: MegaNexusMediaPlayer
+Subject: [PATCH] planner: ignore the reserved ext_mapping_idc_5_7
+
+Streaming Dolby Vision encodes (profile 5 and 8.1 WEB-DL) carry
+el_bit_depth_minus8 = (7 << 13) | 2: ext_mapping_idc_5_7 = 7, which FFmpeg's
+AVDOVIRpuDataHeader documents as reserved. The planner refused every such
+frame (DV_UNSUPPORTED, dv_ffmpeg_metadata.c and single_reshape_ffmpeg.c), so
+the picture stayed black. ext_mapping_idc_0_4 (the extended base layer
+inverse mapping) is still refused.
+
+diff -ru a/engine/planner/dv_ffmpeg_metadata.c b/engine/planner/dv_ffmpeg_metadata.c
+--- a/engine/planner/dv_ffmpeg_metadata.c	2026-12-11 18:53:58.497256434 +0100
++++ b/engine/planner/dv_ffmpeg_metadata.c	2026-12-11 18:53:58.540895369 +0100
+@@ -111,7 +111,7 @@
+        (header.el_bit_depth!=10&&!(single&&sample_depth==8&&header.el_bit_depth==8))||
+        header.vdr_bit_depth!=12||header.disable_residual_flag>1||
+        header.el_spatial_resampling_filter_flag>1||header.bl_video_full_range_flag>1||
+-       header.chroma_resampling_explicit_filter_flag||header.ext_mapping_idc_0_4||header.ext_mapping_idc_5_7||
++       header.chroma_resampling_explicit_filter_flag||header.ext_mapping_idc_0_4||
+        mapping.mapping_color_space||mapping.mapping_chroma_format_idc||
+        color.signal_bit_depth!=12||(color.signal_color_space!=0&&(!source_transport||color.signal_color_space!=2))||color.signal_chroma_format!=0||
+        color.signal_full_range_flag!=1||color.signal_eotf!=65535||color.signal_eotf_param0||
+diff -ru a/engine/planner/single_reshape_ffmpeg.c b/engine/planner/single_reshape_ffmpeg.c
+--- a/engine/planner/single_reshape_ffmpeg.c	2026-12-11 18:53:58.497653330 +0100
++++ b/engine/planner/single_reshape_ffmpeg.c	2026-12-11 18:53:58.540932729 +0100
+@@ -13,7 +13,7 @@
+     AVDOVIRpuDataHeader h;AVDOVIDataMapping mapping;const unsigned char *raw=data;
+     memcpy(&h,raw+metadata.header_offset,sizeof(h));memcpy(&mapping,raw+metadata.mapping_offset,sizeof(mapping));
+     if(h.coef_data_type||h.coef_log2_denom>32||h.bl_bit_depth<8||h.bl_bit_depth>12||
+-       h.vdr_bit_depth!=12||!dv_metadata_no_residual(&h,&mapping)||h.ext_mapping_idc_0_4||h.ext_mapping_idc_5_7||
++       h.vdr_bit_depth!=12||!dv_metadata_no_residual(&h,&mapping)||h.ext_mapping_idc_0_4||
+        mapping.mapping_color_space||mapping.mapping_chroma_format_idc)return -1;
+     dv_single_reshape result={0};result.base_depth=h.bl_bit_depth;result.denominator=h.coef_log2_denom;
+     unsigned maximum=(1u<<result.base_depth)-1;
