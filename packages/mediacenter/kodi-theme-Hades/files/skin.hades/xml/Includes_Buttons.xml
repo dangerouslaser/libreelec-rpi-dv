@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="OSDButton">
+		<textureradioonfocus colordiffuse="on_focus">$PARAM[texture]</textureradioonfocus>
+		<textureradioonnofocus>$PARAM[texture]</textureradioonnofocus>
+		<textureradioofffocus colordiffuse="on_focus">$PARAM[texture]</textureradioofffocus>
+		<textureradiooffnofocus>$PARAM[texture]</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="disabled">$PARAM[texture]</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="disabled">$PARAM[texture]</textureradiooffdisabled>
+		<texturefocus colordiffuse="focus">hades/circle.png</texturefocus>
+		<width>76</width>
+		<animation center="38,38" effect="zoom" end="100" reversible="false" start="95" time="480" tween="back">Focus</animation>
+		<height>76</height>
+		<radiowidth>40</radiowidth>
+		<radioheight>40</radioheight>
+		<font></font>
+		<texturenofocus />
+		<radioposx>18</radioposx>
+		<radioposy>18</radioposy>
+	</include>
+	<include name="InfoViewerButton">
+		<param name="onclick_condition">false</param>
+		<param name="onclick">noop</param>
+		<param name="altclick_condition">false</param>
+		<param name="altclick">noop</param>
+		<definition>
+			<control type="togglebutton" id="$PARAM[control_id]">
+				<width>1316</width>
+				<height>56</height>
+				<textoffsetx>22</textoffsetx>
+				<aligny>center</aligny>
+				<font>HadesMeta</font>
+				<textcolor>white</textcolor>
+				<focusedcolor>on_focus</focusedcolor>
+				<texturefocus border="22" colordiffuse="focus">hades/r22.png</texturefocus>
+				<alttexturefocus border="22" colordiffuse="focus">hades/r22.png</alttexturefocus>
+				<texturenofocus />
+				<alttexturenofocus />
+				<onclick>noop</onclick>
+				<onclick condition="$PARAM[onclick_condition]">$PARAM[onclick]</onclick>
+				<altclick>noop</altclick>
+				<altclick condition="$PARAM[altclick_condition]">$PARAM[altclick]</altclick>
+				<onback>ClearProperty(InfoViewer_Visible,Home)</onback>
+				<onback>5000</onback>
+				<label>$PARAM[label]</label>
+				<altlabel>$PARAM[altlabel]</altlabel>
+				<usealttexture>Control.HasFocus($PARAM[control_id])</usealttexture>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="IconButton">
+		<param name="height">120</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[control_id]">
+				<width>120</width>
+				<height>$PARAM[height]</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>$PARAM[onclick_2]</onclick>
+				<font></font>
+				<label>$PARAM[label]</label>
+				<texturefocus colordiffuse="focus">hades/round.png</texturefocus>
+				<texturenofocus />
+				<radioposx>40</radioposx>
+				<radioposy>0</radioposy>
+				<radiowidth>40</radiowidth>
+				<radioheight>40</radioheight>
+				<textureradioonfocus colordiffuse="on_focus">$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="grey">$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="on_focus">$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="grey">$PARAM[icon]</textureradiooffnofocus>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+</includes>

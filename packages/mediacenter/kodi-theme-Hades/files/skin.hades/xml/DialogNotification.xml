@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<depth>DepthMax</depth>
+			<include>OpenClose_Right</include>
+			<!-- Hades: inside the picture of a scope film (Includes_Animations.xml) -->
+			<include>HadesOsdInsetDown</include>
+			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<!-- the clock of a list is lower than that of Home -->
+			<animation effect="slide" end="0,20" time="0" condition="!Window.IsActive(home) + !Window.IsActive(fullscreenvideo)">Conditional</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>720</width>
+				<height>152</height>
+				<texture border="34">hades/sheet.png</texture>
+			</control>
+			<control type="image" id="400">
+				<description>avatar</description>
+				<left>28</left>
+				<top>28</top>
+				<width>96</width>
+				<height>96</height>
+				<aspectratio>keep</aspectratio>
+				<visible>!String.StartsWith(Control.GetLabel(400),DefaultIcon)</visible>
+			</control>
+			<control type="image">
+				<left>44</left>
+				<top>44</top>
+				<width>64</width>
+				<height>64</height>
+				<texture colordiffuse="focus">hades/notice-info.png</texture>
+				<visible>String.StartsWith(Control.GetLabel(400),DefaultIconInfo)</visible>
+			</control>
+			<control type="image">
+				<left>44</left>
+				<top>44</top>
+				<width>64</width>
+				<height>64</height>
+				<texture colordiffuse="FFF2A23C">hades/notice-warning.png</texture>
+				<visible>String.StartsWith(Control.GetLabel(400),DefaultIconWarning)</visible>
+			</control>
+			<control type="image">
+				<left>44</left>
+				<top>44</top>
+				<width>64</width>
+				<height>64</height>
+				<texture colordiffuse="FFCE4421">hades/notice-error.png</texture>
+				<visible>String.StartsWith(Control.GetLabel(400),DefaultIconError)</visible>
+			</control>
+			<control type="fadelabel" id="401">
+				<description>Line 1 Label</description>
+				<aligny>center</aligny>
+				<scrollout>false</scrollout>
+				<pauseatend>2000</pauseatend>
+				<left>150</left>
+				<top>10</top>
+				<width>538</width>
+				<height>50</height>
+				<font>HadesAction</font>
+				<textcolor>white</textcolor>
+			</control>
+			<control type="textbox" id="402">
+				<description>Line 2 Label</description>
+				<align>left</align>
+				<aligny>center</aligny>
+				<left>150</left>
+				<top>58</top>
+				<width>538</width>
+				<height>86</height>
+				<font>HadesMeta</font>
+				<textcolor>silver</textcolor>
+				<wholelines>true</wholelines>
+				<autoscroll delay="2500" time="1200" repeat="4000">true</autoscroll>
+			</control>
+			<right>58</right>
+			<top>104</top>
+			<width>720</width>
+			<height>152</height>
+		</control>
+	</controls>
+</window>

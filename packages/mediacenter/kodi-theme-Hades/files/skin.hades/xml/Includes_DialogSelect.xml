@@ -1,0 +1,2982 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Hades: the choices of a track open next to their button in the player, as high as they need -->
+	<variable name="HadesPickPageVar">
+		<value condition="Control.IsVisible(3) + Integer.IsGreater(Container(3).NumPages,1)">$INFO[Container(3).CurrentPage] / $INFO[Container(3).NumPages]</value>
+		<value condition="Control.IsVisible(6) + Integer.IsGreater(Container(6).NumPages,1)">$INFO[Container(6).CurrentPage] / $INFO[Container(6).NumPages]</value>
+	</variable>
+	<include name="HadesPickAction">
+		<param name="id" />
+		<param name="label" />
+		<param name="action" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width min="180" max="430">auto</width>
+				<height>64</height>
+				<label>$PARAM[label]</label>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>30</textoffsetx>
+				<font>HadesMeta</font>
+				<textcolor>white</textcolor>
+				<focusedcolor>on_focus</focusedcolor>
+				<texturefocus border="32" colordiffuse="focus">hades/r37.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="rest">hades/r37.png</texturenofocus>
+				<onclick condition="!String.IsEmpty($PARAM[action])">Close</onclick>
+				<onclick>$PARAM[action]</onclick>
+			</control>
+		</definition>
+	</include>
+	<include name="DefaultDialogSelectLayout">
+		<control type="image">
+			<texture colordiffuse="80FFFFFF">colors/black.png</texture>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+		</control>
+		<control type="button">
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1500</width>
+			<height>886</height>
+			<animation effect="slide" end="0,228" time="0" condition="Control.IsVisible(3) + Integer.IsLessOrEqual(Container(3).NumItems,4)">Conditional</animation>
+			<animation effect="slide" end="0,190" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
+			<animation effect="slide" end="0,152" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
+			<animation effect="slide" end="0,114" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
+			<animation effect="slide" end="0,76" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,8)">Conditional</animation>
+			<animation effect="slide" end="0,38" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,9)">Conditional</animation>
+			<animation effect="slide" end="0,197" time="0" condition="Control.IsVisible(6) + Integer.IsLessOrEqual(Container(6).NumItems,3)">Conditional</animation>
+			<animation effect="slide" end="0,136" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)">Conditional</animation>
+			<animation effect="slide" end="0,75" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)">Conditional</animation>
+			<animation effect="slide" end="0,14" time="0" condition="Control.IsVisible(6) + Integer.IsGreaterOrEqual(Container(6).NumItems,6)">Conditional</animation>
+			<control type="group">
+				<width>1500</width>
+				<height>430</height>
+				<visible>Control.IsVisible(3) + Integer.IsLessOrEqual(Container(3).NumItems,4)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>506</height>
+				<visible>Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>582</height>
+				<visible>Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>658</height>
+				<visible>Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,7)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>734</height>
+				<visible>Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,8)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>810</height>
+				<visible>Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,9)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>886</height>
+				<visible>Control.IsVisible(3) + Integer.IsGreaterOrEqual(Container(3).NumItems,10)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>492</height>
+				<visible>Control.IsVisible(6) + Integer.IsLessOrEqual(Container(6).NumItems,3)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>614</height>
+				<visible>Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>736</height>
+				<visible>Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>1500</width>
+				<height>858</height>
+				<visible>Control.IsVisible(6) + Integer.IsGreaterOrEqual(Container(6).NumItems,6)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="label" id="1">
+				<left>50</left>
+				<top>18</top>
+				<width>1100</width>
+				<height>68</height>
+				<aligny>center</aligny>
+				<font>HadesHeading</font>
+				<label />
+				<scroll>true</scroll>
+			</control>
+			<control type="label">
+				<left>1168</left>
+				<top>32</top>
+				<width>200</width>
+				<height>40</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>HadesKicker</font>
+				<textcolor>grey</textcolor>
+				<label>$VAR[HadesPickPageVar]</label>
+			</control>
+			<include>HadesDismiss</include>
+			<control type="list" id="3">
+				<left>26</left>
+				<top>98</top>
+				<width>1100</width>
+				<height>760</height>
+				<onup>3</onup>
+				<ondown>3</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="1100" height="76">
+					<control type="image">
+						<left>1038</left>
+						<top>22</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>20</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>20</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>932</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>984</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1100" height="76">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1100</width>
+						<height>76</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1100</width>
+						<height>76</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>1038</left>
+						<top>22</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>20</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>20</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>932</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>984</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>1038</left>
+						<top>22</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>20</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>20</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>932</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>984</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<!-- (never seen: the font and the width of what a row of the list below says under its name, for Kodi to measure it) -->
+			<control type="label" id="9">
+				<width>882</width>
+				<height>37</height>
+				<font>HadesKicker</font>
+				<visible>false</visible>
+			</control>
+			<control type="list" id="6">
+				<left>26</left>
+				<top>98</top>
+				<width>1100</width>
+				<height>732</height>
+				<onup>6</onup>
+				<ondown>6</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="1100" height="122">
+					<control type="image">
+						<left>14</left>
+						<top>10</top>
+						<width>96</width>
+						<height>102</height>
+						<texture>$VAR[InfoWallThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="gamecontroller">
+						<left>14</left>
+						<top>10</top>
+						<width>96</width>
+						<height>102</height>
+						<texture>$INFO[ListItem.Art(icon)]</texture>
+						<peripherallocation>$INFO[ListItem.FilenameAndPath]</peripherallocation>
+						<controllerdiffuse>white</controllerdiffuse>
+						<visible>String.StartsWith(ListItem.FilenameAndPath,peripherals://)</visible>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>29</top>
+						<width>64</width>
+						<height>64</height>
+						<texture>hades/timer.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>29</top>
+						<width>64</width>
+						<height>64</height>
+						<texture>hades/bell.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>132</left>
+						<top>5</top>
+						<width>882</width>
+						<height>40</height>
+						<animation effect="slide" end="0,17" time="0" condition="ListItem.Property(hades.oneline)">Conditional</animation>
+						<animation effect="slide" end="0,19" time="0" condition="String.IsEmpty(ListItem.Label2)">Conditional</animation>
+						<animation effect="slide" end="-104,0" time="0" condition="String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + !String.StartsWith(ListItem.FilenameAndPath,peripherals://)">Conditional</animation>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="textbox">
+						<left>132</left>
+						<top>44</top>
+						<width>882</width>
+						<height>74</height>
+						<animation effect="slide" end="0,17" time="0" condition="ListItem.Property(hades.oneline)">Conditional</animation>
+						<animation effect="slide" end="-104,0" time="0" condition="String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + !String.StartsWith(ListItem.FilenameAndPath,peripherals://)">Conditional</animation>
+						<wholelines>true</wholelines>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+					<control type="image">
+						<left>1038</left>
+						<top>45</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1100" height="122">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1100</width>
+						<height>122</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1100</width>
+						<height>122</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>10</top>
+						<width>96</width>
+						<height>102</height>
+						<texture>$VAR[InfoWallThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>![$EXP[hades_no_art] + Control.HasFocus(6)]</visible>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>10</top>
+						<width>96</width>
+						<height>102</height>
+						<texture colordiffuse="on_focus">$VAR[InfoWallThumbVar]</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>$EXP[hades_no_art] + Control.HasFocus(6)</visible>
+					</control>
+					<control type="gamecontroller">
+						<left>14</left>
+						<top>10</top>
+						<width>96</width>
+						<height>102</height>
+						<texture>$INFO[ListItem.Art(icon)]</texture>
+						<peripherallocation>$INFO[ListItem.FilenameAndPath]</peripherallocation>
+						<controllerdiffuse>white</controllerdiffuse>
+						<visible>String.StartsWith(ListItem.FilenameAndPath,peripherals://)</visible>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>29</top>
+						<width>64</width>
+						<height>64</height>
+						<texture colordiffuse="on_focus">hades/timer.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>29</top>
+						<width>64</width>
+						<height>64</height>
+						<texture colordiffuse="on_focus">hades/bell.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>132</left>
+						<top>5</top>
+						<width>882</width>
+						<height>40</height>
+						<animation effect="slide" end="0,17" time="0" condition="ListItem.Property(hades.oneline)">Conditional</animation>
+						<animation effect="slide" end="0,19" time="0" condition="String.IsEmpty(ListItem.Label2)">Conditional</animation>
+						<animation effect="slide" end="-104,0" time="0" condition="String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + !String.StartsWith(ListItem.FilenameAndPath,peripherals://)">Conditional</animation>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="textbox">
+						<left>132</left>
+						<top>44</top>
+						<width>882</width>
+						<height>74</height>
+						<animation effect="slide" end="0,17" time="0" condition="ListItem.Property(hades.oneline)">Conditional</animation>
+						<animation effect="slide" end="-104,0" time="0" condition="String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + !String.StartsWith(ListItem.FilenameAndPath,peripherals://)">Conditional</animation>
+						<wholelines>true</wholelines>
+						<font>HadesKicker</font>
+						<textcolor>on_focus_soft</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<autoscroll time="2800" delay="4500" repeat="6000">true</autoscroll>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>1038</left>
+						<top>45</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>29</top>
+						<width>64</width>
+						<height>64</height>
+						<texture>hades/timer.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>29</top>
+						<width>64</width>
+						<height>64</height>
+						<texture>hades/bell.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>132</left>
+						<top>5</top>
+						<width>882</width>
+						<height>40</height>
+						<animation effect="slide" end="0,17" time="0" condition="ListItem.Property(hades.oneline)">Conditional</animation>
+						<animation effect="slide" end="0,19" time="0" condition="String.IsEmpty(ListItem.Label2)">Conditional</animation>
+						<animation effect="slide" end="-104,0" time="0" condition="String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + !String.StartsWith(ListItem.FilenameAndPath,peripherals://)">Conditional</animation>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="textbox">
+						<left>132</left>
+						<top>44</top>
+						<width>882</width>
+						<height>74</height>
+						<animation effect="slide" end="0,17" time="0" condition="ListItem.Property(hades.oneline)">Conditional</animation>
+						<animation effect="slide" end="-104,0" time="0" condition="String.IsEmpty(ListItem.Icon) + !ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer) + !String.StartsWith(ListItem.FilenameAndPath,peripherals://)">Conditional</animation>
+						<wholelines>true</wholelines>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<autoscroll time="2800" delay="4500" repeat="6000">true</autoscroll>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>1038</left>
+						<top>45</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<left>1134</left>
+				<top>106</top>
+				<width>8</width>
+				<height>740</height>
+				<visible>Integer.IsGreater(Container(3).NumPages,1) | Integer.IsGreater(Container(6).NumPages,1)</visible>
+				<onleft condition="Control.IsVisible(3)">3</onleft>
+				<onleft condition="Control.IsVisible(6)">6</onleft>
+				<onright>9001</onright>
+				<orientation>vertical</orientation>
+				<showonepage>false</showonepage>
+				<texturesliderbackground border="4" colordiffuse="rest">hades/bar.png</texturesliderbackground>
+				<texturesliderbar border="4" colordiffuse="A4C6C9D0">hades/bar.png</texturesliderbar>
+				<texturesliderbarfocus border="4" colordiffuse="focus">hades/bar.png</texturesliderbarfocus>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>1168</left>
+				<top>98</top>
+				<width>304</width>
+				<height>270</height>
+				<itemgap>14</itemgap>
+				<onleft>61</onleft>
+				<onright condition="Control.IsVisible(3)">3</onright>
+				<onright condition="Control.IsVisible(6)">6</onright>
+				<include content="HadesDialogAction">
+					<param name="id" value="5" />
+					<param name="label" value="" />
+					<param name="width">304</param>
+					<param name="height">76</param>
+				</include>
+				<include content="HadesDialogAction">
+					<param name="id" value="8" />
+					<param name="label" value="" />
+					<param name="width">304</param>
+					<param name="height">76</param>
+				</include>
+				<include content="HadesDialogAction">
+					<param name="id" value="7" />
+					<param name="label" value="$LOCALIZE[222]" />
+					<param name="width">304</param>
+					<param name="height">76</param>
+				</include>
+			</control>
+		</control>
+	</include>
+	<include name="VideoDialogSelectVideoLayout">
+		<control type="image">
+			<texture colordiffuse="40FFFFFF">colors/black.png</texture>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+		</control>
+		<control type="button">
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<left>1004</left>
+			<top>396</top>
+			<width>820</width>
+			<height>480</height>
+			<animation effect="slide" end="0,164" time="0" condition="Integer.IsLessOrEqual(Container(6).NumItems,1)">Conditional</animation>
+			<animation effect="slide" end="0,84" time="0" condition="Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+			<animation effect="slide" end="0,4" time="0" condition="Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+			<animation effect="slide" end="0,-76" time="0" condition="Integer.IsGreaterOrEqual(Container(6).NumItems,4)">Conditional</animation>
+			<control type="group">
+				<width>820</width>
+				<height>240</height>
+				<visible>Integer.IsLessOrEqual(Container(6).NumItems,1)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>320</height>
+				<visible>Integer.IsEqual(Container(6).NumItems,2)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>400</height>
+				<visible>Integer.IsEqual(Container(6).NumItems,3)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>480</height>
+				<visible>Integer.IsGreaterOrEqual(Container(6).NumItems,4)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="label" id="1">
+				<left>46</left>
+				<top>16</top>
+				<width>560</width>
+				<height>44</height>
+				<aligny>center</aligny>
+				<font>HadesMeta</font>
+				<textcolor>grey</textcolor>
+				<label />
+			</control>
+			<control type="label">
+				<left>620</left>
+				<top>18</top>
+				<width>160</width>
+				<height>40</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>HadesKicker</font>
+				<textcolor>grey</textcolor>
+				<label>$VAR[HadesPickPageVar]</label>
+			</control>
+			<control type="list" id="3">
+				<left>20</left>
+				<top>66</top>
+				<width>780</width>
+				<height>320</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="780" height="80">
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="780" height="80">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="list" id="6">
+				<left>20</left>
+				<top>66</top>
+				<width>780</width>
+				<height>320</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="780" height="80">
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$MAP[DefaultCodecMap, ListItem.Property(stream.codec)]$MAP[DefaultHdrMap, ListItem.Property(stream.hdrtype), | ]$INFO[ListItem.Property(stream.resolution), | ]$VAR[StreamBitrateVar, | , kbps]$INFO[ListItem.Property(stream.fps), | , fps]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>false</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$MAP[DefaultCodecMap, ListItem.Property(stream.codec)]$MAP[DefaultHdrMap, ListItem.Property(stream.hdrtype), | ]$INFO[ListItem.Property(stream.resolution), | ]$VAR[StreamBitrateVar, | , kbps]$INFO[ListItem.Property(stream.fps), | , fps]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>false</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<selectedcolor>silver</selectedcolor>
+						<label>$INFO[ListItem.Property(stream.description),, ]$INFO[ListItem.Property(stream.language),(,)]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="780" height="80">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$MAP[DefaultCodecMap, ListItem.Property(stream.codec)]$MAP[DefaultHdrMap, ListItem.Property(stream.hdrtype), | ]$INFO[ListItem.Property(stream.resolution), | ]$VAR[StreamBitrateVar, | , kbps]$INFO[ListItem.Property(stream.fps), | , fps]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$MAP[DefaultCodecMap, ListItem.Property(stream.codec)]$MAP[DefaultHdrMap, ListItem.Property(stream.hdrtype), | ]$INFO[ListItem.Property(stream.resolution), | ]$VAR[StreamBitrateVar, | , kbps]$INFO[ListItem.Property(stream.fps), | , fps]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>on_focus_soft</textcolor>
+						<selectedcolor>on_focus_soft</selectedcolor>
+						<label>$INFO[ListItem.Property(stream.description),, ]$INFO[ListItem.Property(stream.language),(,)]</label>
+						<scroll>focus</scroll>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$MAP[DefaultCodecMap, ListItem.Property(stream.codec)]$MAP[DefaultHdrMap, ListItem.Property(stream.hdrtype), | ]$INFO[ListItem.Property(stream.resolution), | ]$VAR[StreamBitrateVar, | , kbps]$INFO[ListItem.Property(stream.fps), | , fps]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$MAP[DefaultCodecMap, ListItem.Property(stream.codec)]$MAP[DefaultHdrMap, ListItem.Property(stream.hdrtype), | ]$INFO[ListItem.Property(stream.resolution), | ]$VAR[StreamBitrateVar, | , kbps]$INFO[ListItem.Property(stream.fps), | , fps]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<selectedcolor>silver</selectedcolor>
+						<label>$INFO[ListItem.Property(stream.description),, ]$INFO[ListItem.Property(stream.language),(,)]</label>
+						<scroll>focus</scroll>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<left>806</left>
+				<top>70</top>
+				<width>8</width>
+				<height>312</height>
+				<onleft condition="Control.IsVisible(3)">3</onleft>
+				<onleft condition="Control.IsVisible(6)">6</onleft>
+				<onright>9001</onright>
+				<orientation>vertical</orientation>
+				<showonepage>false</showonepage>
+				<texturesliderbackground border="4" colordiffuse="rest">hades/bar.png</texturesliderbackground>
+				<texturesliderbar border="4" colordiffuse="A4C6C9D0">hades/bar.png</texturesliderbar>
+				<texturesliderbarfocus border="4" colordiffuse="focus">hades/bar.png</texturesliderbarfocus>
+			</control>
+			<control type="group">
+				<top>146</top>
+				<height>94</height>
+				<animation effect="slide" end="0,80" time="0" condition="Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+				<animation effect="slide" end="0,160" time="0" condition="Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+				<animation effect="slide" end="0,240" time="0" condition="Integer.IsGreaterOrEqual(Container(6).NumItems,4)">Conditional</animation>
+				<control type="grouplist" id="9001">
+					<left>20</left>
+					<top>12</top>
+					<width>780</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<itemgap>12</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<onup condition="Control.IsVisible(3)">3</onup>
+					<onup condition="Control.IsVisible(6)">6</onup>
+					<ondown condition="Control.IsVisible(3)">3</ondown>
+					<ondown condition="Control.IsVisible(6)">6</ondown>
+					<onleft>61</onleft>
+					<onright condition="Control.IsVisible(3)">3</onright>
+					<onright condition="Control.IsVisible(6)">6</onright>
+					<include content="HadesPickAction">
+						<param name="id" value="62" />
+						<param name="label" value="$LOCALIZE[13395]" />
+						<param name="action" value="ActivateWindow(osdvideosettings)" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="7" />
+						<param name="label" value="$LOCALIZE[222]" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="5" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="8" />
+					</include>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="VideoDialogSelectAudioLayout">
+		<control type="image">
+			<texture colordiffuse="40FFFFFF">colors/black.png</texture>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+		</control>
+		<control type="button">
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<left>1004</left>
+			<top>396</top>
+			<width>820</width>
+			<height>480</height>
+			<animation effect="slide" end="0,164" time="0" condition="Integer.IsLessOrEqual(Container(6).NumItems,1)">Conditional</animation>
+			<animation effect="slide" end="0,84" time="0" condition="Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+			<animation effect="slide" end="0,4" time="0" condition="Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+			<animation effect="slide" end="0,-76" time="0" condition="Integer.IsGreaterOrEqual(Container(6).NumItems,4)">Conditional</animation>
+			<control type="group">
+				<width>820</width>
+				<height>240</height>
+				<visible>Integer.IsLessOrEqual(Container(6).NumItems,1)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>320</height>
+				<visible>Integer.IsEqual(Container(6).NumItems,2)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>400</height>
+				<visible>Integer.IsEqual(Container(6).NumItems,3)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>480</height>
+				<visible>Integer.IsGreaterOrEqual(Container(6).NumItems,4)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="label" id="1">
+				<left>46</left>
+				<top>16</top>
+				<width>560</width>
+				<height>44</height>
+				<aligny>center</aligny>
+				<font>HadesMeta</font>
+				<textcolor>grey</textcolor>
+				<label />
+			</control>
+			<control type="label">
+				<left>620</left>
+				<top>18</top>
+				<width>160</width>
+				<height>40</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>HadesKicker</font>
+				<textcolor>grey</textcolor>
+				<label>$VAR[HadesPickPageVar]</label>
+			</control>
+			<control type="list" id="3">
+				<left>20</left>
+				<top>66</top>
+				<width>780</width>
+				<height>320</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="780" height="80">
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="780" height="80">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="list" id="6">
+				<left>20</left>
+				<top>66</top>
+				<width>780</width>
+				<height>320</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="780" height="80">
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>false</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>false</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<selectedcolor>silver</selectedcolor>
+						<label>$MAP[DefaultAltAudioMap, ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.channels), ]$INFO[ListItem.Property(stream.description), | ]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="780" height="80">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>on_focus_soft</textcolor>
+						<selectedcolor>on_focus_soft</selectedcolor>
+						<label>$MAP[DefaultAltAudioMap, ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.channels), ]$INFO[ListItem.Property(stream.description), | ]</label>
+						<scroll>focus</scroll>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<selectedcolor>silver</selectedcolor>
+						<label>$MAP[DefaultAltAudioMap, ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.channels), ]$INFO[ListItem.Property(stream.description), | ]</label>
+						<scroll>focus</scroll>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<left>806</left>
+				<top>70</top>
+				<width>8</width>
+				<height>312</height>
+				<onleft condition="Control.IsVisible(3)">3</onleft>
+				<onleft condition="Control.IsVisible(6)">6</onleft>
+				<onright>9001</onright>
+				<orientation>vertical</orientation>
+				<showonepage>false</showonepage>
+				<texturesliderbackground border="4" colordiffuse="rest">hades/bar.png</texturesliderbackground>
+				<texturesliderbar border="4" colordiffuse="A4C6C9D0">hades/bar.png</texturesliderbar>
+				<texturesliderbarfocus border="4" colordiffuse="focus">hades/bar.png</texturesliderbarfocus>
+			</control>
+			<control type="group">
+				<top>146</top>
+				<height>94</height>
+				<animation effect="slide" end="0,80" time="0" condition="Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+				<animation effect="slide" end="0,160" time="0" condition="Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+				<animation effect="slide" end="0,240" time="0" condition="Integer.IsGreaterOrEqual(Container(6).NumItems,4)">Conditional</animation>
+				<control type="grouplist" id="9001">
+					<left>20</left>
+					<top>12</top>
+					<width>780</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<itemgap>12</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<onup condition="Control.IsVisible(3)">3</onup>
+					<onup condition="Control.IsVisible(6)">6</onup>
+					<ondown condition="Control.IsVisible(3)">3</ondown>
+					<ondown condition="Control.IsVisible(6)">6</ondown>
+					<onleft>61</onleft>
+					<onright condition="Control.IsVisible(3)">3</onright>
+					<onright condition="Control.IsVisible(6)">6</onright>
+					<include content="HadesPickAction">
+						<param name="id" value="62" />
+						<param name="label" value="$LOCALIZE[13396]" />
+						<param name="action" value="ActivateWindow(osdaudiosettings)" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="7" />
+						<param name="label" value="$LOCALIZE[222]" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="5" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="8" />
+					</include>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="VideoDialogSelectSubtitleLayout">
+		<control type="image">
+			<texture colordiffuse="40FFFFFF">colors/black.png</texture>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+		</control>
+		<control type="button">
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<left>1004</left>
+			<top>396</top>
+			<width>820</width>
+			<height>480</height>
+			<animation effect="slide" end="0,164" time="0" condition="Integer.IsLessOrEqual(Container(6).NumItems,1)">Conditional</animation>
+			<animation effect="slide" end="0,84" time="0" condition="Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+			<animation effect="slide" end="0,4" time="0" condition="Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+			<animation effect="slide" end="0,-76" time="0" condition="Integer.IsGreaterOrEqual(Container(6).NumItems,4)">Conditional</animation>
+			<control type="group">
+				<width>820</width>
+				<height>240</height>
+				<visible>Integer.IsLessOrEqual(Container(6).NumItems,1)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>320</height>
+				<visible>Integer.IsEqual(Container(6).NumItems,2)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>400</height>
+				<visible>Integer.IsEqual(Container(6).NumItems,3)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="group">
+				<width>820</width>
+				<height>480</height>
+				<visible>Integer.IsGreaterOrEqual(Container(6).NumItems,4)</visible>
+				<include>HadesShadow</include>
+				<control type="image">
+					<texture border="34">hades/sheet.png</texture>
+				</control>
+				<control type="button">
+					<texturefocus />
+					<texturenofocus />
+					<onclick>noop</onclick>
+				</control>
+			</control>
+			<control type="label" id="1">
+				<left>46</left>
+				<top>16</top>
+				<width>560</width>
+				<height>44</height>
+				<aligny>center</aligny>
+				<font>HadesMeta</font>
+				<textcolor>grey</textcolor>
+				<label />
+			</control>
+			<control type="label">
+				<left>620</left>
+				<top>18</top>
+				<width>160</width>
+				<height>40</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>HadesKicker</font>
+				<textcolor>grey</textcolor>
+				<label>$VAR[HadesPickPageVar]</label>
+			</control>
+			<control type="list" id="3">
+				<left>20</left>
+				<top>66</top>
+				<width>780</width>
+				<height>320</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="780" height="80">
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>false</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="780" height="80">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="on_focus">hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/timer.png</texture>
+						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>22</top>
+						<width>36</width>
+						<height>36</height>
+						<texture>hades/bell.png</texture>
+						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>82</left>
+						<top>0</top>
+						<width>612</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>[ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<top>0</top>
+						<width>664</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>focus</scroll>
+						<visible>![ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)]</visible>
+						<visible>!Control.HasFocus(3)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="list" id="6">
+				<left>20</left>
+				<top>66</top>
+				<width>780</width>
+				<height>320</height>
+				<onup>9001</onup>
+				<ondown>9001</ondown>
+				<onleft>9001</onleft>
+				<onright>61</onright>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="780" height="80">
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>false</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>false</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<selectedcolor>silver</selectedcolor>
+						<label>$VAR[SubtitleStreamDescriptionVar]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="780" height="80">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>780</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>on_focus</textcolor>
+						<selectedcolor>on_focus</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>on_focus_soft</textcolor>
+						<selectedcolor>on_focus_soft</selectedcolor>
+						<label>$VAR[SubtitleStreamDescriptionVar]</label>
+						<scroll>focus</scroll>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="on_focus">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>24</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/selected.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.IsSelected</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>6</top>
+						<width>620</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>!String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>0</top>
+						<width>620</width>
+						<height>80</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>white</textcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$INFO[ListItem.Label]$VAR[VideoStreamDialogItemLabelVar, - ]</label>
+						<scroll>focus</scroll>
+						<visible>String.IsEmpty(ListItem.Property(stream.codec))</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>74</left>
+						<top>42</top>
+						<width>620</width>
+						<height>32</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>silver</textcolor>
+						<selectedcolor>silver</selectedcolor>
+						<label>$VAR[SubtitleStreamDescriptionVar]</label>
+						<scroll>focus</scroll>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>718</left>
+						<top>24</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="warm">hades/default-stream.png</texture>
+						<aspectratio>keep</aspectratio>
+						<visible>ListItem.Property(stream.isdefault)</visible>
+						<visible>!Control.HasFocus(6)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<left>806</left>
+				<top>70</top>
+				<width>8</width>
+				<height>312</height>
+				<onleft condition="Control.IsVisible(3)">3</onleft>
+				<onleft condition="Control.IsVisible(6)">6</onleft>
+				<onright>9001</onright>
+				<orientation>vertical</orientation>
+				<showonepage>false</showonepage>
+				<texturesliderbackground border="4" colordiffuse="rest">hades/bar.png</texturesliderbackground>
+				<texturesliderbar border="4" colordiffuse="A4C6C9D0">hades/bar.png</texturesliderbar>
+				<texturesliderbarfocus border="4" colordiffuse="focus">hades/bar.png</texturesliderbarfocus>
+			</control>
+			<control type="group">
+				<top>146</top>
+				<height>94</height>
+				<animation effect="slide" end="0,80" time="0" condition="Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+				<animation effect="slide" end="0,160" time="0" condition="Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+				<animation effect="slide" end="0,240" time="0" condition="Integer.IsGreaterOrEqual(Container(6).NumItems,4)">Conditional</animation>
+				<control type="grouplist" id="9001">
+					<left>20</left>
+					<top>12</top>
+					<width>780</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<itemgap>12</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<onup condition="Control.IsVisible(3)">3</onup>
+					<onup condition="Control.IsVisible(6)">6</onup>
+					<ondown condition="Control.IsVisible(3)">3</ondown>
+					<ondown condition="Control.IsVisible(6)">6</ondown>
+					<onleft>61</onleft>
+					<onright condition="Control.IsVisible(3)">3</onright>
+					<onright condition="Control.IsVisible(6)">6</onright>
+					<include content="HadesPickAction">
+						<param name="id" value="62" />
+						<param name="label" value="$LOCALIZE[24133]" />
+						<param name="action" value="ActivateWindow(osdsubtitlesettings)" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="7" />
+						<param name="label" value="$LOCALIZE[222]" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="5" />
+					</include>
+					<include content="HadesPickAction">
+						<param name="id" value="8" />
+					</include>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="GameDialogSelectSaveLayout">
+		<control type="group">
+			<centertop>50%</centertop>
+			<centerleft>50%</centerleft>
+			<width>1580</width>
+			<height>920</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="1580" />
+				<param name="height" value="920" />
+				<param name="header_label" value="35260" />
+				<param name="header_id" value="10820" />
+			</include>
+			<control type="group">
+				<description>Content area</description>
+				<top>100</top>
+				<bottom>20</bottom>
+				<left>30</left>
+				<right>30</right>
+				<control type="group">
+					<description>Panel area, including scroll bar</description>
+					<width>1224</width>
+					<height>748</height>
+					<control type="image">
+						<left>-20</left>
+						<right>-20</right>
+						<top>-20</top>
+						<bottom>-20</bottom>
+						<texture border="28" colordiffuse="group">hades/r28.png</texture>
+					</control>
+					<control type="panel" id="3">
+						<onright>9001</onright>
+						<pagecontrol>61</pagecontrol>
+						<scrolltime>200</scrolltime>
+						<itemlayout width="408" height="374">
+							<control type="image">
+								<left>10</left>
+								<right>10</right>
+								<top>10</top>
+								<height>250</height>
+								<texture>$INFO[ListItem.Art(screenshot)]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>10</left>
+								<right>10</right>
+								<top>286</top>
+								<height>20</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<scroll>true</scroll>
+								<font>HadesTab</font>
+								<label>$INFO[ListItem.Label]</label>
+								<shadowcolor>text_shadow</shadowcolor>
+							</control>
+							<control type="label">
+								<left>10</left>
+								<right>10</right>
+								<top>322</top>
+								<height>20</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<scroll>true</scroll>
+								<font>font27</font>
+								<label>$INFO[ListItem.Label2]</label>
+								<shadowcolor>text_shadow</shadowcolor>
+							</control>
+						</itemlayout>
+						<focusedlayout width="408" height="374">
+							<control type="image">
+								<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+								<visible>Control.HasFocus(3)</visible>
+							</control>
+							<control type="image">
+								<left>10</left>
+								<right>10</right>
+								<top>10</top>
+								<height>250</height>
+								<texture>$INFO[ListItem.Art(screenshot)]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>10</left>
+								<right>10</right>
+								<top>286</top>
+								<height>20</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<scroll>focus</scroll>
+								<font>HadesTab</font>
+								<label>$INFO[ListItem.Label]</label>
+								<textcolor>on_focus</textcolor>
+								<visible>Control.HasFocus(3)</visible>
+							</control>
+							<control type="label">
+								<left>10</left>
+								<right>10</right>
+								<top>286</top>
+								<height>20</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<scroll>focus</scroll>
+								<font>HadesTab</font>
+								<label>$INFO[ListItem.Label]</label>
+								<shadowcolor>text_shadow</shadowcolor>
+								<visible>!Control.HasFocus(3)</visible>
+							</control>
+							<control type="label">
+								<left>10</left>
+								<right>10</right>
+								<top>322</top>
+								<height>20</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<scroll>focus</scroll>
+								<font>font27</font>
+								<label>$INFO[ListItem.Label2]</label>
+								<textcolor>on_focus</textcolor>
+								<visible>Control.HasFocus(3)</visible>
+							</control>
+							<control type="label">
+								<left>10</left>
+								<right>10</right>
+								<top>322</top>
+								<height>20</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<scroll>focus</scroll>
+								<font>font27</font>
+								<label>$INFO[ListItem.Label2]</label>
+								<shadowcolor>text_shadow</shadowcolor>
+								<visible>!Control.HasFocus(3)</visible>
+							</control>
+						</focusedlayout>
+					</control>
+					<control type="scrollbar" id="61">
+						<description>Scroll bar</description>
+						<right>-12</right>
+						<width>12</width>
+						<orientation>vertical</orientation>
+						<texturesliderbarfocus colordiffuse="warm">colors/white.png</texturesliderbarfocus>
+					</control>
+				</control>
+				<control type="grouplist" id="9001">
+					<description>Buttons on the right</description>
+					<left>1240</left>
+					<top>-20</top>
+					<onleft>3</onleft>
+					<include content="HadesDialogAction">
+						<param name="id" value="10825" />
+						<param name="label" value="$LOCALIZE[35261]" />
+						<param name="width">280</param>
+						<param name="height">82</param>
+					</include>
+					<include content="HadesDialogAction">
+						<param name="id" value="10826" />
+						<param name="label" value="$LOCALIZE[222]" />
+						<param name="width">280</param>
+						<param name="height">82</param>
+					</include>
+					<itemgap>12</itemgap>
+				</control>
+				<control type="group">
+					<description>Saved-with emulator name, version and icon</description>
+					<left>1260</left>
+					<top>420</top>
+					<control type="label" id="10823">
+						<description>Emulator name</description>
+						<top>48</top>
+						<height>30</height>
+						<font>font23_narrow</font>
+						<textoffsetx>20</textoffsetx>
+						<textcolor>silver</textcolor>
+						<shadowcolor>text_shadow</shadowcolor>
+						<align>center</align>
+					</control>
+					<control type="label" id="10828">
+						<description>Emulator version</description>
+						<top>78</top>
+						<height>30</height>
+						<font>font23_narrow</font>
+						<textoffsetx>20</textoffsetx>
+						<textcolor>silver</textcolor>
+						<shadowcolor>text_shadow</shadowcolor>
+						<align>center</align>
+					</control>
+					<control type="image" id="10824">
+						<description>Emulator icon</description>
+						<top>128</top>
+						<height>200</height>
+						<aspectratio>keep</aspectratio>
+					</control>
+				</control>
+				<control type="group">
+					<description>Bottom bar of text area</description>
+					<height>40</height>
+					<bottom>0</bottom>
+					<control type="label" id="10822">
+						<description>Caption area</description>
+						<right>200</right>
+						<font>font12</font>
+						<align>left</align>
+						<aligny>center</aligny>
+						<shadowcolor>text_shadow</shadowcolor>
+					</control>
+					<control type="label">
+						<description>Item count</description>
+						<right>0</right>
+						<width>200</width>
+						<font>font12</font>
+						<align>right</align>
+						<aligny>center</aligny>
+						<textcolor>grey</textcolor>
+						<label>$VAR[SelectLabel]</label>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="GameDialogSelectFilterLayout">
+		<control type="button">
+			<description>background close area</description>
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>470</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<bottom>0</bottom>
+			<height>470</height>
+			<width>100%</width>
+			<control type="image">
+				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<texture border="34">hades/sheet.png</texture>
+			</control>
+			<control type="list" id="10813">
+				<left>18</left>
+				<right>18</right>
+				<top>14</top>
+				<height>56</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="sine">200</scrolltime>
+				<ondown>10811</ondown>
+				<visible>Integer.IsGreater(Container(10813).NumItems,1)</visible>
+				<itemlayout width="250" height="56">
+					<control type="label">
+						<left>10</left>
+						<right>10</right>
+						<label>$INFO[ListItem.Label]</label>
+						<font>HadesTab</font>
+						<textcolor>grey</textcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+					</control>
+				</itemlayout>
+				<focusedlayout width="250" height="56">
+					<control type="image">
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						<visible>Control.HasFocus(10813)</visible>
+					</control>
+					<control type="image">
+						<description>The category in use, while the filters have focus</description>
+						<texture border="22" colordiffuse="rest_strong">hades/r22.png</texture>
+						<visible>!Control.HasFocus(10813)</visible>
+					</control>
+					<control type="label">
+						<left>10</left>
+						<right>10</right>
+						<label>$INFO[ListItem.Label]</label>
+						<font>HadesTab</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textcolor>on_focus</textcolor>
+						<visible>Control.HasFocus(10813)</visible>
+					</control>
+					<control type="label">
+						<left>10</left>
+						<right>10</right>
+						<label>$INFO[ListItem.Label]</label>
+						<font>HadesTab</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<shadowcolor>text_shadow</shadowcolor>
+						<visible>!Control.HasFocus(10813)</visible>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="panel" id="10811">
+				<top>80</top>
+				<onup>10813</onup>
+				<scrolltime tween="sine">200</scrolltime>
+				<orientation>horizontal</orientation>
+				<animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),next)" reversible="false">
+					<effect type="slide" start="240,0" end="0,0" time="200" tween="cubic" easing="out" />
+					<effect type="fade" start="0" end="100" time="200" />
+				</animation>
+				<animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),previous)" reversible="false">
+					<effect type="slide" start="-240,0" end="0,0" time="200" tween="cubic" easing="out" />
+					<effect type="fade" start="0" end="100" time="200" />
+				</animation>
+				<itemlayout width="480" height="340">
+					<control type="group">
+						<left>18</left>
+						<right>18</right>
+						<top>5</top>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture colordiffuse="border_alpha">colors/black.png</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="gamewindow">
+							<visible>!String.IsEmpty(ListItem.Property(game.videofilter))</visible>
+							<width>444</width>
+							<height>250</height>
+							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
+							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
+							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
+						</control>
+						<control type="label">
+							<top>250</top>
+							<width>444</width>
+							<height>80</height>
+							<label>$INFO[ListItem.Label]</label>
+							<font>font37</font>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="480" height="340">
+					<control type="group">
+						<left>18</left>
+						<right>18</right>
+						<top>5</top>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture colordiffuse="border_alpha">colors/black.png</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="gamewindow">
+							<visible>!String.IsEmpty(ListItem.Property(game.videofilter))</visible>
+							<width>444</width>
+							<height>250</height>
+							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
+							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
+							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
+						</control>
+						<control type="label">
+							<top>250</top>
+							<width>444</width>
+							<height>80</height>
+							<label>$INFO[ListItem.Label]</label>
+							<font>font37</font>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture border="4" infill="false" colordiffuse="warm">colors/white.png</texture>
+							<visible>Control.HasFocus(10811)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+		</control>
+	</include>
+	<include name="GameDialogSelectViewLayout">
+		<control type="button">
+			<description>background close area</description>
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>410</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<bottom>0</bottom>
+			<height>410</height>
+			<width>100%</width>
+			<control type="image">
+				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<texture border="34">hades/sheet.png</texture>
+			</control>
+			<control type="panel" id="10811">
+				<top>30</top>
+				<scrolltime tween="sine">200</scrolltime>
+				<orientation>horizontal</orientation>
+				<itemlayout width="480" height="340">
+					<control type="group">
+						<left>18</left>
+						<right>18</right>
+						<top>5</top>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture colordiffuse="border_alpha">colors/black.png</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="gamewindow">
+							<width>444</width>
+							<height>250</height>
+							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
+							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
+							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
+						</control>
+						<control type="label">
+							<top>250</top>
+							<width>444</width>
+							<height>40</height>
+							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
+							<font>font37</font>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="480" height="340">
+					<control type="group">
+						<left>18</left>
+						<right>18</right>
+						<top>5</top>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture colordiffuse="border_alpha">colors/black.png</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="gamewindow">
+							<width>444</width>
+							<height>250</height>
+							<videofilter>$INFO[ListItem.Property(game.videofilter)]</videofilter>
+							<stretchmode>$INFO[ListItem.Property(game.stretchmode)]</stretchmode>
+							<rotation>$INFO[ListItem.Property(game.videorotation)]</rotation>
+						</control>
+						<control type="label">
+							<top>250</top>
+							<width>444</width>
+							<height>40</height>
+							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
+							<font>font37</font>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture border="4" infill="false" colordiffuse="warm">colors/white.png</texture>
+							<visible>Control.HasFocus(10811)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+		</control>
+	</include>
+	<include name="GameDialogSelectSaveInGameLayout">
+		<control type="button">
+			<description>background close area</description>
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>540</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<bottom>0</bottom>
+			<height>540</height>
+			<width>100%</width>
+			<control type="image">
+				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<texture border="34">hades/sheet.png</texture>
+			</control>
+			<control type="panel" id="10811">
+				<top>30</top>
+				<scrolltime tween="sine">200</scrolltime>
+				<orientation>horizontal</orientation>
+				<itemlayout width="480" height="340">
+					<control type="group">
+						<left>18</left>
+						<right>18</right>
+						<top>5</top>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture colordiffuse="border_alpha">colors/black.png</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Art(screenshot)]</texture>
+						</control>
+						<control type="label">
+							<top>250</top>
+							<width>444</width>
+							<height>80</height>
+							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
+							<font>font37</font>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="480" height="340">
+					<control type="group">
+						<left>18</left>
+						<right>18</right>
+						<top>5</top>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture colordiffuse="border_alpha">colors/black.png</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Art(screenshot)]</texture>
+						</control>
+						<control type="label">
+							<top>250</top>
+							<width>444</width>
+							<height>80</height>
+							<label>$INFO[ListItem.Label][CR][COLOR grey]$INFO[ListItem.Label2][/COLOR]</label>
+							<font>font37</font>
+							<shadowcolor>text_shadow</shadowcolor>
+							<align>center</align>
+						</control>
+						<control type="image">
+							<width>444</width>
+							<height>250</height>
+							<texture border="4" infill="false" colordiffuse="warm">colors/white.png</texture>
+							<visible>Control.HasFocus(10811)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="textbox" id="10812">
+				<description>Description Area</description>
+				<top>410</top>
+				<left>100</left>
+				<right>100</right>
+				<height>200</height>
+				<wholelines>true</wholelines>
+				<font>font37</font>
+				<align>justify</align>
+				<shadowcolor>text_shadow</shadowcolor>
+				<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+				<label>$INFO[ListItem.Property(savestate.caption)]</label>
+			</control>
+		</control>
+	</include>
+</includes>

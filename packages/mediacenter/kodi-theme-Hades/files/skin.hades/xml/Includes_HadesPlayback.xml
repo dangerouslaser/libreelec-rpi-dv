@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Playback controls for Hades. Estuary by phil65 (Team Kodi), see LICENSE.txt. -->
+<includes>
+	<!-- Announce the action of an icon. -->
+	<variable name="HadesRewindLabel">
+		<value>$LOCALIZE[31038]</value>
+	</variable>
+	<variable name="HadesTogglePlay">
+		<value condition="Player.Playing">$LOCALIZE[36045]</value>
+		<value>$LOCALIZE[208]</value>
+	</variable>
+	<variable name="HadesForwardLabel">
+		<value>$LOCALIZE[31039]</value>
+	</variable>
+	<variable name="HadesToggleRecord">
+		<value condition="PVR.IsRecordingPlayingChannel">$LOCALIZE[19059]</value>
+		<value>$LOCALIZE[264]</value>
+	</variable>
+	<variable name="HadesOutputTitle">
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">$LOCALIZE[31971]</value>
+		<value>$LOCALIZE[31828]</value>
+	</variable>
+	<variable name="HadesTransportHint">
+		<value condition="Control.HasFocus(600)">$LOCALIZE[210]</value>
+		<value condition="Control.HasFocus(601)">$VAR[HadesRewindLabel]</value>
+		<value condition="Control.HasFocus(602)">$VAR[HadesTogglePlay]</value>
+		<value condition="Control.HasFocus(603)">$LOCALIZE[36044]</value>
+		<value condition="Control.HasFocus(606)">$VAR[HadesForwardLabel]</value>
+		<value condition="Control.HasFocus(607)">$LOCALIZE[209]</value>
+		<value condition="Control.HasFocus(70058)">$LOCALIZE[31112]</value>
+		<value condition="Control.HasFocus(70059)">$LOCALIZE[31115]</value>
+	</variable>
+	<!-- Keep all three status rows when there is nothing to switch.
+	     In that case the last row opens player information. -->
+	<expression name="HadesStreamChoice">VideoPlayer.HasSubtitles | Integer.IsGreater(VideoPlayer.AudioStreamCount,1) | Integer.IsGreater(VideoPlayer.VideoStreamCount,1)</expression>
+	<variable name="HadesStreamAudio">
+		<value condition="Integer.IsGreater(VideoPlayer.AudioStreamCount,0)">[B]$VAR[AudioCodecVar]$VAR[AudioChannelsVar, ]$VAR[ActiveVideoPlayerAudioLanguage, | ][/B]</value>
+		<value>[B]$LOCALIZE[36623][/B]</value>
+	</variable>
+	<variable name="HadesStreamVideo">
+		<value>[B]$VAR[VideoCodecVar]$VAR[VideoHDRTypeVar, | ]$INFO[VideoPlayer.HdrDetail, P]$INFO[VideoPlayer.VideoResolution, | ]$VAR[VideoResolutionTypeVar, ][/B]</value>
+	</variable>
+	<variable name="HadesTrackHint">
+		<value condition="Control.HasFocus(70058)">$VAR[ActiveVideoPlayerAudioLanguage]$VAR[AudioCodecVar,   ]$VAR[AudioChannelsVar, ]</value>
+		<value condition="Control.HasFocus(70059)">$VAR[HadesOvSubtitlesVar]</value>
+		<value condition="Control.HasFocus(70046) + VideoPlayer.HasSubtitles + !Integer.IsGreater(VideoPlayer.AudioStreamCount,0)">$LOCALIZE[287] $VAR[HadesOvSubtitlesVar]</value>
+		<value condition="Control.HasFocus(70046) + VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">$LOCALIZE[292]$INFO[VideoPlayer.AudioLanguageEx, ]  ·  $LOCALIZE[287]$INFO[VideoPlayer.SubtitlesLanguageEx, ]</value>
+		<value condition="Control.HasFocus(70046) + VideoPlayer.HasSubtitles">$LOCALIZE[292]$INFO[VideoPlayer.AudioLanguageEx, ]  ·  $LOCALIZE[287] $LOCALIZE[16039]</value>
+		<value condition="Control.HasFocus(70046) + Integer.IsGreater(VideoPlayer.AudioStreamCount,0) + !String.IsEmpty(VideoPlayer.AudioLanguage)">$LOCALIZE[292] $INFO[VideoPlayer.AudioLanguageEx]</value>
+	</variable>
+	<variable name="HadesTransportTint">
+		<value condition="Control.HasFocus(602)">on_focus</value>
+		<value>white</value>
+	</variable>
+	<variable name="HadesPauseDetail">
+		<value condition="Player.ChapterCount + !Player.Seeking + String.IsEmpty(Player.SeekNumeric)">$INFO[Player.Chapter,[COLOR silver]$LOCALIZE[21396] [/COLOR]]$INFO[Player.ChapterCount,/]$INFO[Player.ChapterName,   ]</value>
+		<value condition="Player.ChapterCount">$INFO[Player.Chapter,[COLOR silver]$LOCALIZE[21396] [/COLOR]]$INFO[Player.ChapterCount,/]</value>
+		<value condition="!Player.IsLive + Player.HasVideo + ![Player.HasGame | VideoPlayer.HasEpg | Player.Seeking] + !String.IsEmpty(Player.Duration) + String.IsEmpty(Player.SeekNumeric)">$INFO[Player.FinishTime,$LOCALIZE[31080]: ]</value>
+	</variable>
+	<!-- Where the controls and the track go: always below, whatever the film is and whether it has subtitles.
+	     VideoOSD.xml and DialogSeekBar.xml move together with this. -->
+	<expression name="HadesOsdFilm">Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo) + !VideoPlayer.Content(LiveTV)</expression>
+	<expression name="HadesOsdLive">Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo) + VideoPlayer.Content(LiveTV)</expression>
+	<expression name="HadesOsdHeader">Window.IsActive(fullscreenvideo) + !Window.IsVisible(playerprocessinfo) + !Window.IsVisible(pvrosdchannels) + !Window.IsVisible(pvrchannelguide)</expression>
+	<!-- Where they begin, of 1080, with the inside of a scope film left to Kodi: subtitles go above them while they are
+	     shown (docs/skins.md). It follows HadesOsdPlace and the texts of DialogSeekBar.xml. -->
+	<variable name="HadesSubtitlesAbove">
+		<value condition="!Window.IsActive(fullscreenvideo) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(pvrchannelguide) | Window.IsVisible(pvrguideinfo) | Window.IsVisible(1110)">-</value>
+		<value condition="[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + $EXP[HadesOsdLive]">572</value>
+		<value condition="[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + $EXP[HadesOsdFilm]">516</value>
+		<value condition="Player.ShowInfo | Window.IsActive(fullscreeninfo)">634</value>
+		<value condition="$EXP[HadesOsdLive]">780</value>
+		<value condition="$EXP[HadesOsdFilm]">828</value>
+		<value condition="Player.ShowTime">890</value>
+		<value condition="!String.IsEmpty(Player.SeekNumeric) | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | Player.Paused">1036</value>
+	</variable>
+	<include name="HadesOsdPlace">
+		<animation effect="slide" end="0,-122" time="0" condition="$EXP[HadesOsdFilm]">Conditional</animation>
+		<animation effect="slide" end="0,-62" time="0" condition="$EXP[HadesOsdLive]">Conditional</animation>
+	</include>
+	<variable name="HadesRepeatImage">
+		<value condition="Playlist.IsRepeatOne">hades/repeat-one.png</value>
+		<value condition="Playlist.IsRepeat">hades/repeat.png</value>
+		<value>hades/repeat-off.png</value>
+	</variable>
+	<variable name="HadesRepeatTint">
+		<value condition="Control.HasFocus(70053)">on_focus</value>
+		<value>white</value>
+	</variable>
+	<variable name="HadesMusicGround">
+		<value condition="!String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))">$INFO[Window(Visualisation).Property(ArtistSlideshow.Image)]</value>
+		<value>$INFO[Player.Art(fanart)]</value>
+	</variable>
+	<variable name="HadesMusicCodec">
+		<value>[UPPERCASE]$INFO[MusicPlayer.Codec][/UPPERCASE]</value>
+	</variable>
+	<variable name="HadesMusicDepth">
+		<value condition="Integer.IsGreater(MusicPlayer.BitsPerSample,0)">$INFO[MusicPlayer.BitsPerSample,,-bit]$INFO[MusicPlayer.SampleRate,  , kHz]</value>
+		<value>$INFO[MusicPlayer.SampleRate,, kHz]</value>
+	</variable>
+	<variable name="HadesPlayImage">
+		<value condition="Player.Playing">hades/pause.png</value>
+		<value>hades/play.png</value>
+	</variable>
+	<variable name="HadesTimeVar">
+		<value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric(hh:mm:ss)]</value>
+		<value condition="Player.Seeking">$INFO[Player.SeekTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="HadesFilmLineVar">
+		<value condition="Player.ChapterCount + !VideoPlayer.Content(LiveTV)">$INFO[Player.Chapter,$LOCALIZE[21396] ]$INFO[Player.ChapterCount, / ]$INFO[Player.ChapterName,    ]</value>
+		<value>$VAR[OSDSubLabelVar]</value>
+	</variable>
+	<!-- Keep the indicator and all five sets of marks together. The video touch
+	     targets use real positions. Radio and music retain the full width. -->
+	<include name="HadesVideoRail">
+		<animation effect="zoom" center="auto" end="90,100" time="0" condition="Window.IsActive(fullscreenvideo) + !VideoPlayer.Content(LiveTV)">Conditional</animation>
+	</include>
+	<include name="HadesFilmProgress">
+		<param name="shade">00FFFFFF</param>
+		<definition>
+			<control type="progress">
+				<left>0</left>
+				<top>8</top>
+				<width>100%</width>
+				<height>10</height>
+				<info>Player.ProgressCache</info>
+				<texturebg border="5" colordiffuse="$PARAM[shade]">hades/bar.png</texturebg>
+				<midtexture border="5" colordiffuse="38FFFFFF">hades/bar.png</midtexture>
+			</control>
+			<control type="progress">
+				<left>0</left>
+				<top>8</top>
+				<width>100%</width>
+				<height>10</height>
+				<info>Player.Progress</info>
+				<texturebg border="5" colordiffuse="48FFFFFF">hades/bar.png</texturebg>
+				<midtexture border="5" colordiffuse="focus">hades/bar.png</midtexture>
+			</control>
+		</definition>
+	</include>
+	<!-- Above the track, bookmarks. On it, chapters; below it, scene markers. -->
+	<include name="HadesCueMarks">
+		<control type="ranges">
+			<left>0</left>
+			<top>8</top>
+			<width>100%</width>
+			<height>10</height>
+			<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
+			<lefttexture>colors/white.png</lefttexture>
+			<midtexture colordiffuse="FFFF0000">colors/white.png</midtexture>
+			<righttexture>colors/white.png</righttexture>
+			<info>Player.Editlist</info>
+		</control>
+		<control type="ranges">
+			<left>0</left>
+			<top>8</top>
+			<width>100%</width>
+			<height>10</height>
+			<texturebg border="3" colordiffuse="00FFFFFF">colors/red50.png</texturebg>
+			<righttexture>colors/red.png</righttexture>
+			<info>Player.Cuts</info>
+		</control>
+		<control type="ranges">
+			<left>0</left>
+			<top>22</top>
+			<width>100%</width>
+			<height>4</height>
+			<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
+			<righttexture colordiffuse="silver">colors/white.png</righttexture>
+			<info>Player.SceneMarkers</info>
+		</control>
+		<control type="ranges">
+			<left>0</left>
+			<top>8</top>
+			<width>100%</width>
+			<height>10</height>
+			<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
+			<righttexture colordiffuse="C0060608">colors/white.png</righttexture>
+			<info>Player.Chapters</info>
+		</control>
+		<control type="ranges">
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<height>5</height>
+			<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
+			<righttexture colordiffuse="warm">colors/white.png</righttexture>
+			<info>Player.Bookmarks</info>
+		</control>
+	</include>
+	<include name="HadesIconLabel">
+		<font />
+		<textcolor>00FFFFFF</textcolor>
+		<focusedcolor>00FFFFFF</focusedcolor>
+		<disabledcolor>00FFFFFF</disabledcolor>
+		<shadowcolor>00FFFFFF</shadowcolor>
+	</include>
+	<!-- A round button of the player: its icon, and its name for whoever reads it aloud -->
+	<variable name="HadesVolumeImage">
+		<value condition="Player.Muted">hades/mute.png</value>
+		<value>hades/volume.png</value>
+	</variable>
+	<include name="HadesVideoButton">
+		<param name="side">72</param>
+		<param name="size">34</param>
+		<param name="inset">19</param>
+		<definition>
+			<width>$PARAM[side]</width>
+			<height>$PARAM[side]</height>
+			<include>HadesIconLabel</include>
+			<label>$PARAM[label]</label>
+			<radiowidth>$PARAM[size]</radiowidth>
+			<radioheight>$PARAM[size]</radioheight>
+			<radioposx>$PARAM[inset]</radioposx>
+			<radioposy>$PARAM[inset]</radioposy>
+			<texturefocus colordiffuse="focus">hades/whole.png</texturefocus>
+			<texturenofocus colordiffuse="rest_strong">hades/whole.png</texturenofocus>
+			<textureradioonfocus colordiffuse="on_focus">$PARAM[texture]</textureradioonfocus>
+			<textureradioofffocus colordiffuse="on_focus">$PARAM[texture]</textureradioofffocus>
+			<textureradioonnofocus colordiffuse="white">$PARAM[texture]</textureradioonnofocus>
+			<textureradiooffnofocus colordiffuse="white">$PARAM[texture]</textureradiooffnofocus>
+			<textureradioondisabled colordiffuse="silver">$PARAM[texture]</textureradioondisabled>
+			<textureradiooffdisabled colordiffuse="silver">$PARAM[texture]</textureradiooffdisabled>
+		</definition>
+	</include>
+	<include name="HadesCueAction">
+		<width>354</width>
+		<height>58</height>
+		<font>HadesMeta</font>
+		<align>center</align>
+		<aligny>center</aligny>
+		<textoffsetx>16</textoffsetx>
+		<textcolor>white</textcolor>
+		<focusedcolor>on_focus</focusedcolor>
+		<disabledcolor>silver</disabledcolor>
+		<texturefocus border="28" colordiffuse="focus">hades/r28.png</texturefocus>
+		<texturenofocus border="28" colordiffuse="rest">hades/r28.png</texturenofocus>
+	</include>
+	<include name="HadesCueTile">
+		<param name="scroll">false</param>
+		<definition>
+			<include content="HadesCard">
+				<param name="list_id" value="11" />
+				<param name="focused" value="$PARAM[scroll]" />
+				<param name="width" value="398" />
+				<param name="height" value="224" />
+				<param name="mask" value="hades/mask-wide.png" />
+				<param name="art" value="$INFO[ListItem.Art(thumb)]" />
+				<param name="fallback" value="hades/video.png" />
+			</include>
+			<control type="label">
+				<left>17</left>
+				<top>272</top>
+				<width>398</width>
+				<height>38</height>
+				<label>$INFO[ListItem.Label]</label>
+				<aligny>center</aligny>
+				<font>HadesTab</font>
+				<textcolor>white</textcolor>
+				<scroll>$PARAM[scroll]</scroll>
+			</control>
+			<control type="label">
+				<left>17</left>
+				<top>306</top>
+				<width>398</width>
+				<height>34</height>
+				<label>$INFO[ListItem.Label2]</label>
+				<aligny>center</aligny>
+				<font>HadesKicker</font>
+				<textcolor>silver</textcolor>
+				<scroll>$PARAM[scroll]</scroll>
+			</control>
+			<control type="image">
+				<visible>String.IsEqual(ListItem.Property(isbookmark),true)</visible>
+				<left>32</left>
+				<top>32</top>
+				<width>48</width>
+				<height>48</height>
+				<texture colordiffuse="warm">hades/whole.png</texture>
+			</control>
+			<control type="image">
+				<visible>String.IsEqual(ListItem.Property(isbookmark),true)</visible>
+				<left>44</left>
+				<top>44</top>
+				<width>24</width>
+				<height>24</height>
+				<texture colordiffuse="on_focus">hades/bookmark.png</texture>
+			</control>
+		</definition>
+	</include>
+</includes>

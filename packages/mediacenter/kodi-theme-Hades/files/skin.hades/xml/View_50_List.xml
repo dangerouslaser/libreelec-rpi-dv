@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- A list on the right, with what the chosen row is on the left -->
+	<include name="View_50_List">
+		<param name="content">Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | Window.IsActive(videoplaylist) | Window.IsActive(musicplaylist) | $EXP[videoasset_true]</param>
+		<definition>
+			<control type="group">
+				<include>OpenClose_Right</include>
+				<visible>Control.IsVisible(50)</visible>
+				<include>Visible_Right</include>
+				<include content="ListContainer">
+					<param name="list_id" value="50" />
+					<param name="content" value="$PARAM[content]" />
+					<param name="viewtype_label" value="$LOCALIZE[535]" />
+				</include>
+			</control>
+			<control type="group">
+				<depth>DepthContentPanel</depth>
+				<include>OpenClose_Left</include>
+				<visible>Control.IsVisible(50)</visible>
+				<include>Visible_Left</include>
+				<include content="RightListPanel">
+					<param name="list_id" value="50" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<!-- What the chosen row is: its picture, its name, what it is made of and what it is about -->
+	<include name="RightListPanel">
+		<param name="width">640</param>
+		<param name="height">360</param>
+		<definition>
+		<control type="group">
+			<control type="group">
+				<visible>![Window.IsActive(musicplaylist) + Player.HasAudio]</visible>
+				<include content="HadesPane">
+					<param name="width" value="$PARAM[width]" />
+					<param name="height" value="$PARAM[height]" />
+				</include>
+			</control>
+			<control type="group">
+				<left>96</left>
+				<top>list_top_offset</top>
+				<visible>Window.IsActive(musicplaylist) + Player.HasAudio</visible>
+				<control type="group">
+					<width>440</width>
+					<height>440</height>
+					<include>HadesShadow</include>
+					<control type="image">
+						<width>440</width>
+						<height>440</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>300</fadetime>
+						<texture fallback="DefaultAudio.png" background="true" diffuse="hades/mask-square.png">$INFO[Player.Icon]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>420</left>
+					<top>410</top>
+					<include content="UserRatingContent" condition="Skin.HasSetting(circle_userrating)">
+						<param name="infolabel" value="MusicPlayer.UserRating" />
+					</include>
+					<include content="UserRatingContent" condition="Skin.HasSetting(circle_rating)">
+						<param name="infolabel" value="MusicPlayer.Rating" />
+					</include>
+				</control>
+				<control type="textbox" id="15599">
+					<top>470</top>
+					<width>640</width>
+					<height>310</height>
+					<wholelines>true</wholelines>
+					<font>HadesMeta</font>
+					<textcolor>silver</textcolor>
+					<autoscroll time="3000" delay="7000" repeat="5000">!System.HasActiveModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
+					<label>$LOCALIZE[31000]: $INFO[musicplayer.Playlistposition,]$INFO[musicplayer.Playlistlength,/][CR]$VAR[NowPlayingInfoVar]</label>
+				</control>
+			</control>
+		</control>
+		</definition>
+	</include>
+	<include name="HadesPane">
+		<param name="width">640</param>
+		<param name="height">360</param>
+		<param name="square">440</param>
+		<param name="poster">240</param>
+		<!-- a record with its tracks under it, and a song, that has less to say -->
+		<param name="record">$PARAM[square]</param>
+		<param name="song">$PARAM[square]</param>
+		<param name="flags">true</param>
+		<definition>
+			<!-- A folder without a picture, and the way back -->
+			<include content="HadesPanePlace">
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="$PARAM[height]" />
+				<param name="visible" value="[!ListItem.IsParentFolder + $EXP[hades_bare_folder]] | [ListItem.IsParentFolder + !$EXP[hades_empty] + !$EXP[hades_records] + !$EXP[hades_songs]]" />
+			</include>
+			<include content="HadesPanePlace">
+				<param name="width" value="$PARAM[record]" />
+				<param name="height" value="$PARAM[record]" />
+				<param name="visible" value="ListItem.IsParentFolder + !$EXP[hades_empty] + $EXP[hades_records]" />
+			</include>
+			<include content="HadesPanePlace">
+				<param name="width" value="$PARAM[song]" />
+				<param name="height" value="$PARAM[song]" />
+				<param name="visible" value="ListItem.IsParentFolder + !$EXP[hades_empty] + $EXP[hades_songs]" />
+			</include>
+			<control type="group">
+				<left>96</left>
+				<top>list_top_offset</top>
+				<width>$PARAM[width]</width>
+				<height>790</height>
+				<visible>!ListItem.IsParentFolder</visible>
+				<visible>!$EXP[hades_bare_folder]</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<control type="grouplist">
+					<width>800</width>
+					<height>790</height>
+					<orientation>vertical</orientation>
+					<itemgap>0</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="group">
+						<height>$PARAM[height]</height>
+						<width>$PARAM[width]</width>
+						<visible>$EXP[hades_wide_art]</visible>
+						<include>HadesShadow</include>
+						<control type="image">
+							<width>100%</width>
+							<height>100%</height>
+							<aspectratio>scale</aspectratio>
+							<fadetime>200</fadetime>
+							<texture background="true" diffuse="hades/mask-wide.png">$VAR[HadesWideArtVar]</texture>
+						</control>
+						<control type="group">
+							<right>76</right>
+							<bottom>70</bottom>
+							<width>50</width>
+							<height>50</height>
+							<include>RatingCircle</include>
+						</control>
+					</control>
+					<control type="group">
+						<height>$PARAM[height]</height>
+						<width>$PARAM[poster]</width>
+						<visible>!$EXP[hades_wide_art] + !String.IsEmpty(ListItem.Art(poster))</visible>
+						<include>HadesShadow</include>
+						<control type="image">
+							<width>100%</width>
+							<height>100%</height>
+							<aspectratio>scale</aspectratio>
+							<fadetime>200</fadetime>
+							<texture background="true" diffuse="hades/mask-poster.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
+						<control type="group">
+							<right>76</right>
+							<bottom>70</bottom>
+							<width>50</width>
+							<height>50</height>
+							<include>RatingCircle</include>
+						</control>
+					</control>
+					<control type="group">
+						<height>$PARAM[square]</height>
+						<width>$PARAM[square]</width>
+						<visible>!$EXP[hades_wide_art] + String.IsEmpty(ListItem.Art(poster)) + String.StartsWith(ListItem.Icon,Default)</visible>
+						<include>HadesGroup</include>
+						<control type="image">
+							<centerleft>50%</centerleft>
+							<centertop>50%</centertop>
+							<width>180</width>
+							<height>180</height>
+							<aspectratio>keep</aspectratio>
+							<fadetime>200</fadetime>
+							<texture colordiffuse="C0C6C9D0">$INFO[ListItem.Icon]</texture>
+						</control>
+					</control>
+					<include content="HadesPanePicture">
+						<param name="width" value="$PARAM[width]" />
+						<param name="height" value="$PARAM[square]" />
+						<param name="visible" value="!$EXP[hades_records] + !$EXP[hades_songs]" />
+					</include>
+					<include content="HadesPanePicture">
+						<param name="width" value="$PARAM[width]" />
+						<param name="height" value="$PARAM[record]" />
+						<param name="visible" value="$EXP[hades_records]" />
+					</include>
+					<include content="HadesPanePicture">
+						<param name="width" value="$PARAM[width]" />
+						<param name="height" value="$PARAM[song]" />
+						<param name="visible" value="$EXP[hades_songs]" />
+					</include>
+					<control type="label">
+						<top>22</top>
+						<width>$PARAM[width]</width>
+						<height>62</height>
+						<aligny>center</aligny>
+						<font>HadesName</font>
+						<label>$VAR[HadesPaneNameVar]</label>
+						<scroll>true</scroll>
+					</control>
+					<control type="label">
+						<width>$PARAM[width]</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<textcolor>silver</textcolor>
+						<label>$VAR[HadesPaneMetaVar]</label>
+						<visible>!String.IsEmpty(Control.GetLabel(15590))</visible>
+					</control>
+					<control type="label" id="15590">
+						<width>1</width>
+						<height>1</height>
+						<textcolor>00FFFFFF</textcolor>
+						<label>$VAR[HadesPaneMetaVar]</label>
+					</control>
+					<control type="grouplist">
+						<top>10</top>
+						<width>$PARAM[width]</width>
+						<height>44</height>
+						<orientation>horizontal</orientation>
+						<itemgap>12</itemgap>
+						<visible>$PARAM[flags] + !Skin.HasSetting(hide_mediaflags) + [!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)]</visible>
+						<include>HadesBadges</include>
+					</control>
+					<control type="label">
+						<top>8</top>
+						<width>$PARAM[width]</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>grey</textcolor>
+						<label>$VAR[HadesTechVar]</label>
+						<visible>$PARAM[flags] + !Skin.HasSetting(hide_mediaflags) + [!String.IsEmpty(ListItem.VideoCodec) | !String.IsEmpty(ListItem.SubtitleLanguage) | [!String.IsEmpty(ListItem.FileExtension) + [Window.IsActive(music) | Window.IsActive(musicplaylist)]]]</visible>
+					</control>
+					<control type="textbox">
+						<top>16</top>
+						<width>$PARAM[width]</width>
+						<height>168</height>
+						<wholelines>true</wholelines>
+						<font>HadesMeta</font>
+						<textcolor>silver</textcolor>
+						<label>$VAR[HadesPanePlotVar]</label>
+						<autoscroll delay="10000" time="3000" repeat="10000">!System.HasActiveModalDialog + Skin.HasSetting(autoscroll)</autoscroll>
+						<visible>$PARAM[flags] + !Skin.HasSetting(hide_mediaflags) + [!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)]</visible>
+						<visible>!ListItem.IsCollection | !String.IsEmpty(ListItem.Plot)</visible>
+						<visible>!String.IsEqual(ListItem.DBType,artist) + !String.IsEqual(ListItem.DBType,album)</visible>
+					</control>
+					<control type="textbox">
+						<top>16</top>
+						<width>$PARAM[width]</width>
+						<height>252</height>
+						<wholelines>true</wholelines>
+						<font>HadesMeta</font>
+						<textcolor>silver</textcolor>
+						<label>$VAR[HadesPanePlotVar]</label>
+						<autoscroll delay="10000" time="3000" repeat="10000">!System.HasActiveModalDialog + Skin.HasSetting(autoscroll)</autoscroll>
+						<visible>![$PARAM[flags] + !Skin.HasSetting(hide_mediaflags) + [!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)]]</visible>
+						<visible>!$EXP[hades_songs]</visible>
+						<visible>!ListItem.IsCollection | !String.IsEmpty(ListItem.Plot)</visible>
+						<visible>!String.IsEqual(ListItem.DBType,artist) + !String.IsEqual(ListItem.DBType,album)</visible>
+					</control>
+					<control type="textbox">
+						<top>16</top>
+						<width>$PARAM[width]</width>
+						<height>150</height>
+						<wholelines>true</wholelines>
+						<font>HadesMeta</font>
+						<textcolor>silver</textcolor>
+						<label>$VAR[HadesPanePlotVar]</label>
+						<autoscroll delay="10000" time="3000" repeat="10000">!System.HasActiveModalDialog + Skin.HasSetting(autoscroll)</autoscroll>
+						<visible>$EXP[hades_songs]</visible>
+					</control>
+					<control type="group">
+						<top>16</top>
+						<width>$PARAM[width]</width>
+						<height>280</height>
+						<visible>[ListItem.IsCollection + String.IsEmpty(ListItem.Plot)] | [!String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album)]]</visible>
+						<include content="InfoList">
+							<param name="bottom" value="0" />
+							<param name="width" value="$PARAM[width]" />
+							<param name="sortby" value="year" />
+							<param name="sortorder" value="ascending" />
+							<param name="font" value="HadesMeta" />
+							<param name="visible" value="ListItem.IsCollection" />
+						</include>
+						<include content="InfoList">
+							<param name="list_id" value="42000" />
+							<param name="bottom" value="0" />
+							<param name="width" value="$PARAM[width]" />
+							<param name="sortby" value="year" />
+							<param name="sortorder" value="ascending" />
+							<param name="font" value="HadesMeta" />
+							<param name="item_label" value="$INFO[ListItem.Year,[COLOR grey],[/COLOR]    ]$INFO[ListItem.Label]" />
+							<param name="visible" value="String.IsEqual(ListItem.DBType,artist)" />
+						</include>
+						<include content="InfoList">
+							<param name="list_id" value="43000" />
+							<param name="bottom" value="0" />
+							<param name="width" value="$PARAM[width]" />
+							<param name="sortby" value="track" />
+							<param name="sortorder" value="ascending" />
+							<param name="font" value="HadesMeta" />
+							<param name="item_label" value="$INFO[ListItem.Duration,[COLOR grey],[/COLOR]    ]$INFO[ListItem.Label]" />
+							<param name="visible" value="String.IsEqual(ListItem.DBType,album)" />
+						</include>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="HadesPanePlace">
+		<definition>
+			<control type="group">
+				<left>96</left>
+				<top>list_top_offset</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<visible>$PARAM[visible]</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<include>HadesGroup</include>
+				<control type="image">
+					<centerleft>50%</centerleft>
+					<centertop>50%</centertop>
+					<width>112</width>
+					<height>112</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="silver">$VAR[HadesPlaceIconVar]</texture>
+				</control>
+				<control type="label">
+					<bottom>-84</bottom>
+					<height>62</height>
+					<aligny>center</aligny>
+					<font>HadesName</font>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!ListItem.IsParentFolder</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="HadesPanePicture">
+		<definition>
+			<control type="group">
+				<height>$PARAM[height]</height>
+				<width>$PARAM[width]</width>
+				<visible>!$EXP[hades_wide_art] + String.IsEmpty(ListItem.Art(poster)) + !String.StartsWith(ListItem.Icon,Default) + !String.IsEmpty(ListItem.Icon)</visible>
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<width>100%</width>
+					<height>100%</height>
+					<aspectratio align="left">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="hades/mask-square.png">$INFO[ListItem.Icon]</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- What a video is made of, a badge for each thing -->
+	<include name="HadesBadge">
+		<param name="visible">true</param>
+		<param name="height">40</param>
+		<definition>
+			<control type="button">
+				<width>auto</width>
+				<height>$PARAM[height]</height>
+				<font>HadesBadge</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>14</textoffsetx>
+				<enable>false</enable>
+				<textcolor>white</textcolor>
+				<disabledcolor>white</disabledcolor>
+				<texturefocus border="12" colordiffuse="80F7F6F2">hades/badge.png</texturefocus>
+				<texturenofocus border="12" colordiffuse="80F7F6F2">hades/badge.png</texturenofocus>
+				<label>$PARAM[label]</label>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="HadesBadges">
+		<include content="HadesBadge">
+			<param name="label" value="3D" />
+			<param name="visible" value="ListItem.IsStereoscopic" />
+		</include>
+		<include content="HadesBadge">
+			<param name="label" value="$VAR[HadesSizeVar]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.VideoResolution)" />
+		</include>
+		<include content="HadesBadge">
+			<param name="label" value="$VAR[VideoHDRType1Var]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.Property(HdrType.1))" />
+		</include>
+		<include content="HadesBadge">
+			<param name="label" value="$VAR[VideoHDRType2Var]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.Property(HdrType.2)) + !String.IsEqual(ListItem.Property(HdrType.1),ListItem.Property(HdrType.2))" />
+		</include>
+		<include content="HadesBadge">
+			<param name="label" value="$VAR[AudioCodecFlagVar]$VAR[AudioChannelsVar, ]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.AudioCodec)" />
+		</include>
+	</include>
+	<!-- The ground of the rows, as tall as the rows that there are -->
+	<include name="HadesGroundOf">
+		<control type="image">
+			<left>$PARAM[left]</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<texture border="28" colordiffuse="group">hades/r28.png</texture>
+			<visible>$PARAM[visible]</visible>
+		</control>
+	</include>
+	<include name="HadesGround">
+		<param name="left">800</param>
+		<param name="top">200</param>
+		<param name="width">1024</param>
+		<definition>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="780" />
+				<param name="visible" value="Integer.IsGreater(Container($PARAM[list_id]).NumAllItems,9)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="96" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,1)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="172" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,2)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="248" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,3)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="324" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,4)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="400" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,5)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="476" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,6)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="552" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,7)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="628" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,8)" />
+			</include>
+			<include content="HadesGroundOf">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="704" />
+				<param name="visible" value="Integer.IsEqual(Container($PARAM[list_id]).NumAllItems,9)" />
+			</include>
+		</definition>
+	</include>
+	<include name="ListContainer">
+		<param name="left">800</param>
+		<param name="width">1024</param>
+		<param name="content">true</param>
+		<param name="icon">$VAR[HadesRowIconVar]</param>
+		<param name="label">$VAR[ListLabelVar]</param>
+		<param name="label2">$VAR[ListLabel2Var]</param>
+		<param name="text_right">310</param>
+		<definition>
+			<include content="HadesGround">
+				<param name="list_id" value="$PARAM[list_id]" />
+				<param name="left" value="$PARAM[left]" />
+				<param name="width" value="$PARAM[width]" />
+			</include>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>210</top>
+				<width>$PARAM[width]</width>
+				<height>760</height>
+				<control type="list" id="$PARAM[list_id]">
+					<left>10</left>
+					<right>10</right>
+					<top>0</top>
+					<height>760</height>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<orientation>vertical</orientation>
+					<pagecontrol>$PARAM[list_id]600</pagecontrol>
+					<onleft>9000</onleft>
+					<onright condition="$EXP[hades_empty_files]">9702</onright>
+					<onright>$PARAM[list_id]600</onright>
+					<onup>$PARAM[list_id]</onup>
+					<ondown condition="$EXP[hades_empty_files]">9702</ondown>
+					<ondown>$PARAM[list_id]</ondown>
+					<viewtype label="$PARAM[viewtype_label]">list</viewtype>
+					<visible>$PARAM[content]</visible>
+					<include content="HadesRow">
+						<param name="list_id" value="$PARAM[list_id]" />
+						<param name="icon" value="$PARAM[icon]" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label2" value="$PARAM[label2]" />
+						<param name="text_right" value="$PARAM[text_right]" />
+					</include>
+				</control>
+				<control type="scrollbar" id="$PARAM[list_id]600">
+					<right>-26</right>
+					<top>10</top>
+					<width>10</width>
+					<height>740</height>
+					<onleft>$PARAM[list_id]</onleft>
+					<onright>$PARAM[list_id]</onright>
+					<orientation>vertical</orientation>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- A row of a list: a small picture, a name and, on the right, a value -->
+	<include name="HadesRow">
+		<param name="condition">true</param>
+		<param name="icon">$VAR[HadesRowIconVar]</param>
+		<param name="label">$VAR[HadesRowLabelVar]</param>
+		<param name="label2">$INFO[ListItem.Label2]</param>
+		<param name="text_left">86</param>
+		<param name="text_right">310</param>
+		<param name="mark" />
+		<param name="label2_right">28</param>
+		<definition>
+			<focusedlayout height="list_item_height" condition="$PARAM[condition]">
+				<control type="group">
+					<visible>Control.HasFocus($PARAM[list_id])</visible>
+					<control type="image">
+						<left>0</left>
+						<right>0</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+					</control>
+					<include content="HadesRowContent">
+						<param name="icon" value="$PARAM[icon]" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label2" value="$PARAM[label2]" />
+						<param name="text_left" value="$PARAM[text_left]" />
+						<param name="text_right" value="$PARAM[text_right]" />
+						<param name="mark" value="$PARAM[mark]" />
+						<param name="label2_right" value="$PARAM[label2_right]" />
+						<param name="colour" value="on_focus" />
+						<param name="soft" value="on_focus_soft" />
+						<param name="playing" value="on_focus" />
+						<param name="scroll" value="focus" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>!Control.HasFocus($PARAM[list_id])</visible>
+					<control type="image">
+						<left>0</left>
+						<right>0</right>
+						<top>0</top>
+						<bottom>0</bottom>
+						<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+					</control>
+					<include content="HadesRowContent">
+						<param name="icon" value="$PARAM[icon]" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label2" value="$PARAM[label2]" />
+						<param name="text_left" value="$PARAM[text_left]" />
+						<param name="text_right" value="$PARAM[text_right]" />
+						<param name="mark" value="$PARAM[mark]" />
+						<param name="label2_right" value="$PARAM[label2_right]" />
+					</include>
+				</control>
+			</focusedlayout>
+			<itemlayout height="list_item_height" condition="$PARAM[condition]">
+				<include content="HadesRowContent">
+					<param name="icon" value="$PARAM[icon]" />
+					<param name="label" value="$PARAM[label]" />
+					<param name="label2" value="$PARAM[label2]" />
+					<param name="text_left" value="$PARAM[text_left]" />
+					<param name="text_right" value="$PARAM[text_right]" />
+					<param name="mark" value="$PARAM[mark]" />
+					<param name="label2_right" value="$PARAM[label2_right]" />
+				</include>
+			</itemlayout>
+		</definition>
+	</include>
+	<include name="HadesRowContent">
+		<param name="colour">white</param>
+		<param name="soft">grey</param>
+		<param name="playing">warm</param>
+		<param name="scroll">false</param>
+		<param name="label2_right">28</param>
+		<definition>
+			<control type="image">
+				<left>30</left>
+				<centertop>50%</centertop>
+				<width>32</width>
+				<height>32</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$PARAM[soft]">$PARAM[icon]</texture>
+			</control>
+			<control type="label">
+				<left>$PARAM[text_left]</left>
+				<right>$PARAM[text_right]</right>
+				<top>0</top>
+				<bottom>0</bottom>
+				<aligny>center</aligny>
+				<font>HadesTab</font>
+				<textcolor>$PARAM[colour]</textcolor>
+				<selectedcolor>$PARAM[playing]</selectedcolor>
+				<label>$PARAM[label]</label>
+				<scroll>$PARAM[scroll]</scroll>
+			</control>
+			<control type="label">
+				<right>$PARAM[label2_right]</right>
+				<width>274</width>
+				<top>0</top>
+				<bottom>0</bottom>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>HadesMeta</font>
+				<textcolor>$PARAM[soft]</textcolor>
+				<selectedcolor>$PARAM[soft]</selectedcolor>
+				<label>$PARAM[label2]</label>
+			</control>
+			<control type="image">
+				<right>28</right>
+				<centertop>50%</centertop>
+				<width>32</width>
+				<height>32</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$PARAM[soft]">$PARAM[mark]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="ListThumbInfoPanel">
+		<param name="fallback_image"></param>
+		<param name="flip_bg">false</param>
+		<definition>
+			<include content="HadesPane">
+				<param name="width" value="440" />
+				<param name="height" value="248" />
+				<param name="square" value="300" />
+				<param name="poster" value="200" />
+				<param name="record" value="360" />
+				<param name="song" value="440" />
+			</include>
+		</definition>
+	</include>
+	<expression name="hades_records">Window.IsActive(music) + [Container.Content(albums) | Container.Content(artists)]</expression>
+	<expression name="hades_songs">Window.IsActive(music) + Container.Content(songs)</expression>
+	<!-- a record is square, whatever else its artist has -->
+	<expression name="hades_wide_art">!Window.IsActive(music) + !Window.IsActive(musicplaylist) + [!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | [String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))]]</expression>
+	<expression name="hades_bare_folder">[ListItem.IsFolder + String.IsEmpty(ListItem.DBType) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Plot) + String.IsEmpty(ListItem.Property(Addon.Summary)) + String.IsEmpty(ListItem.Property(Addon.Description)) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]]</expression>
+</includes>

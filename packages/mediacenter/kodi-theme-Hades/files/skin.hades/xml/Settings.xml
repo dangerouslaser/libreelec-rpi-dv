@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>9001</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="multiimage">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="fade" start="0" end="100" time="400" reversible="true" condition="!Window.Previous(SettingsCategory.xml)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" reversible="true" condition="!Window.Next(SettingsCategory.xml)">WindowClose</animation>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<imagepath colordiffuse="D0FFFFFF">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
+			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
+		</control>
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<texture>hades/setting-shade.png</texture>
+			<visible>![!Player.HasMedia + String.IsEmpty(Skin.String(HomeFanart.path)) + String.IsEmpty(Skin.String(background_overlay))]</visible>
+		</control>
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture>hades/meridian.png</texture>
+			<visible>!Player.HasMedia + String.IsEmpty(Skin.String(HomeFanart.path)) + String.IsEmpty(Skin.String(background_overlay))</visible>
+		</control>
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<aspectratio>stretch</aspectratio>
+			<texture>hades/setting-veil.png</texture>
+			<visible>!Player.HasMedia + String.IsEmpty(Skin.String(HomeFanart.path)) + String.IsEmpty(Skin.String(background_overlay))</visible>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1920</width>
+			<height>1080</height>
+			<include>OpenClose_Right</include>
+			<control type="panel" id="9001">
+				<onup>Control.SetFocus(9000,$INFO[Container(9001).Column],absolute)</onup>
+				<onup condition="Integer.IsGreater(Container(9000).NumItems,4)">Down</onup>
+				<ondown>Control.SetFocus(9000,$INFO[Container(9001).Column],absolute)</ondown>
+				<left>82</left>
+				<top>186</top>
+				<width>1756</width>
+				<height>556</height>
+				<itemlayout width="438" height="278">
+					<include content="HadesPlace">
+						<param name="list_id" value="9001" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="438" height="278">
+					<include content="HadesPlace">
+						<param name="list_id" value="9001" />
+						<param name="focused" value="true" />
+					</include>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>$LOCALIZE[14200]</label>
+						<onclick>ActivateWindow(PlayerSettings)</onclick>
+						<icon>hades/play.png</icon>
+						<label2>$LOCALIZE[14215], $LOCALIZE[14216], $LOCALIZE[14087], $LOCALIZE[287]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[14211]</label>
+						<onclick>ActivateWindow(MediaSettings)</onclick>
+						<icon>hades/collection.png</icon>
+						<label2>$LOCALIZE[14202], $LOCALIZE[14215], $LOCALIZE[14216], $LOCALIZE[14217]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[14204]</label>
+						<onclick>ActivateWindow(PVRSettings)</onclick>
+						<icon>hades/livetv.png</icon>
+						<label2>$LOCALIZE[14301], $LOCALIZE[22020], $LOCALIZE[19043]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[14036]</label>
+						<onclick>ActivateWindow(ServiceSettings)</onclick>
+						<icon>hades/services.png</icon>
+						<label2>$LOCALIZE[14223], $LOCALIZE[20187], $LOCALIZE[1200], $LOCALIZE[8]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[15016]</label>
+						<visible>System.GetBool(gamesgeneral.enable)</visible>
+						<onclick>ActivateWindow(GameSettings)</onclick>
+						<icon>hades/games.png</icon>
+						<label2>$LOCALIZE[16000], $LOCALIZE[15312]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[14206]</label>
+						<onclick>ActivateWindow(InterfaceSettings)</onclick>
+						<icon>hades/surface.png</icon>
+						<label2>$LOCALIZE[166], $LOCALIZE[14222], $LOCALIZE[360]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[13200]</label>
+						<onclick>ActivateWindow(Profiles)</onclick>
+						<icon>hades/profiles.png</icon>
+						<label2>$LOCALIZE[20096], $LOCALIZE[13200]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[13000]</label>
+						<onclick>ActivateWindow(SystemSettings)</onclick>
+						<icon>hades/settings.png</icon>
+						<label2>$LOCALIZE[14220], $LOCALIZE[14221]</label2>
+					</item>
+				</content>
+			</control>
+			<control type="panel" id="9000">
+				<onup>Control.SetFocus(9001,$INFO[Container(9000).Column],absolute)</onup>
+				<onup>Down</onup>
+				<ondown>Control.SetFocus(9001,$INFO[Container(9000).Column],absolute)</ondown>
+				<left>82</left>
+				<top>760</top>
+				<width>1756</width>
+				<height>264</height>
+				<itemlayout width="438" height="132">
+					<include content="HadesPlaceSmall">
+						<param name="list_id" value="9000" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="438" height="132">
+					<include content="HadesPlaceSmall">
+						<param name="list_id" value="9000" />
+						<param name="focused" value="true" />
+					</include>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>$LOCALIZE[10003]</label>
+						<onclick>ActivateWindow(filemanager)</onclick>
+						<icon>hades/folder.png</icon>
+						<label2>$LOCALIZE[1024], $LOCALIZE[115], $LOCALIZE[116]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[24001]</label>
+						<onclick>ActivateWindow(addonbrowser)</onclick>
+						<icon>hades/addons.png</icon>
+						<label2>$LOCALIZE[24998], $LOCALIZE[24033]</label2>
+					</item>
+					<item>
+						<label>$LOCALIZE[138]</label>
+						<onclick>ActivateWindow(systeminfo)</onclick>
+						<icon>hades/info.png</icon>
+						<label2>$LOCALIZE[20037], $LOCALIZE[13277], $LOCALIZE[13279], $LOCALIZE[13281]</label2>
+					</item>
+					<item>
+						<label>LibreELEC</label>
+						<onclick>RunAddon(service.libreelec.settings)</onclick>
+						<icon>special://xbmc/media/vendor_icon.png</icon>
+						<visible>System.AddonIsEnabled(service.libreelec.settings)</visible>
+						<label2>$LOCALIZE[857], $LOCALIZE[705], $LOCALIZE[14036], $LOCALIZE[14303]</label2>
+					</item>
+
+
+					<item>
+						<label>$LOCALIZE[31067]</label>
+						<onclick>ActivateWindow(eventlog)</onclick>
+						<icon>hades/activity.png</icon>
+						<visible>!System.HasAddon(service.libreelec.settings)</visible>
+						<label2>$LOCALIZE[36431]</label2>
+					</item>
+				</content>
+			</control>
+		</control>
+		<include content="TopBar">
+			<param name="breadcrumbs_label" value="$LOCALIZE[5]" />
+		</include>
+		<include>BottomBar</include>
+	</controls>
+</window>

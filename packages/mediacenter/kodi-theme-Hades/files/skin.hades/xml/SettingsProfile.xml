@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="multiimage">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<fadetime>600</fadetime>
+			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<imagepath background="true" colordiffuse="D0FFFFFF">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
+			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1920</width>
+			<height>1080</height>
+			<control type="list" id="9000">
+				<onleft>9100</onleft>
+				<onright>9100</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<scrolltime>300</scrolltime>
+				<left>68</left>
+				<top>210</top>
+				<width>470</width>
+				<height>684</height>
+				<itemlayout width="470" height="76">
+					<control type="label">
+						<left>28</left>
+						<width>414</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>HadesTab</font>
+						<textcolor>silver</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="470" height="76">
+					<control type="group">
+						<visible>Control.HasFocus(9000)</visible>
+						<control type="image">
+							<width>470</width>
+							<height>76</height>
+							<texture border="22" colordiffuse="focus">hades/r22.png</texture>
+						</control>
+						<control type="label">
+							<left>28</left>
+							<width>414</width>
+							<height>76</height>
+							<aligny>center</aligny>
+							<font>HadesTab</font>
+							<textcolor>on_focus</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>focus</scroll>
+						</control>
+					</control>
+					<control type="group">
+						<visible>!Control.HasFocus(9000)</visible>
+						<control type="image">
+							<width>470</width>
+							<height>76</height>
+							<texture border="22" colordiffuse="rest">hades/r22.png</texture>
+						</control>
+						<control type="label">
+							<left>28</left>
+							<width>414</width>
+							<height>76</height>
+							<aligny>center</aligny>
+							<font>HadesTab</font>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</focusedlayout>
+				<content>
+					<item id="1">
+						<label>$LOCALIZE[128]</label>
+						<onclick>noop</onclick>
+						<icon />
+					</item>
+					<item id="2">
+						<label>$LOCALIZE[13200]</label>
+						<onclick>noop</onclick>
+						<icon />
+					</item>
+				</content>
+			</control>
+			<control type="group" id="9100">
+				<include>OpenClose_Right</include>
+				<include content="HadesGroup">
+					<param name="left" value="592" />
+					<param name="top" value="200" />
+					<param name="width" value="1232" />
+					<param name="height" value="172" />
+					<param name="visible" value="Container(9000).Hasfocus(1)" />
+				</include>
+				<control type="grouplist" id="9001">
+					<visible>Container(9000).Hasfocus(1)</visible>
+					<onleft>9000</onleft>
+					<onright>9000</onright>
+					<onup>9001</onup>
+					<ondown>9001</ondown>
+					<control type="radiobutton" id="4">
+						<label>$LOCALIZE[31057]</label>
+						<width>1212</width>
+						<include>HadesPreference</include>
+						<include>HadesSwitch</include>
+						<textwidth>1060</textwidth>
+					</control>
+					<control type="button" id="5">
+						<label>$LOCALIZE[31058]</label>
+						<label2>$INFO[System.ProfileAutoLogin]</label2>
+						<enable>!Window.IsVisible(ProfileSettings) + !System.HasLoginScreen</enable>
+						<width>1212</width>
+						<include>HadesPreference</include>
+					</control>
+					<left>602</left>
+					<top>210</top>
+					<width>1212</width>
+					<height>684</height>
+				</control>
+				<control type="panel" id="2">
+					<visible>Container(9000).Hasfocus(2)</visible>
+					<onleft>9000</onleft>
+					<onright>9000</onright>
+					<onup>2</onup>
+					<ondown>2</ondown>
+					<scrolltime>200</scrolltime>
+					<left>578</left>
+					<top>186</top>
+					<width>1260</width>
+					<height>800</height>
+					<itemlayout width="314" height="390">
+						<include content="HadesPerson">
+							<param name="list_id" value="2" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="314" height="390">
+						<include content="HadesPerson">
+							<param name="list_id" value="2" />
+							<param name="focused" value="true" />
+						</include>
+					</focusedlayout>
+				</control>
+			</control>
+		</control>
+		<include content="TopBar">
+			<param name="breadcrumbs_label" value="$LOCALIZE[10034]" />
+		</include>
+		<include>BottomBar</include>
+	</controls>
+</window>

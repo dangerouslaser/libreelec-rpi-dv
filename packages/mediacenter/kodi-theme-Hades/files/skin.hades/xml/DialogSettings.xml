@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hades. Estuary by phil65 (Team Kodi), see LICENSE.txt. -->
+<window>
+	<defaultcontrol>5</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<include condition="!$EXP[HadesPlayerSettings]">HadesSettingsMiddle</include>
+		<include condition="$EXP[HadesPlayerSettings]">HadesSettingsAside</include>
+	</controls>
+</window>

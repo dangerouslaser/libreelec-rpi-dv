@@ -1,0 +1,2499 @@
+# Kodi Media Center language file
+# Addon Name: Estuary
+# Addon id: skin.estuary
+# Addon Provider: phil65, Ichabod Fletchman
+msgid ""
+msgstr ""
+"Project-Id-Version: KODI Main\n"
+"Report-Msgid-Bugs-To: https://github.com/xbmc/xbmc/issues/\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2021-07-22 14:58+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Malayalam (India) <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-estuary/ml_in/>\n"
+"Language: ml_in\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.7.2\n"
+
+msgctxt "#31000"
+msgid "Now playing"
+msgstr ""
+
+msgctxt "#31001"
+msgid "Search..."
+msgstr ""
+
+msgctxt "#31002"
+msgid "Show media fanart as background"
+msgstr ""
+
+msgctxt "#31003"
+msgid "Cinema mode"
+msgstr ""
+
+msgctxt "#31004"
+msgid "Change mode"
+msgstr ""
+
+msgctxt "#31005"
+msgid "Watch as 2D"
+msgstr ""
+
+msgctxt "#31006"
+msgid "Random movies"
+msgstr ""
+
+msgctxt "#31007"
+msgid "Unwatched movies"
+msgstr ""
+
+msgctxt "#31008"
+msgid "Enable category widgets"
+msgstr ""
+
+msgctxt "#31009"
+msgid "Download icons"
+msgstr ""
+
+msgctxt "#31010"
+msgid "In progress movies"
+msgstr ""
+
+msgctxt "#31011"
+msgid "Most played albums"
+msgstr ""
+
+msgctxt "#31012"
+msgid "Random albums"
+msgstr ""
+
+msgctxt "#31013"
+msgid "Random artists"
+msgstr ""
+
+msgctxt "#31014"
+msgid "Unplayed albums"
+msgstr ""
+
+#. home screen recordings widget: recent tv / radio recordings
+msgctxt "#31015"
+msgid "Recent recordings"
+msgstr ""
+
+#. home screen channel widget: recently played tv channels. (please note that in some non-english languages #31018 and #31016 might not be equal)
+msgctxt "#31016"
+msgid "Recently played channels"
+msgstr ""
+
+msgctxt "#31017"
+msgid "Rated"
+msgstr ""
+
+#. home screen channel widget: recently played radio channels. (please note that in some non-english languages #31018 and #31016 might not be equal)
+msgctxt "#31018"
+msgid "Recently played channels"
+msgstr ""
+
+msgctxt "#31019"
+msgid "Forecast"
+msgstr ""
+
+msgctxt "#31020"
+msgid "Actions"
+msgstr ""
+
+msgctxt "#31021"
+msgid "Misc options"
+msgstr ""
+
+msgctxt "#31022"
+msgid "Sort by"
+msgstr ""
+
+msgctxt "#31023"
+msgid "Viewtype"
+msgstr ""
+
+msgctxt "#31024"
+msgid "Choose rating to display for media items"
+msgstr ""
+
+msgctxt "#31025"
+msgid "No favourites found. You can add items from media and other views by using the context menu."
+msgstr ""
+
+msgctxt "#31026"
+msgid "Timeshift"
+msgstr ""
+
+msgctxt "#31027"
+msgid "Next aired"
+msgstr ""
+
+msgctxt "#31028"
+msgid "Show fanart"
+msgstr ""
+
+msgctxt "#31029"
+msgid "Last logged in"
+msgstr ""
+
+#. Label to show the system memory usage
+msgctxt "#31030"
+msgid "System memory usage"
+msgstr ""
+
+msgctxt "#31031"
+msgid "Version info"
+msgstr ""
+
+msgctxt "#31032"
+msgid "Order"
+msgstr ""
+
+msgctxt "#31033"
+msgid "Your rating"
+msgstr ""
+
+msgctxt "#31034"
+msgid "Extended info"
+msgstr ""
+
+msgctxt "#31035"
+msgid "Pages"
+msgstr ""
+
+msgctxt "#31036"
+msgid "items"
+msgstr ""
+
+msgctxt "#31037"
+msgid "Selected track"
+msgstr ""
+
+msgctxt "#31038"
+msgid "Rewind"
+msgstr ""
+
+msgctxt "#31039"
+msgid "Fast forward"
+msgstr ""
+
+msgctxt "#31040"
+msgid "Edit widgets"
+msgstr ""
+
+# empty string with id 31040
+msgctxt "#31041"
+msgid "Camera manufacturer"
+msgstr ""
+
+msgctxt "#31042"
+msgid "Playlist options"
+msgstr ""
+
+msgctxt "#31043"
+msgid "Set the type and add rules to create a smart playlist. These playlists are dynamic and include all media items from your database which apply to your chosen rules."
+msgstr ""
+
+msgctxt "#31044"
+msgid "Add group"
+msgstr ""
+
+msgctxt "#31045"
+msgid "Rename group"
+msgstr ""
+
+msgctxt "#31046"
+msgid "Delete group"
+msgstr ""
+
+msgctxt "#31047"
+msgid "Movie title format"
+msgstr ""
+
+# empty string with id 31047
+msgctxt "#31048"
+msgid "Available"
+msgstr ""
+
+msgctxt "#31049"
+msgid "Original title"
+msgstr ""
+
+msgctxt "#31050"
+msgid "Original title (Localised title)"
+msgstr ""
+
+msgctxt "#31051"
+msgid "Localised title (Original title)"
+msgstr ""
+
+# empty strings from id 31049 to 31051
+msgctxt "#31052"
+msgid "filtered"
+msgstr ""
+
+msgctxt "#31053"
+msgid "Arial based"
+msgstr ""
+
+msgctxt "#31054"
+msgid "Press [B]Left[/B] to step back, or [B]Right[/B] to step forward"
+msgstr ""
+
+msgctxt "#31055"
+msgid "Press [B]Right[/B] to frame advance"
+msgstr ""
+
+msgctxt "#31056"
+msgid "Go to playlist"
+msgstr ""
+
+msgctxt "#31057"
+msgid "Show login screen on startup"
+msgstr ""
+
+msgctxt "#31058"
+msgid "Automatic Login on startup"
+msgstr ""
+
+msgctxt "#31061"
+msgid "Main menu items"
+msgstr ""
+
+msgctxt "#31062"
+msgid "Choose weather fanart pack"
+msgstr ""
+
+msgctxt "#31063"
+msgid "Sections"
+msgstr ""
+
+# empty string with id 31064
+msgctxt "#31065"
+msgid "Video playlist"
+msgstr ""
+
+msgctxt "#31066"
+msgid "Music playlist"
+msgstr ""
+
+msgctxt "#31067"
+msgid "Event log"
+msgstr ""
+
+msgctxt "#31068"
+msgid "Choose presets"
+msgstr ""
+
+msgctxt "#31069"
+msgid "Last Updated"
+msgstr ""
+
+# empty string with id 31070
+msgctxt "#31071"
+msgid "by"
+msgstr ""
+
+msgctxt "#31072"
+msgid "Power Options"
+msgstr ""
+
+msgctxt "#31073"
+msgid "Total length"
+msgstr ""
+
+msgctxt "#31074"
+msgid "Total duration"
+msgstr ""
+
+msgctxt "#31075"
+msgid "Movie sets"
+msgstr ""
+
+# empty strings from id 31076 to 31078
+msgctxt "#31079"
+msgid "Cast not available"
+msgstr ""
+
+msgctxt "#31080"
+msgid "Ends at"
+msgstr ""
+
+#. Label to highlight that live stream is being played
+msgctxt "#31081"
+msgid "Live"
+msgstr ""
+
+# empty string with id 31081
+msgctxt "#31082"
+msgid "Lyrics add-on"
+msgstr ""
+
+msgctxt "#31083"
+msgid "Lyrics add-on settings"
+msgstr ""
+
+msgctxt "#31084"
+msgid "Visualisation settings"
+msgstr ""
+
+# empty strings from id 31085 to 31088
+msgctxt "#31089"
+msgid "Available groups"
+msgstr ""
+
+# empty strings from id 31090 to 31091
+msgctxt "#31092"
+msgid "Video menu"
+msgstr ""
+
+msgctxt "#31093"
+msgid "Show weather info in top bar"
+msgstr ""
+
+# empty string with id 31094
+msgctxt "#31095"
+msgid "Use slide animations"
+msgstr ""
+
+msgctxt "#31096"
+msgid "Local subtitle available"
+msgstr ""
+
+msgctxt "#31097"
+msgid "Channel options"
+msgstr ""
+
+msgctxt "#31098"
+msgid "Select your Kodi user profile[CR]to login and continue"
+msgstr ""
+
+#. viewtype name
+msgctxt "#31099"
+msgid "IconWall"
+msgstr ""
+
+#. viewtype name
+msgctxt "#31100"
+msgid "Shift"
+msgstr ""
+
+#. viewtype name
+msgctxt "#31101"
+msgid "InfoWall"
+msgstr ""
+
+#. viewtype name
+msgctxt "#31102"
+msgid "Wall"
+msgstr ""
+
+msgctxt "#31103"
+msgid "Enter text here..."
+msgstr ""
+
+msgctxt "#31104"
+msgid "Your library is currently empty. In order to populate it with your personal media, enter \"Files\" section, add a media source and configure it. After the source has been added and indexed you will be able to browse your library."
+msgstr ""
+
+msgctxt "#31105"
+msgid "Add video sources and set the appropriate content type in order to populate your video libraries."
+msgstr ""
+
+msgctxt "#31106"
+msgid "Teletext"
+msgstr ""
+
+#. viewtype name
+msgctxt "#31107"
+msgid "WideList"
+msgstr ""
+
+#. viewtype name
+msgctxt "#31108"
+msgid "MediaList"
+msgstr ""
+
+# empty strings from id 31108 to 31108
+msgctxt "#31109"
+msgid "Video streams"
+msgstr ""
+
+# empty strings from id 31108 to 31109
+msgctxt "#31110"
+msgid "Enter files section"
+msgstr ""
+
+msgctxt "#31111"
+msgid "View your personal pictures or download one of the many image add-ons from the official repository."
+msgstr ""
+
+msgctxt "#31112"
+msgid "Audio streams"
+msgstr ""
+
+msgctxt "#31113"
+msgid "Search local library"
+msgstr ""
+
+msgctxt "#31114"
+msgid "Search YouTube"
+msgstr ""
+
+msgctxt "#31115"
+msgid "Subtitles streams"
+msgstr ""
+
+msgctxt "#31116"
+msgid "Remove this main menu item"
+msgstr ""
+
+msgctxt "#31117"
+msgid "Edit nodes"
+msgstr ""
+
+msgctxt "#31118"
+msgid "Enter add-on browser"
+msgstr ""
+
+msgctxt "#31119"
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
+msgstr ""
+
+msgctxt "#31120"
+msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
+msgstr ""
+
+msgctxt "#31121"
+msgid "Set weather provider"
+msgstr ""
+
+msgctxt "#31122"
+msgid "Unwatched TV Shows"
+msgstr ""
+
+msgctxt "#31123"
+msgid "Same director"
+msgstr ""
+
+msgctxt "#31124"
+msgid "Media Details"
+msgstr ""
+
+# empty string with id 31124
+msgctxt "#31125"
+msgid "Press up for actor info"
+msgstr ""
+
+msgctxt "#31126"
+msgid "Press OK to read plot"
+msgstr ""
+
+msgctxt "#31127"
+msgid "Show icons"
+msgstr ""
+
+msgctxt "#31128"
+msgid "Contributors"
+msgstr ""
+
+msgctxt "#31129"
+msgid "General settings applying to all areas of the skin."
+msgstr ""
+
+msgctxt "#31130"
+msgid "Main menu-related settings: Configure the home screen to your likings."
+msgstr ""
+
+msgctxt "#31131"
+msgid "Choose skin fanart pack"
+msgstr ""
+
+msgctxt "#31132"
+msgid "Select Program"
+msgstr ""
+
+msgctxt "#31133"
+msgid "Select Resolution"
+msgstr ""
+
+msgctxt "#31134"
+msgid "Remaining"
+msgstr ""
+
+msgctxt "#31135"
+msgid "Binary"
+msgstr ""
+
+msgctxt "#31136"
+msgid "Click here to see latest changes..."
+msgstr ""
+
+#. Label to show PVR info page
+msgctxt "#31137"
+msgid "PVR"
+msgstr ""
+
+#. Label to show player info page
+msgctxt "#31138"
+msgid "Player"
+msgstr ""
+
+#. Label to show video decoder name
+msgctxt "#31139"
+msgid "Video decoder"
+msgstr ""
+
+#. Label to show the video pixel format
+msgctxt "#31140"
+msgid "Pixel format"
+msgstr ""
+
+msgctxt "#31141"
+msgid "Changes for version"
+msgstr ""
+
+msgctxt "#31142"
+msgid "Play speed"
+msgstr ""
+
+msgctxt "#31143"
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
+msgstr ""
+
+msgctxt "#31144"
+msgid "Enter add-on browser"
+msgstr ""
+
+msgctxt "#31145"
+msgid "Search add-ons"
+msgstr ""
+
+msgctxt "#31146"
+msgid "In cinemas"
+msgstr ""
+
+msgctxt "#31147"
+msgid "In cinemas soon"
+msgstr ""
+
+msgctxt "#31148"
+msgid "Categories"
+msgstr ""
+
+msgctxt "#31149"
+msgid "Choose genre fanart pack"
+msgstr ""
+
+msgctxt "#31150"
+msgid "Origin"
+msgstr ""
+
+msgctxt "#31151"
+msgid "Unwatched music videos"
+msgstr ""
+
+msgctxt "#31152"
+msgid "Random music videos"
+msgstr ""
+
+msgctxt "#31153"
+msgid "You do not have any add-ons of this type installed. Enter the add-on browser to download add-ons created by our community."
+msgstr ""
+
+msgctxt "#31154"
+msgid "Press OK to switch between locations"
+msgstr ""
+
+msgctxt "#31155"
+msgid "No bookmarks created yet."
+msgstr ""
+
+msgctxt "#31156"
+msgid "Choose background pattern"
+msgstr ""
+
+msgctxt "#31157"
+msgid "Edit categories"
+msgstr ""
+
+msgctxt "#31158"
+msgid "Touch mode"
+msgstr ""
+
+msgctxt "#31159"
+msgid "Artwork"
+msgstr ""
+
+msgctxt "#31160"
+msgid "Show media flags"
+msgstr ""
+
+msgctxt "#31161"
+msgid "Numeric pad"
+msgstr ""
+
+msgctxt "#31162"
+msgid "Play your personal games or download one of the many game add-ons from the official repository."
+msgstr ""
+
+msgctxt "#31163"
+msgid "Show Fanart background"
+msgstr ""
+
+#. Choose profile identifier
+msgctxt "#31164"
+msgid "Choose kind of profile identification"
+msgstr ""
+
+#. Label for the kind of profile identification
+msgctxt "#31165"
+msgid "Profile name"
+msgstr ""
+
+#. Label for the kind of profile identification
+msgctxt "#31166"
+msgid "Profile avatar"
+msgstr ""
+
+#. Label of a setting
+msgctxt "#31167"
+msgid "Animate background"
+msgstr ""
+
+#. Label of a setting
+msgctxt "#31168"
+msgid "Show posters instead of thumbs for musicvideos"
+msgstr ""
+
+#. Description label for skin settings area
+msgctxt "#31169"
+msgid "Artwork related settings."
+msgstr ""
+
+#. Label for OSD settings category
+msgctxt "#31170"
+msgid "On screen display"
+msgstr ""
+
+#. Helper text for the label of OSD settings category
+msgctxt "#31171"
+msgid "On screen display (OSD) related settings"
+msgstr ""
+
+#. Setting Automatically close video OSD
+msgctxt "#31172"
+msgid "Automatically close video OSD"
+msgstr ""
+
+#. Setting auto close time for video osd
+msgctxt "#31173"
+msgid "Video OSD autoclose time (seconds)"
+msgstr ""
+
+#. Setting to control what happens when clicking a music album on the home screen
+msgctxt "#31174"
+msgid "Default select action for albums on the home screen"
+msgstr ""
+
+#. Setting to control what happens when clicking a TV show on the home screen
+msgctxt "#31175"
+msgid "Default select action for TV shows on the home screen"
+msgstr ""
+
+#. Setting to control what happens when clicking a movie set on the home screen
+msgctxt "#31176"
+msgid "Default select action for movie sets on the home screen"
+msgstr ""
+
+msgctxt "#31177"
+msgid "Choose weather icon pack"
+msgstr ""
+
+# empty strings from id 31177 to 31596
+#. Button to select Player Process Info window
+msgctxt "#31597"
+msgid "Player info"
+msgstr ""
+
+#. Label to show player cache
+msgctxt "#31598"
+msgid "Player cache"
+msgstr ""
+
+#. Label to show the video codec name
+msgctxt "#31599"
+msgid "Audio decoder"
+msgstr ""
+
+# empty strings from id 31170 to 31599
+#. Label to show the video codec name
+msgctxt "#31600"
+msgid "Video codec"
+msgstr ""
+
+#. Label to show the video resolution
+msgctxt "#31601"
+msgid "Video resolution"
+msgstr ""
+
+#. Label to show the video aspect
+msgctxt "#31602"
+msgid "Video aspect"
+msgstr ""
+
+#. Label to show the video bitrate
+msgctxt "#31603"
+msgid "Video bitrate"
+msgstr ""
+
+#. Label to show the audio codec name
+msgctxt "#31604"
+msgid "Audio codec"
+msgstr ""
+
+#. Label to show the number of audio channels
+msgctxt "#31605"
+msgid "Audio channels"
+msgstr ""
+
+#. Label to show the audio bitrate
+msgctxt "#31606"
+msgid "Audio bitrate"
+msgstr ""
+
+#. Label to show the screen resolution
+msgctxt "#31607"
+msgid "Screen resolution"
+msgstr ""
+
+#. Label to show the system rendering speed
+msgctxt "#31608"
+msgid "System rendering speed"
+msgstr ""
+
+#. Label to show the system CPU usage
+msgctxt "#31609"
+msgid "System CPU usage"
+msgstr ""
+
+#. Label to show the media (metadata) info page
+msgctxt "#31610"
+msgid "Media"
+msgstr ""
+
+#. Label to show the system info page
+msgctxt "#31611"
+msgid "System"
+msgstr ""
+
+#. Audio channels
+msgctxt "#31612"
+msgid "channels"
+msgstr ""
+
+#. Label to show the subtitle decoder name
+msgctxt "#31613"
+msgid "Subtitle decoder"
+msgstr ""
+
+#. Label to show the subtitle codec name
+msgctxt "#31614"
+msgid "Subtitle codec"
+msgstr ""
+
+#. Label to show the subtitle language
+msgctxt "#31615"
+msgid "Subtitle language"
+msgstr ""
+
+msgctxt "#31708"
+msgid "See every value (L1 to L255, RPU)"
+msgstr ""
+
+msgctxt "#31709"
+msgid "this part of the file has no Dolby Vision data"
+msgstr ""
+
+msgctxt "#31710"
+msgid "\\"Dolby Vision for 3D films shown in 2D\\" is off"
+msgstr ""
+
+msgctxt "#31711"
+msgid "Depth of the whole 3D picture"
+msgstr ""
+
+msgctxt "#31712"
+msgid "Swap the eyes (until Kodi is closed)"
+msgstr ""
+
+msgctxt "#31713"
+msgid "This 3D video is shown with fewer pictures a second, at even distances: the graphics card does not draw them all in time."
+msgstr ""
+
+msgctxt "#31714"
+msgid "Copying the pictures of the two views of this 3D video takes longer than there is time for. Both views are shown."
+msgstr ""
+
+msgctxt "#31715"
+msgid "The graphics card does not draw all the pictures of this 3D video in time. Both views are shown."
+msgstr ""
+
+msgctxt "#31716"
+msgid "Searches in"
+msgstr ""
+
+msgctxt "#31717"
+msgid "Clear recent searches"
+msgstr ""
+
+msgctxt "#31718"
+msgid "Recent searches"
+msgstr ""
+
+msgctxt "#31719"
+msgid "Picture-in-picture commentary"
+msgstr ""
+
+msgctxt "#31720"
+msgid "You can try it: \\"HDR10+ over DisplayPort\\" in Settings > System > Display (Expert level)."
+msgstr ""
+
+msgctxt "#31721"
+msgid "This display takes Dolby Vision, which can carry the brightness data of each scene: \\"Play HDR10+ videos as Dolby Vision\\"."
+msgstr ""
+
+msgctxt "#31722"
+msgid "This film has a later version of HDR10+ than this display, which gets the HDR10 picture that the film also carries."
+msgstr ""
+
+msgctxt "#31723"
+msgid "NVIDIA graphics do not send HDR10+ with a 3D picture, so the display gets the HDR10 picture that the film also carries."
+msgstr ""
+
+msgctxt "#31724"
+msgid "HDR10+ is off on DisplayPort outputs, the one behind the HDMI port of many mini PCs included: the display gets HDR10."
+msgstr ""
+
+msgctxt "#31725"
+msgid "This output of the PC does not send HDR10+, so the display gets the HDR10 picture that the film also carries."
+msgstr ""
+
+msgctxt "#31726"
+msgid "This display has no HDR10+, so it gets the HDR10 picture that the film also carries."
+msgstr ""
+
+msgctxt "#31727"
+msgid "HDR10, not HDR10+"
+msgstr ""
+
+msgctxt "#31728"
+msgid "How much the fine detail is strengthened after the picture is enlarged. 0 is the picture as the video has it."
+msgstr ""
+
+msgctxt "#31729"
+msgid "Most videos carry their colour at half the size. Enlarging it can leave a faint line along strong edges; here it is taken out, and the detail stays."
+msgstr ""
+
+msgctxt "#31730"
+msgid "Steps of colour in skies and dark walls. An 8-bit video has too few values for them; Hades fills in the ones between, never more than half a step away from the video."
+msgstr ""
+
+msgctxt "#31731"
+msgid "Hades in your browser"
+msgstr ""
+
+msgctxt "#31732"
+msgid "Try again"
+msgstr ""
+
+msgctxt "#31733"
+msgid "There is nothing here now"
+msgstr ""
+
+msgctxt "#31734"
+msgid "Use an add-on in Hades search"
+msgstr ""
+
+msgctxt "#31735"
+msgid "Show a folder of an add-on on Home"
+msgstr ""
+
+msgctxt "#31736"
+msgid "the menus are in a 3D mode that splits the screen between the eyes"
+msgstr "മെനുകൾ സ്ക്രീനിനെ കണ്ണുകൾക്കിടയിൽ വിഭജിക്കുന്ന 3D മോഡിലാണ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do: an HDR video on the HDMI port of Intel graphics of display version 9 (HD and UHD 6xx),
+#. which has no HDR property without that setting (the label of #52970, in System > HDR)
+msgctxt "#31737"
+msgid "Turn on \"HDR over HDMI on this Intel graphics\" in System > HDR (Expert level); it takes effect from the next start."
+msgstr "സിസ്റ്റം > HDR-ൽ (വിദഗ്ധ തലം) \"ഈ Intel ഗ്രാഫിക്സിൽ HDMI വഴി HDR\" ഓണാക്കുക; അടുത്ത ആരംഭം മുതൽ പ്രാബല്യത്തിൽ വരും."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: a Dolby Vision block that is not taken (in an EDID block that is not valid, several different ones, or one too short; the log says which)
+msgctxt "#31738"
+msgid "A block that Hades cannot use"
+msgstr "Hades-ന് ഉപയോഗിക്കാനാകാത്ത ബ്ലോക്ക്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: a Dolby Vision block that asks for the older signalling, the HDMI 1.4b vendor InfoFrame
+msgctxt "#31739"
+msgid "HDMI 1.4b signalling"
+msgstr "HDMI 1.4b സിഗ്നലിങ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: a Dolby Vision block of the Low-Latency mode only (a TV input in its game mode)
+msgctxt "#31740"
+msgid "Low-Latency only"
+msgstr "Low-Latency മാത്രം"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: the Dolby Vision modes of its block (Standard and Low-Latency (v2); the names of the modes are not translated)
+msgctxt "#31741"
+msgid "Standard and Low-Latency"
+msgstr "Standard, Low-Latency"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: a VRR range without its highest rate (from 40 Hz)
+msgctxt "#31742"
+msgid "from"
+msgstr "മുതൽ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: between the lowest and the highest rate of VRR (40 to 120 Hz)
+msgctxt "#31743"
+msgid "to"
+msgstr "–"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: before the fastest TMDS rate (TMDS only, up to 600 MHz)
+msgctxt "#31744"
+msgid "up to"
+msgstr "പരമാവധി"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: an HDMI Forum block without FRL (TMDS only, up to 600 MHz)
+msgctxt "#31745"
+msgid "TMDS only"
+msgstr "TMDS മാത്രം"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, what the TV declares in its EDID: what the EDID does not declare (the same words in every row: HDR formats, Dolby Vision, VRR, FRL, ALLM, QMS, FreeSync)
+msgctxt "#31746"
+msgid "Not declared"
+msgstr "പ്രഖ്യാപിച്ചിട്ടില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR: the TV does not offer it
+msgctxt "#31747"
+msgid "Not offered by the TV"
+msgstr "TV നൽകുന്നില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR: the HDMI VRR of the NVIDIA driver held off for HDR10+ (Turing and Ampere, where its InfoFrame takes the slot of the VRR packet)
+msgctxt "#31748"
+msgid "Held off for HDR10+"
+msgstr "HDR10+ ന് വേണ്ടി ഓഫ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR: the TV offers it and Kodi does not use it (it keeps the rate of the video)
+msgctxt "#31749"
+msgid "Offered by the TV, not used"
+msgstr "TV നൽകുന്നു, ഉപയോഗിക്കുന്നില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR: the output is asked for VRR
+msgctxt "#31750"
+msgid "On"
+msgstr "ഓൺ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information: a value of the connection that the driver of the graphics card does not say
+msgctxt "#31751"
+msgid "not said by the driver"
+msgstr "ഡ്രൈവർ പറയുന്നില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information: a TMDS link above 340 MHz, or scrambled where the display asks for it (TMDS, scrambled, 594 MHz)
+msgctxt "#31752"
+msgid "scrambled"
+msgstr "സ്ക്രാംബിൾ ചെയ്തത്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information: between the lanes of FRL and the rate of each (FRL, 4 lanes at 12 Gb/s)
+msgctxt "#31753"
+msgid "lanes at"
+msgstr "ലെയ്നുകൾ, വേഗത"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, video page of the player information, Output depth of native Dolby Vision: 8-bit RGB that carries its 12-bit picture (the Transport row above says how)
+msgctxt "#31754"
+msgid "8 bits (12-bit DV inside)"
+msgstr "8 ബിറ്റ് (ഉള്ളിൽ 12-ബിറ്റ് DV)"
+
+#. Reason on the Dolby Vision page of the player information: the display offers Dolby Vision Low-Latency only, and the target its Dolby Vision block gives for it cannot be used (hades.dv.reason lltarget)
+msgctxt "#31755"
+msgid "DV Low-Latency only, its peak or colours cannot be used"
+msgstr "DV Low-Latency മാത്രം, അതിന്റെ പീക്കോ നിറങ്ങളോ ഉപയോഗിക്കാനാകില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, Display row of the Dolby Vision page of the player information: no Dolby Vision block in an EDID that was not read whole, so whether the TV input offers it is not known
+msgctxt "#31756"
+msgid "unknown: EDID read in part"
+msgstr "അറിയില്ല: EDID ഭാഗികമായി വായിച്ചു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, reason on the Dolby Vision page of the player information: the EDID of the TV input was not read whole and has no Dolby Vision block in what was read (it may be in the part that is missing)
+msgctxt "#31757"
+msgid "the TV's EDID was read only in part"
+msgstr "TV-യുടെ EDID ഭാഗികമായി മാത്രമേ വായിച്ചുള്ളൂ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, reason on the Dolby Vision page of the player information: the EDID of the TV input has no Dolby Vision block (a TV may leave it out in its 4K120 or VRR input mode)
+msgctxt "#31758"
+msgid "this TV input offers no Dolby Vision"
+msgstr "ഈ TV ഇൻപുട്ട് Dolby Vision നൽകുന്നില്ല"
+
+#: system/settings/settings.xml
+#. Hades (2.0): label of setting "videoplayer.hadesscopes", the heading of the analyser and its button (core #60750)
+msgctxt "#31759"
+msgid "Video analyser"
+msgstr "വീഡിയോ അനലൈസർ"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Value of the row of Dolby Vision for the menus: an SDR video that goes out in Dolby Vision with them, expanded to HDR (SDR videos expanded to HDR)
+msgctxt "#31760"
+msgid "Yes: SDR to HDR (not the most faithful)"
+msgstr "അതെ: SDR-ൽ നിന്ന് HDR-ലേക്ക് (ഏറ്റവും വിശ്വസ്തമല്ല)"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Value of the row of Dolby Vision for the menus: an SDR video that goes out in Dolby Vision with them (SDR videos in Dolby Vision too)
+msgctxt "#31761"
+msgid "Yes: SDR video in Dolby Vision too"
+msgstr "അതെ: SDR വീഡിയോയും Dolby Vision-ൽ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the display needs Dolby Vision Low-Latency or the older HDMI 1.4b signalling, and it is behind a DisplayPort to HDMI converter, through which only the Standard form goes
+msgctxt "#31762"
+msgid "DV Low-Latency and HDMI 1.4b do not go through a display converter"
+msgstr "DV Low-Latency, HDMI 1.4b എന്നിവ ഡിസ്പ്ലേ കൺവെർട്ടർ വഴി പോകുന്നില്ല"
+
+#: xbmc/windowing/Mode48Trial.cpp
+#. Hades: "No" button of the question of the 48 Hz mode (core #63206)
+msgctxt "#31763"
+msgid "Go back"
+msgstr "തിരികെ പോകുക"
+
+#. Hades: the heading of the brightness graph on the Dolby Vision page of the player information
+msgctxt "#31764"
+msgid "Brightness of the film"
+msgstr "സിനിമയുടെ തെളിച്ചം"
+
+#: xbmc/guilib/StereoscopicsManager.cpp
+#. Hades, notification of the stereoscopic 3D mode applied, where over/under is drawn for frame packing: what goes to the display (#62990 of the core)
+msgctxt "#31765"
+msgid "Frame packing"
+msgstr "ഫ്രെയിം പാക്കിങ്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, what to do about the sentence of #54969: the video's own HDR10+ is the more faithful picture on that display; the setting's value of #54968 sends it
+msgctxt "#31766"
+msgid "Its own HDR10+ is more faithful here: choose \"Where the display has no HDR10+\" in \"Play HDR10+ videos as Dolby Vision\"."
+msgstr "ഇവിടെ അതിന്റെ സ്വന്തം HDR10+ കൂടുതൽ വിശ്വസ്തമാണ്: \"HDR10+ വീഡിയോകൾ Dolby Vision ആയി പ്ലേ ചെയ്യുക\"-ൽ \"ഡിസ്പ്ലേയിൽ HDR10+ ഇല്ലാത്തിടത്ത്\" തിരഞ്ഞെടുക്കുക."
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, the sentence: an HDR10+ video sent as Dolby Vision by "Play HDR10+ videos as Dolby Vision" set to Always, to a display that takes HDR10+ (the user's preference, not a fault)
+msgctxt "#31767"
+msgid "Sent as Dolby Vision, as \"Play HDR10+ videos as Dolby Vision\" (Always) asks, although this display takes HDR10+."
+msgstr "ഈ ഡിസ്പ്ലേ HDR10+ സ്വീകരിക്കുന്നുണ്ടെങ്കിലും, \"HDR10+ വീഡിയോകൾ Dolby Vision ആയി പ്ലേ ചെയ്യുക\" (എപ്പോഴും) ആവശ്യപ്പെടുന്നതുപോലെ Dolby Vision ആയി അയച്ചു."
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: the device declares no Room Configuration or Speaker Location Data Block: which speakers it really has is not known (SpeakerPlan.h)
+msgctxt "#31768"
+msgid "it does not say which speakers it has"
+msgstr "അതിന് ഏത് സ്പീക്കറുകൾ ഉണ്ടെന്ന് അത് പറയുന്നില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: the speakers that the device says it has in the room (Room Configuration or Speaker Location Data Block) follow (SpeakerPlan.h)
+msgctxt "#31769"
+msgid "its speakers:"
+msgstr "അതിന്റെ സ്പീക്കറുകൾ:"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: the same, where the display has no name (SpeakerPlan.h)
+msgctxt "#31770"
+msgid "the display or the device on its eARC/ARC"
+msgstr "ഡിസ്പ്ലേ അല്ലെങ്കിൽ അതിന്റെ eARC/ARC-യിലെ ഉപകരണം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: after the name of the display: the EDID cannot tell its own speakers from those of a device on its eARC or ARC (SpeakerPlan.h)
+msgctxt "#31771"
+msgid "or the device on its eARC/ARC"
+msgstr "അല്ലെങ്കിൽ അതിന്റെ eARC/ARC-യിലെ ഉപകരണം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: the same, where the display has no name (SpeakerPlan.h)
+msgctxt "#31772"
+msgid "the device between this PC and the display"
+msgstr "ഈ PC-ക്കും ഡിസ്പ്ലേയ്ക്കും ഇടയിലുള്ള ഉപകരണം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: the device that the PC is connected through (a sound bar, a receiver, a switch), before the name of the display it passes on (SpeakerPlan.h)
+msgctxt "#31773"
+msgid "the device between this PC and"
+msgstr "ഈ PC-ക്കും ഇതിനും ഇടയിലുള്ള ഉപകരണം:"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information, the speakers: the layout of the speakers declared follows: what the display or receiver accepts, not the speakers it has (SpeakerPlan.h)
+msgctxt "#31774"
+msgid "accepts up to"
+msgstr "ഇതുവരെ സ്വീകരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do: Dolby Vision chosen for the HDR10+ video that plays
+msgctxt "#31775"
+msgid "To send it as Dolby Vision, choose Dolby Vision with the button below, or in \"HDR output (this video)\" in the player settings."
+msgstr "Dolby Vision ആയി അയയ്ക്കാൻ, ചുവടെയുള്ള ബട്ടൺ ഉപയോഗിച്ച്, അല്ലെങ്കിൽ പ്ലെയർ ക്രമീകരണങ്ങളിലെ \"HDR ഔട്ട്പുട്ട് (ഈ വീഡിയോ)\"-ൽ, Dolby Vision തിരഞ്ഞെടുക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, the sentence: an HDR10+ video not sent as Dolby Vision (Play HDR10+ videos as Dolby Vision on), another output chosen for it
+msgctxt "#31776"
+msgid "Not sent as Dolby Vision: another output was chosen for this video."
+msgstr "Dolby Vision ആയി അയച്ചില്ല: ഈ വീഡിയോയ്ക്ക് മറ്റൊരു ഔട്ട്പുട്ട് തിരഞ്ഞെടുത്തു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, the sentence: an HDR10+ video not sent as Dolby Vision (Play HDR10+ videos as Dolby Vision on), the display takes HDR10+
+msgctxt "#31777"
+msgid "Not sent as Dolby Vision: this display takes HDR10+ and gets the video's own HDR10+."
+msgstr "Dolby Vision ആയി അയച്ചില്ല: ഈ ഡിസ്പ്ലേ HDR10+ സ്വീകരിക്കുന്നു, വീഡിയോയുടെ സ്വന്തം HDR10+ ലഭിക്കുന്നു."
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, value: the base view of a 3D video of two views is decoded by the graphics card, the second view by the processor (through VAAPI)
+msgctxt "#31778"
+msgid "Graphics card + processor"
+msgstr "ഗ്രാഫിക്സ് കാർഡ് + പ്രോസസർ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: the speakers declared come from the ELD of the sound output alone, which carries no heights (SpeakerPlan.h)
+msgctxt "#31779"
+msgid "ELD only: no heights"
+msgstr "ELD മാത്രം: ഹൈറ്റുകളില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: a channel that the downmix leaves out ("LFE left out")
+msgctxt "#31780"
+msgid "left out"
+msgstr "ഒഴിവാക്കി"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... DTS:X, or the speakers of the receiver not known
+msgctxt "#31781"
+msgid "objects: if the receiver decodes them"
+msgstr "ഓബ്ജക്റ്റുകൾ: റിസീവർ അവ ഡീകോഡ് ചെയ്യുന്നെങ്കിൽ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... it does not declare the object format of the stream
+msgctxt "#31782"
+msgid "the receiver does not declare the objects: the bed alone"
+msgstr "റിസീവർ ഓബ്ജക്റ്റുകൾ പ്രഖ്യാപിക്കുന്നില്ല: ബെഡ് മാത്രം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... it declares the format and no speaker beyond the bed
+msgctxt "#31783"
+msgid "the receiver renders the objects; it declares no heights"
+msgstr "റിസീവർ ഓബ്ജക്റ്റുകൾ റെൻഡർ ചെയ്യുന്നു; അത് ഹൈറ്റുകൾ പ്രഖ്യാപിക്കുന്നില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... it declares the format and speakers beyond the bed
+msgctxt "#31784"
+msgid "the receiver renders the objects there, heights included"
+msgstr "റിസീവർ ഓബ്ജക്റ്റുകൾ അവിടെ റെൻഡർ ചെയ്യുന്നു, ഹൈറ്റുകൾ ഉൾപ്പെടെ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... not known (no output open yet)
+msgctxt "#31785"
+msgid "not known yet"
+msgstr "ഇതുവരെ അറിയില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... the sound goes to the HDMI of another display
+msgctxt "#31786"
+msgid "not read: the sound goes to another display"
+msgstr "വായിച്ചില്ല: ശബ്ദം മറ്റൊരു ഡിസ്പ്ലേയിലേക്ക് പോകുന്നു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... the sound goes to an output that is no display (analog, USB, Bluetooth)
+msgctxt "#31787"
+msgid "not read: the sound goes to another output"
+msgstr "വായിച്ചില്ല: ശബ്ദം മറ്റൊരു ഔട്ട്പുട്ടിലേക്ക് പോകുന്നു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... it declares none
+msgctxt "#31788"
+msgid "none: its EDID declares no speakers"
+msgstr "ഒന്നുമില്ല: അതിന്റെ EDID സ്പീക്കറുകളൊന്നും പ്രഖ്യാപിക്കുന്നില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... Automatic, Check this setup found that this display shows no HDR in 3D (SDR)
+msgctxt "#31789"
+msgid "checked: no HDR in 3D"
+msgstr "പരിശോധിച്ചു: 3D-യിൽ HDR ഇല്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: ... Automatic, Check this setup found that this display shows HDR in 3D (HDR)
+msgctxt "#31790"
+msgid "checked: HDR works"
+msgstr "പരിശോധിച്ചു: HDR ഉണ്ട്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: how an HDR 3D video went out at "How 3D video goes out": Automatic, HDR in 3D not checked on this display (SDR)
+msgctxt "#31791"
+msgid "HDR in 3D not checked yet"
+msgstr "3D-യിൽ HDR ഇതുവരെ പരിശോധിച്ചിട്ടില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: reason why native Dolby Vision did not go out: the video is 3D, which native output never carries; each view is rebuilt
+msgctxt "#31792"
+msgid "Dolby Vision is not sent in 3D: each view is rebuilt"
+msgstr "Dolby Vision 3D-യിൽ അയയ്ക്കുന്നില്ല: ഓരോ വ്യൂവും പുനർനിർമ്മിക്കുന്നു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: what "How 3D video goes out" asked for could not be had
+msgctxt "#31793"
+msgid "3D choice not possible"
+msgstr "3D തിരഞ്ഞെടുപ്പ് സാധ്യമല്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: what "How 3D video goes out" asked for
+msgctxt "#31794"
+msgid "chosen for 3D"
+msgstr "3D-ക്കായി തിരഞ്ഞെടുത്തത്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: a 3D video mapped to SDR in DCI-P3 (D65)
+msgctxt "#31795"
+msgid "SDR in DCI-P3"
+msgstr "DCI-P3-ലെ SDR"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: a 3D video that goes out in HLG
+msgctxt "#31796"
+msgid "HLG"
+msgstr "HLG"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: a 3D video that goes out in HDR10
+msgctxt "#31797"
+msgid "HDR10"
+msgstr "HDR10"
+
+#: system/settings/settings.xml
+#. Hades: value of setting "videoscreen.hades3dcolour", and the player information: a 3D video in SDR of BT.709 (core #62604)
+msgctxt "#31798"
+msgid "SDR in BT.709"
+msgstr "BT.709-ലെ SDR"
+
+#: system/settings/settings.xml
+#. Hades: value of setting "videoscreen.hades3dcolour", and the player information: a 3D video mapped to SDR in BT.2020 (core #62603)
+msgctxt "#31799"
+msgid "SDR in BT.2020"
+msgstr "BT.2020-ലെ SDR"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Hades: Value of the content type row: no content type said (ITC 0)
+msgctxt "#31800"
+msgid "Not said"
+msgstr "പറഞ്ഞിട്ടില്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Hades: Value of the content type row: Photo (ITC 1, CN 1)
+msgctxt "#31801"
+msgid "Photo"
+msgstr "Photo"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Hades: Value of the content type row: computer graphics (ITC 1, CN 0), what NVIDIA and AMD say by themselves
+msgctxt "#31802"
+msgid "Computer graphics"
+msgstr "കമ്പ്യൂട്ടർ ഗ്രാഫിക്സ്"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Hades: Value of the content type row: Game (ITC 1, CN 3)
+msgctxt "#31803"
+msgid "Game"
+msgstr "Game"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Hades: Value of the content type row: Cinema (ITC 1, CN 2): a TV with Filmmaker Mode Auto Start goes to Filmmaker Mode
+msgctxt "#31804"
+msgid "Cinema"
+msgstr "Cinema"
+
+#. Hades, system page of the player information, row "Connection": the EDID comes through a sound bar, an AV receiver or a switch, so what the rows above say is what that device declares (the HDMI address follows, as "(2.2.0.0)"). One line of 405 pixels in font12 with the address
+msgctxt "#31805"
+msgid "Via sound bar/receiver"
+msgstr "സൗണ്ട് ബാർ/റിസീവർ വഴി"
+
+#. Hades, system page of the player information, row "Connection": the PC is on an input of the TV itself (the HDMI address follows, as "(4.0.0.0)")
+msgctxt "#31806"
+msgid "Direct"
+msgstr "നേരിട്ട്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: a 3D video in Dolby Vision profile 20 plays one view, rebuilt
+msgctxt "#31807"
+msgid "Dolby Vision 3D (profile 20): one view is shown in 2D, rebuilt with its metadata."
+msgstr "Dolby Vision 3D (പ്രൊഫൈൽ 20): ഒരു വ്യൂ 2D-യിൽ കാണിക്കുന്നു, അതിന്റെ മെറ്റാഡാറ്റ ഉപയോഗിച്ച് പുനർനിർമ്മിച്ചത്."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: a 3D video of two views went back to 2D, the processor did not keep up with both
+msgctxt "#31808"
+msgid "Back to 2D: the processor did not decode both views of this 3D video in time."
+msgstr "2D-യിലേക്ക് തിരിച്ചുപോയി: ഈ 3D വീഡിയോയുടെ രണ്ട് വ്യൂകളും പ്രോസസർ സമയത്ത് ഡീകോഡ് ചെയ്തില്ല."
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: a mode of a 3D layout that Hades does not draw
+msgctxt "#31809"
+msgid "Another 3D layout"
+msgstr "മറ്റൊരു 3D ലേഔട്ട്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: the eyes drawn side by side, sent as a 2D picture
+msgctxt "#31810"
+msgid "Side by side, not told: set the display to 3D by hand"
+msgstr "വശങ്ങളിലായി, അറിയിച്ചിട്ടില്ല: ഡിസ്പ്ലേ കൈകൊണ്ട് 3D-യിലേക്ക് സജ്ജമാക്കുക"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: the eyes drawn one above the other, sent as a 2D picture (no 3D mode, or the driver refused frame packing)
+msgctxt "#31811"
+msgid "Over/under, not told: set the display to 3D by hand"
+msgstr "മുകളിൽ / താഴെ, അറിയിച്ചിട്ടില്ല: ഡിസ്പ്ലേ കൈകൊണ്ട് 3D-യിലേക്ക് സജ്ജമാക്കുക"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: a side-by-side layout that the display is told of
+msgctxt "#31812"
+msgid "Side-by-side (half), told to the display"
+msgstr "സൈഡ്-ബൈ-സൈഡ് (ഹാഫ്), ഡിസ്പ്ലേയെ അറിയിച്ചു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: a top-and-bottom layout that the display is told of (by the mode or the HDMI vendor InfoFrame)
+msgctxt "#31813"
+msgid "Top-and-bottom (half), told to the display"
+msgstr "മുകളിൽ / താഴെ (ഹാഫ്), ഡിസ്പ്ലേയെ അറിയിച്ചു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: row 3D of the output page: frame packing
+msgctxt "#31814"
+msgid "Frame packing: both eyes in full"
+msgstr "ഫ്രെയിം പാക്കിങ്: രണ്ട് കണ്ണുകളും പൂർണ്ണമായി"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: the overview, behind the mode: the eyes drawn split and sent as a 2D picture, the display not told of 3D
+msgctxt "#31815"
+msgid "3D not told"
+msgstr "3D അറിയിച്ചിട്ടില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: the overview, behind the mode: the display told of a side-by-side (half) 3D layout
+msgctxt "#31816"
+msgid "3D side-by-side"
+msgstr "3D സൈഡ്-ബൈ-സൈഡ്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: the overview, behind the mode: the display told of a top-and-bottom 3D layout
+msgctxt "#31817"
+msgid "3D top-and-bottom"
+msgstr "3D മുകളിൽ / താഴെ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, player information: the overview, behind the mode: a frame-packed 3D output (the mode is its raster, 1920x2205)
+msgctxt "#31818"
+msgid "3D frame packing"
+msgstr "3D ഫ്രെയിം പാക്കിങ്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, system page of the player information, VRR: the HDMI VRR of the NVIDIA driver held off by the settings (HDMI variable refresh rate off, the default, and Video at its own rate with VRR not taking this display). One line of the row
+msgctxt "#31819"
+msgid "Off, as set in System > Display"
+msgstr "ഓഫ്, സിസ്റ്റം > ഡിസ്പ്ലേ എന്നതിൽ സജ്ജമാക്കിയതുപോലെ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, system page of the player information, VRR: native Dolby Vision has the output, which changes the mode to the video's rate and holds VRR off. One line of the row
+msgctxt "#31820"
+msgid "Off: Dolby Vision changes the mode"
+msgstr "ഓഫ്: Dolby Vision മോഡ് മാറ്റുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR of a video at its own rate: VRR did not come on, and the mode the video plays in has no whole multiple of its rate (a display without a mode at it); the row of the mode under it says the rate it plays at. One line of the row
+msgctxt "#31821"
+msgid "Not on: no mode at the video's rate"
+msgstr "ഓണല്ല: വീഡിയോയുടെ റേറ്റിൽ മോഡ് ഇല്ല"
+
+#: addons/skin.estuary/xml/DialogButtonMenu.xml
+#. Hades, power menu: restarts the PC (Reset), which comes back to this system (in place of core #13013 "Reboot")
+msgctxt "#31822"
+msgid "Restart LibreELEC Hades"
+msgstr "LibreELEC Hades റീസ്റ്റാർട്ട് ചെയ്യുക"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR of a video at its own rate: VRR did not come on in the first second: the mode changed to the video's rate
+msgctxt "#31823"
+msgid "Not on: the mode follows the video"
+msgstr "ഓണല്ല: മോഡ് വീഡിയോയെ പിന്തുടരുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR of a video at its own rate: the video goes at the refresh rate of the mode, the same with VRR or without
+msgctxt "#31824"
+msgid "On, at the mode's own rate"
+msgstr "ഓൺ, മോഡിന്റെ സ്വന്തം റേറ്റിൽ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR of a video at its own rate: the refresh of the output follows the video (measured), each picture once; the row of the mode says the rate of the flips, which the display shows too (one line)
+msgctxt "#31825"
+msgid "On: the refresh follows the video"
+msgstr "ഓൺ: റിഫ്രഷ് വീഡിയോയെ പിന്തുടരുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, system page of the player information, VRR of a video at its own rate: being measured in the first second of the video
+msgctxt "#31826"
+msgid "Checking"
+msgstr "പരിശോധിക്കുന്നു"
+
+#. Hades: label of the entry "Restart into Windows" of the power menu, and heading of its message (core #62240)
+#: addons/skin.estuary/xml/DialogButtonMenu.xml
+msgctxt "#31827"
+msgid "Restart into Windows"
+msgstr "Windows-ലേക്ക് റീസ്റ്റാർട്ട്"
+
+#: xbmc/video/dialogs/GUIDialogVideoSettings.cpp
+#. Hades: name of the list of the output of the video that plays (and help of its button in the video OSD) for an HDR video that does not play as Dolby Vision: HDR10, HDR10+ or HLG (#59820 for one that does) (core #61942)
+msgctxt "#31828"
+msgid "HDR output (this video)"
+msgstr "HDR ഔട്ട്പുട്ട് (ഈ വീഡിയോ)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information (converterunlisted)
+msgctxt "#31829"
+msgid "this display converter is not known to work"
+msgstr "ഈ ഡിസ്പ്ലേ കൺവെർട്ടർ പ്രവർത്തിക്കുന്നതായി അറിയില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information (converteroff)
+msgctxt "#31830"
+msgid "the display converter is turned off in the settings"
+msgstr "ഡിസ്പ്ലേ കൺവെർട്ടർ ക്രമീകരണങ്ങളിൽ ഓഫ് ചെയ്തിരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives, in native Dolby Vision Low-Latency (#52785 is Standard)
+msgctxt "#31831"
+msgid "DV Low-Latency"
+msgstr "DV Low-Latency"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: native Dolby Vision Low-Latency, which Hades maps to the display (in Standard the TV does: #52780)
+msgctxt "#31832"
+msgid "Native, Low-Latency"
+msgstr "നേറ്റീവ്, Low-Latency"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: the video is decoded by the processor
+msgctxt "#31833"
+msgid "Processor (software)"
+msgstr "പ്രോസസർ (സോഫ്റ്റ്‌വെയർ)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: the video is decoded by the graphics card, then its interface in brackets
+msgctxt "#31834"
+msgid "Graphics card"
+msgstr "ഗ്രാഫിക്സ് കാർഡ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: primaries that are none of the usual ones
+msgctxt "#31835"
+msgid "custom"
+msgstr "ഇഷ്ടാനുസൃതം"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: subtitles off
+msgctxt "#31836"
+msgid "Off"
+msgstr "ഓഫ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, after ms: 9 ms · 33 ms spare
+msgctxt "#31837"
+msgid "spare"
+msgstr "ബാക്കി"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: signalling
+msgctxt "#31838"
+msgid "HDMI 1.4b vendor InfoFrame"
+msgstr "HDMI 1.4b vendor InfoFrame"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: signalling
+msgctxt "#31839"
+msgid "Dolby vendor InfoFrame"
+msgstr "Dolby vendor InfoFrame"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the link carries
+msgctxt "#31840"
+msgid "DV 12-bit in RGB 8-bit"
+msgstr "RGB 8-ബിറ്റിൽ DV 12-ബിറ്റ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: no HDR transfer function is signalled
+msgctxt "#31841"
+msgid "none (Dolby Vision)"
+msgstr "ഒന്നുമില്ല (Dolby Vision)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives
+msgctxt "#31842"
+msgid "HDR (gamma)"
+msgstr "HDR (ഗാമ)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives
+msgctxt "#31843"
+msgid "SDR"
+msgstr "SDR"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives
+msgctxt "#31844"
+msgid "HLG"
+msgstr "HLG"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives
+msgctxt "#31845"
+msgid "HDR10+ (PQ)"
+msgstr "HDR10+ (PQ)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives
+msgctxt "#31846"
+msgid "HDR10 (PQ)"
+msgstr "HDR10 (PQ)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value: what the TV receives
+msgctxt "#31847"
+msgid "Dolby Vision (TV-led)"
+msgstr "Dolby Vision (TV നയിക്കുന്നത്)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value
+msgctxt "#31848"
+msgid "Ordinary, no Dolby Vision"
+msgstr "സാധാരണ, Dolby Vision ഇല്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value
+msgctxt "#31849"
+msgid "Rebuilt, mapped to SDR"
+msgstr "പുനർനിർമ്മിച്ചു, SDR-ലേക്ക് മാപ്പ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value
+msgctxt "#31850"
+msgid "Rebuilt, sent as HDR10+"
+msgstr "പുനർനിർമ്മിച്ചു, HDR10+ ആയി അയച്ചു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value
+msgctxt "#31851"
+msgid "Rebuilt, sent as HDR10"
+msgstr "പുനർനിർമ്മിച്ചു, HDR10 ആയി അയച്ചു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, value
+msgctxt "#31852"
+msgid "Native, TV-led"
+msgstr "നേറ്റീവ്, TV നയിക്കുന്നത്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence, after frames lost while the stream buffered (frames_buffering)
+msgctxt "#31853"
+msgid "Frames were lost while the video was buffering: the network or the source cannot keep up."
+msgstr "വീഡിയോ ബഫർ ചെയ്യുമ്പോൾ ഫ്രെയിമുകൾ നഷ്ടപ്പെട്ടു: നെറ്റ്‌വർക്കിനോ സ്രോതസ്സിനോ പിടിച്ചുനിൽക്കാനാകുന്നില്ല."
+
+#. Hades, what to do
+msgctxt "#31854"
+msgid "Adjust display refresh rate is on, but the display has no mode at the rate of this video (or the whitelist of the display settings leaves it out)."
+msgstr "ഡിസ്പ്ലേ റിഫ്രഷ് റേറ്റ് ക്രമീകരിക്കുക ഓൺ ആണ്, പക്ഷേ ഡിസ്പ്ലേയ്ക്ക് ഈ വീഡിയോയുടെ റേറ്റിൽ മോഡ് ഇല്ല (അല്ലെങ്കിൽ ഡിസ്പ്ലേ ക്രമീകരണങ്ങളിലെ വൈറ്റ്‌ലിസ്റ്റ് അതിനെ ഒഴിവാക്കുന്നു)."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence, after frames late, with the graphics busy, before the percent they are in use (frames_gpu)
+msgctxt "#31855"
+msgid "Frames come too late for the display: the graphics are busy, in use at"
+msgstr "ഫ്രെയിമുകൾ ഡിസ്പ്ലേയ്ക്ക് വളരെ വൈകി വരുന്നു: ഗ്രാഫിക്സ് തിരക്കിലാണ്, ഉപയോഗം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, the colour of a Dolby Vision film of profile 5, which its pictures are coded in
+msgctxt "#31856"
+msgid "IPT-PQ-c2 (Dolby Vision)"
+msgstr "IPT-PQ-c2 (Dolby Vision)"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence, after a number of frames: those that came too late for their refresh in steady playback (frames_skipped)
+msgctxt "#31857"
+msgid "frames came too late for the display in the last 30 seconds of steady playback."
+msgstr "ഫ്രെയിമുകൾ സ്ഥിരമായ പ്ലേബാക്കിന്റെ കഴിഞ്ഞ 30 സെക്കൻഡിൽ ഡിസ്പ്ലേയ്ക്ക് വളരെ വൈകി വന്നു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence, after a number of frames: those that Kodi's video player dropped in steady playback (frames_dropped)
+msgctxt "#31858"
+msgid "frames were dropped by the player in the last 30 seconds of steady playback."
+msgstr "ഫ്രെയിമുകൾ സ്ഥിരമായ പ്ലേബാക്കിന്റെ കഴിഞ്ഞ 30 സെക്കൻഡിൽ പ്ലെയർ ഉപേക്ഷിച്ചു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, footer: pictures the renderer skipped
+msgctxt "#31859"
+msgid "Skipped"
+msgstr "ഒഴിവാക്കിയത്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, footer: pictures the player dropped
+msgctxt "#31860"
+msgid "Dropped"
+msgstr "ഉപേക്ഷിച്ചത്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, what to do (the converter of the board is not on the list of those seen working)
+msgctxt "#31861"
+msgid "To try it, set Dolby Vision through a display converter to On in the display settings, and back to Automatic if the picture goes."
+msgstr "പരീക്ഷിക്കാൻ, ഡിസ്പ്ലേ ക്രമീകരണങ്ങളിൽ ഡിസ്പ്ലേ കൺവെർട്ടർ വഴി Dolby Vision ഓൺ ആക്കുക, ചിത്രം പോയാൽ വീണ്ടും ഓട്ടോമാറ്റിക് ആക്കുക."
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, what to do (the converter of the board is turned off in the settings)
+msgctxt "#31862"
+msgid "Set Dolby Vision through a display converter back to Automatic in the display settings."
+msgstr "ഡിസ്പ്ലേ ക്രമീകരണങ്ങളിൽ ഡിസ്പ്ലേ കൺവെർട്ടർ വഴി Dolby Vision വീണ്ടും ഓട്ടോമാറ്റിക് ആക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31863"
+msgid "Turn on passthrough for this format in the audio settings to send the sound untouched."
+msgstr "ശബ്ദം മാറ്റമില്ലാതെ അയയ്ക്കാൻ ഓഡിയോ ക്രമീകരണങ്ങളിൽ ഈ ഫോർമാറ്റിനുള്ള പാസ്ത്രൂ ഓണാക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31864"
+msgid "Turn on Allow passthrough in the audio settings to send the sound untouched."
+msgstr "ശബ്ദം മാറ്റമില്ലാതെ അയയ്ക്കാൻ ഓഡിയോ ക്രമീകരണങ്ങളിൽ പാസ്ത്രൂ അനുവദിക്കുക ഓണാക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31865"
+msgid "See the System page."
+msgstr "സിസ്റ്റം പേജ് കാണുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31866"
+msgid "Turn off Sync playback to display to send the sound untouched."
+msgstr "ശബ്ദം മാറ്റമില്ലാതെ അയയ്ക്കാൻ പ്ലേബാക്ക് ഡിസ്പ്ലേയുമായി സമന്വയിപ്പിക്കുക ഓഫ് ചെയ്യുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31867"
+msgid "Check the HDR setting of this TV input and the display settings of Hades."
+msgstr "ഈ TV ഇൻപുട്ടിന്റെ HDR ക്രമീകരണവും Hades-ന്റെ ഡിസ്പ്ലേ ക്രമീകരണങ്ങളും പരിശോധിക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31868"
+msgid "Turn on Adjust display refresh rate in the player settings."
+msgstr "പ്ലെയർ ക്രമീകരണങ്ങളിൽ ഡിസ്പ്ലേ റിഫ്രഷ് റേറ്റ് ക്രമീകരിക്കുക ഓണാക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31869"
+msgid "Choose the output for this video again with the button below, or in the player settings."
+msgstr "ചുവടെയുള്ള ബട്ടൺ ഉപയോഗിച്ച്, അല്ലെങ്കിൽ പ്ലെയർ ക്രമീകരണങ്ങളിൽ, ഈ വീഡിയോയ്ക്കുള്ള ഔട്ട്പുട്ട് വീണ്ടും തിരഞ്ഞെടുക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31870"
+msgid "Set the display mode to 3840x2160 at 24 to 60 Hz in the display settings."
+msgstr "ഡിസ്പ്ലേ ക്രമീകരണങ്ങളിൽ ഡിസ്പ്ലേ മോഡ് 24 മുതൽ 60 Hz-ൽ 3840x2160 ആയി സജ്ജമാക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do
+msgctxt "#31871"
+msgid "Check this TV input: its game mode and its Dolby Vision setting. As SDR: OK on \"Output of this video\"."
+msgstr "ഈ TV ഇൻപുട്ട് പരിശോധിക്കുക: അതിന്റെ ഗെയിം മോഡും Dolby Vision ക്രമീകരണവും. SDR ആയി: \"ഈ വീഡിയോയുടെ ഔട്ട്പുട്ട്\"-ൽ OK."
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, what to do (the display is on a connector that the driver calls DisplayPort)
+msgctxt "#31872"
+msgid "Connect the TV to an HDMI output that the graphics card drives itself, without a DisplayPort or USB-C adapter."
+msgstr "DisplayPort അല്ലെങ്കിൽ USB-C അഡാപ്റ്റർ ഇല്ലാതെ, ഗ്രാഫിക്സ് കാർഡ് സ്വയം ഓടിക്കുന്ന HDMI ഔട്ട്പുട്ടിലേക്ക് TV ബന്ധിപ്പിക്കുക."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why the sound is decoded
+msgctxt "#31873"
+msgid "Passthrough of this format is turned off in the audio settings"
+msgstr "ഓഡിയോ ക്രമീകരണങ്ങളിൽ ഈ ഫോർമാറ്റിന്റെ പാസ്ത്രൂ ഓഫ് ചെയ്തിരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why the sound is decoded
+msgctxt "#31874"
+msgid "Passthrough is turned off in the audio settings"
+msgstr "ഓഡിയോ ക്രമീകരണങ്ങളിൽ പാസ്ത്രൂ ഓഫ് ചെയ്തിരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why the sound is decoded
+msgctxt "#31875"
+msgid "Sync playback to display is on"
+msgstr "പ്ലേബാക്ക് ഡിസ്പ്ലേയുമായി സമന്വയിപ്പിക്കുക ഓൺ ആണ്"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why HDR is not sent
+msgctxt "#31876"
+msgid "HDR is turned off in the display settings"
+msgstr "ഡിസ്പ്ലേ ക്രമീകരണങ്ങളിൽ HDR ഓഫ് ചെയ്തിരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why HDR is not sent
+msgctxt "#31877"
+msgid "the graphics driver did not take the HDR metadata"
+msgstr "ഗ്രാഫിക്സ് ഡ്രൈവർ HDR മെറ്റാഡാറ്റ സ്വീകരിച്ചില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why HDR is not sent
+msgctxt "#31878"
+msgid "the display does not declare this kind of HDR"
+msgstr "ഡിസ്പ്ലേ ഈ തരം HDR പ്രഖ്യാപിക്കുന്നില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why HDR is not sent
+msgctxt "#31879"
+msgid "the display declares no HDR"
+msgstr "ഡിസ്പ്ലേ HDR പ്രഖ്യാപിക്കുന്നില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why HDR is not sent
+msgctxt "#31880"
+msgid "the display's identification could not be read"
+msgstr "ഡിസ്പ്ലേയുടെ തിരിച്ചറിയൽ വായിക്കാനായില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, why HDR is not sent
+msgctxt "#31881"
+msgid "the connector has no HDR property"
+msgstr "കണക്ടറിന് HDR പ്രോപ്പർട്ടി ഇല്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: the output cannot be read
+msgctxt "#31882"
+msgid "What the TV receives could not be read from the graphics driver."
+msgstr "TV-ക്ക് ലഭിക്കുന്നത് ഗ്രാഫിക്സ് ഡ്രൈവറിൽ നിന്ന് വായിക്കാനായില്ല."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, start of the sentence; why follows and then a full stop
+msgctxt "#31883"
+msgid "Sound is decoded to PCM: "
+msgstr "ശബ്ദം PCM ആയി ഡീകോഡ് ചെയ്യുന്നു: "
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: refresh rate mismatch
+msgctxt "#31884"
+msgid "Motion may be uneven: the display refresh rate does not match the video."
+msgstr "ചലനം അസമമായേക്കാം: ഡിസ്പ്ലേ റിഫ്രഷ് റേറ്റ് വീഡിയോയുമായി ഒത്തുപോകുന്നില്ല."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: FEL resynchronizing
+msgctxt "#31885"
+msgid "The enhancement layer is catching up after a seek; the base picture is shown meanwhile."
+msgstr "സീക്കിന് ശേഷം എൻഹാൻസ്മെന്റ് ലെയർ പിടിച്ചെടുക്കുന്നു; അതിനിടെ ബേസ് ചിത്രം കാണിക്കുന്നു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: fidelity step-down
+msgctxt "#31886"
+msgid "Your graphics card cannot draw every frame at full precision: the drawing is simplified (see System)."
+msgstr "നിങ്ങളുടെ ഗ്രാഫിക്സ് കാർഡിന് ഓരോ ഫ്രെയിമും പൂർണ്ണ കൃത്യതയോടെ വരയ്ക്കാനാകുന്നില്ല: വരയ്ക്കൽ ലളിതമാക്കി (സിസ്റ്റം കാണുക)."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence, after a number of frames
+msgctxt "#31887"
+msgid "frames could not be shown in the last 10 seconds."
+msgstr "ഫ്രെയിമുകൾ കഴിഞ്ഞ 10 സെക്കൻഡിൽ കാണിക്കാനായില്ല."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, start of the sentence; why follows and then a full stop
+msgctxt "#31888"
+msgid "The TV is not told this video is HDR: "
+msgstr "ഈ വീഡിയോ HDR ആണെന്ന് TV-യോട് പറയുന്നില്ല: "
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: Dolby Vision mapped to SDR
+msgctxt "#31889"
+msgid "Dolby Vision is mapped to SDR for this display."
+msgstr "ഈ ഡിസ്പ്ലേയ്ക്ക് Dolby Vision SDR-ലേക്ക് മാപ്പ് ചെയ്യുന്നു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, start of the sentence; the reason follows and then a full stop
+msgctxt "#31890"
+msgid "Not sent as Dolby Vision: "
+msgstr "Dolby Vision ആയി അയച്ചില്ല: "
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, sentence: all well
+msgctxt "#31891"
+msgid "Everything is working as intended."
+msgstr "എല്ലാം ഉദ്ദേശിച്ചതുപോലെ പ്രവർത്തിക്കുന്നു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading while nothing is playing that has a sentence
+msgctxt "#31892"
+msgid "Player information"
+msgstr "പ്ലെയർ വിവരങ്ങൾ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: an HDR video whose display is not told
+msgctxt "#31893"
+msgid "SDR: the TV is not told this video is HDR"
+msgstr "SDR: ഈ വീഡിയോ HDR ആണെന്ന് TV-യോട് പറയുന്നില്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: an SDR video
+msgctxt "#31894"
+msgid "SDR, as the film was made"
+msgstr "SDR, സിനിമ നിർമ്മിച്ചതുപോലെ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: an HLG video
+msgctxt "#31895"
+msgid "HLG, as the film was made"
+msgstr "HLG, സിനിമ നിർമ്മിച്ചതുപോലെ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: an HDR10 video
+msgctxt "#31896"
+msgid "HDR10, as the film was made"
+msgstr "HDR10, സിനിമ നിർമ്മിച്ചതുപോലെ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: an HDR10+ video
+msgctxt "#31897"
+msgid "HDR10+, as the film was made"
+msgstr "HDR10+, സിനിമ നിർമ്മിച്ചതുപോലെ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: Dolby Vision mapped to SDR
+msgctxt "#31898"
+msgid "SDR, not Dolby Vision"
+msgstr "SDR, Dolby Vision അല്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: Dolby Vision rebuilt as HDR10
+msgctxt "#31899"
+msgid "HDR10, not Dolby Vision"
+msgstr "HDR10, Dolby Vision അല്ല"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, player information (key O): begin
+#. Hades, heading of the player information: native Dolby Vision
+msgctxt "#31900"
+msgid "Dolby Vision, as your TV expects it"
+msgstr "Dolby Vision, നിങ്ങളുടെ TV പ്രതീക്ഷിക്കുന്നതുപോലെ"
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, what to do: the setting that sends an HDR video as SDR (#52590), and where it is
+msgctxt "#31901"
+msgid "To send it as HDR, set \"Play HDR videos as SDR\" to Never (Settings > System > Display, Advanced level)."
+msgstr "ഇത് HDR ആയി അയയ്ക്കാൻ, \"HDR വീഡിയോകൾ SDR ആയി പ്ലേ ചെയ്യുക\" ഒരിക്കലും എന്നതിലേക്ക് സജ്ജമാക്കുക (ക്രമീകരണങ്ങൾ > സിസ്റ്റം > ഡിസ്പ്ലേ, വിപുലമായ തലം)."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, the sentence of the overview page: an HDR video sent as SDR because the user chose so ("Play HDR videos as SDR", #52590)
+msgctxt "#31902"
+msgid "This HDR video is sent as SDR, as \"Play HDR videos as SDR\" asks."
+msgstr "\"HDR വീഡിയോകൾ SDR ആയി പ്ലേ ചെയ്യുക\" ആവശ്യപ്പെടുന്നതുപോലെ ഈ HDR വീഡിയോ SDR ആയി അയയ്ക്കുന്നു."
+
+#: addons/skin.estuary/xml/DialogPlayerProcessInfo.xml
+#. Hades, heading: an HDR video sent as SDR because the user chose so (videoscreen.hadeshdrassdr)
+msgctxt "#31903"
+msgid "SDR, as chosen in the display settings"
+msgstr "SDR, ഡിസ്പ്ലേ ക്രമീകരണങ്ങളിൽ തിരഞ്ഞെടുത്തതുപോലെ"
+
+#: addons/skin.estuary/xml/DialogButtonMenu.xml
+#. Hades, power menu: restarts only the interface (RestartApp: the application), the system keeps running
+msgctxt "#31904"
+msgid "Restart the interface"
+msgstr "ഇന്റർഫേസ് റീസ്റ്റാർട്ട് ചെയ്യുക"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: its own HDR10+ metadata were chosen over its Dolby Vision ("With Dolby Vision and HDR10+ in one video", or the output chosen for the video)
+msgctxt "#31905"
+msgid "its own HDR10+ was chosen over its Dolby Vision"
+msgstr "അതിന്റെ Dolby Vision-ന് പകരം സ്വന്തം HDR10+ തിരഞ്ഞെടുത്തു"
+
+#. Hades: the value of that row: not adapted for another reason (no peak given, a renderer that cannot, a failure)
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31906"
+msgid "No (kodi.log says why)"
+msgstr "ഇല്ല (കാരണം kodi.log പറയുന്നു)"
+
+#. Hades: the value of that row: automatic, and the video is not brighter than the display
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31907"
+msgid "No: not brighter than the display"
+msgstr "ഇല്ല: ഡിസ്പ്ലേയേക്കാൾ തെളിച്ചമില്ല"
+
+#. Hades: the value of that row: adapted, as the setting says always
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31908"
+msgid "Yes: always (the setting)"
+msgstr "അതെ: എപ്പോഴും (ക്രമീകരണം)"
+
+#. Hades: the value of the row "HDR10 and HDR10+ adapted to the display" of the player information: adapted, the video brighter than the display (automatic)
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31909"
+msgid "Yes: brighter than the display"
+msgstr "അതെ: ഡിസ്പ്ലേയേക്കാൾ തെളിച്ചം"
+
+#. Hades: the value of the row "Content mapping sent": the default v4.0 part added by the automatic choice of a video without trims (core #60978)
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31910"
+msgid "v2.9 + v4.0 added (automatic 2: no trims in the video)"
+msgstr "v2.9 + v4.0 ചേർത്തു (ഓട്ടോമാറ്റിക് 2: വീഡിയോയിൽ ട്രിമ്മുകൾ ഇല്ല)"
+
+#. Hades: the value of the row "Content mapping sent": the v4.0 part left out, as that setting asks (core #60965)
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31911"
+msgid "v2.9 (the setting)"
+msgstr "v2.9 (ക്രമീകരണം)"
+
+#. Hades: the value of the row "Content mapping sent": the default v4.0 part added by the automatic choice of that setting (core #60964)
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31912"
+msgid "v2.9 + v4.0 added (automatic: mastered brighter than the TV)"
+msgstr "v2.9 + v4.0 ചേർത്തു (ഓട്ടോമാറ്റിക്: TV-യേക്കാൾ തെളിച്ചത്തിൽ മാസ്റ്റർ ചെയ്തത്)"
+
+#. Hades: the value of the row "Content mapping sent": the default v4.0 part added, as the setting "Dolby Vision content mapping v4.0" asks (core #60963)
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31913"
+msgid "v2.9 + v4.0 added (the setting)"
+msgstr "v2.9 + v4.0 ചേർത്തു (ക്രമീകരണം)"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Word after the number of dynamic objects in that row: "bed 7.1.2 + 9 objects"
+msgctxt "#31914"
+msgid "objects"
+msgstr "ഒബ്ജക്റ്റുകൾ"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Word before the layout of the beds in that row: "bed 7.1.2 + 9 objects"
+msgctxt "#31915"
+msgid "bed"
+msgstr "ബെഡ്"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Value of that row: the setting is on, and the menus were not in Dolby Vision before this video
+msgctxt "#31916"
+msgid "Not in use (kodi.log says why)"
+msgstr "ഉപയോഗത്തിലില്ല (കാരണം kodi.log പറയുന്നു)"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Value of that row: the menus were in Dolby Vision, and this video goes out in its own format (SDR, HDR10...)
+msgctxt "#31917"
+msgid "Left for this video's format"
+msgstr "ഈ വീഡിയോയുടെ ഫോർമാറ്റിനായി വിട്ടു"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Value of that row: this Dolby Vision video took the output from the menus, and the TV did not change its picture mode
+msgctxt "#31918"
+msgid "Yes: no change of picture mode"
+msgstr "അതെ: ചിത്ര മോഡ് മാറിയില്ല"
+
+#. After a number: the Bezier curve anchors of the HDR10+ tone mapping curve (9 anchors)
+msgctxt "#31919"
+msgid "anchors"
+msgstr "ആങ്കറുകൾ"
+
+#. The v4.0 part of the content mapping is left out for the rest of the video: a block of it cannot be carried to the TV, or the metadata would be over 512 bytes with it
+msgctxt "#31920"
+msgid "v2.9 (its v4.0 part cannot be carried)"
+msgstr "v2.9 (അതിന്റെ v4.0 ഭാഗം വഹിക്കാനാകില്ല)"
+
+#. The v4.0 part of the content mapping is left out: the TV reads Dolby Vision display management 3
+msgctxt "#31921"
+msgid "v2.9 (TV with display management 3)"
+msgstr "v2.9 (ഡിസ്പ്ലേ മാനേജ്മെന്റ് 3 ഉള്ള TV)"
+
+#. The v4.0 part of the content mapping is left out: the TV reads Dolby Vision display management 2
+msgctxt "#31922"
+msgid "v2.9 (TV with display management 2)"
+msgstr "v2.9 (ഡിസ്പ്ലേ മാനേജ്മെന്റ് 2 ഉള്ള TV)"
+
+#: system/settings/settings.xml
+#. Hades, value of setting "videoscreen.hadesdvtransport": the composer's picture in IPT-PQ-c2, as licensed players are reported to send it (an expert choice); also on the Dolby Vision page of the player information; the core string #59898
+msgctxt "#31923"
+msgid "As licensed players send (IPT)"
+msgstr "ലൈസൻസുള്ള പ്ലെയറുകൾ അയയ്ക്കുന്നതുപോലെ (IPT)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Hades, on the Dolby Vision page of the player information, after #52003, where the other transport is asked for and the video is not one it covers (a scaled one)
+msgctxt "#31924"
+msgid "fallback for this video"
+msgstr "ഈ വീഡിയോയ്ക്ക് ബദൽ"
+
+#: system/settings/settings.xml
+#. Hades, value of setting "videoscreen.hadesdvtransport": the picture rebuilt in RGB and converted to BT.2020 YCbCr; also on the Dolby Vision page of the player information; the core string #59897
+msgctxt "#31925"
+msgid "Converted to BT.2020"
+msgstr "BT.2020-ലേക്ക് പരിവർത്തനം ചെയ്തത്"
+
+#: system/settings/settings.xml
+#. Hades, value of setting "videoscreen.hadesdvtransport": the composer's picture as it is, as clause 6 of ETSI GS CCM 001 describes (the default); also on the Dolby Vision page of the player information; the core string #59896
+msgctxt "#31926"
+msgid "As composed"
+msgstr "ചേർത്തതുപോലെ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Depth of HDR output, after "10 bits, YCbCr 4:2:0": what the driver said the link carries
+msgctxt "#31927"
+msgid "as the driver says"
+msgstr "ഡ്രൈവർ പറയുന്നതുപോലെ"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Depth of HDR output, after "8 bits, RGB": the user chose 8-bit RGB in the setting above
+msgctxt "#31928"
+msgid "8-bit RGB setting"
+msgstr "8-ബിറ്റ് RGB ക്രമീകരണം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Depth of HDR output, after "8 bits, RGB": the link to the display carries no more
+msgctxt "#31929"
+msgid "all the link carries"
+msgstr "ലിങ്ക് വഹിക്കുന്നതെല്ലാം"
+
+#: /xml/Variables.xml
+#. The enhancement layer of a MEL stream, which is not decoded: its RPUs say that it carries no residual
+msgctxt "#31930"
+msgid "not decoded"
+msgstr "ഡീകോഡ് ചെയ്തിട്ടില്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the refresh rate is not adjusted to the video and stays at one that native output does not go to
+msgctxt "#31931"
+msgid "the refresh rate is fixed outside 24 to 60 Hz"
+msgstr "റിഫ്രഷ് റേറ്റ് 24 മുതൽ 60 Hz-ന് പുറത്ത് നിശ്ചയിച്ചിരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the display asks for the older signalling of Dolby Vision (HDMI 1.4b), it is turned on in the settings, and the kernel or module of the output cannot send it
+msgctxt "#31932"
+msgid "the driver cannot send the HDMI 1.4b signalling"
+msgstr "ഡ്രൈവറിന് HDMI 1.4b സിഗ്നലിങ് അയയ്ക്കാനാകില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the output has 3840x2160 modes, but none at the refresh rate in use (an HDMI port of 300 MHz reaches 30 Hz at 3840x2160); Dolby Vision does not change the refresh rate
+msgctxt "#31933"
+msgid "this output has no 3840x2160 mode at this rate"
+msgstr "ഈ ഔട്ട്പുട്ടിന് ഈ റേറ്റിൽ 3840x2160 മോഡ് ഇല്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the graphics driver does not offer something that native output needs on this output (a property of the connector, or another plane is in use); the log says what
+msgctxt "#31934"
+msgid "the driver lacks something DV needs (see log)"
+msgstr "DV-ക്ക് വേണ്ട എന്തോ ഡ്രൈവറിൽ ഇല്ല (ലോഗ് കാണുക)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the kernel or module of the output has no Dolby Vision Low-Latency
+msgctxt "#31935"
+msgid "the output driver cannot send DV Low-Latency"
+msgstr "ഔട്ട്പുട്ട് ഡ്രൈവറിന് DV Low-Latency അയയ്ക്കാനാകില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the TV input offers Dolby Vision Low-Latency only, and the setting for it is off
+msgctxt "#31936"
+msgid "DV Low-Latency only, turned off in the settings"
+msgstr "DV Low-Latency മാത്രം, ക്രമീകരണങ്ങളിൽ ഓഫ് ചെയ്തിരിക്കുന്നു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. How the signal is sent, on the Dolby Vision page of the player information: Dolby Vision Low-Latency, the picture mapped to the display by LibreELEC Hades
+msgctxt "#31937"
+msgid "Low-Latency, mapped by Hades (4:2:2, 12 bits)"
+msgstr "Low-Latency, Hades മാപ്പ് ചെയ്തത് (4:2:2, 12 ബിറ്റ്)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the video is decoded by the processor because VAAPI could not decode it
+msgctxt "#31938"
+msgid "decoded by the processor (VAAPI could not)"
+msgstr "പ്രോസസർ ഡീകോഡ് ചെയ്തു (VAAPI-ക്ക് കഴിഞ്ഞില്ല)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: VAAPI is on, and off for the codec of the video (HEVC, AV1, H.264) in the settings
+msgctxt "#31939"
+msgid "VAAPI is off for its codec in the settings"
+msgstr "ക്രമീകരണങ്ങളിൽ അതിന്റെ കോഡെക്കിന് VAAPI ഓഫ് ആണ്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the Dolby Vision video is decoded by the processor because VAAPI is off in the settings (Player > Videos)
+msgctxt "#31940"
+msgid "VAAPI is off in the settings"
+msgstr "ക്രമീകരണങ്ങളിൽ VAAPI ഓഫ് ആണ്"
+
+#: system/settings/settings.xml
+#. Hades, value of setting "videoscreen.hadesdvcomposer"; the core string #59976
+msgctxt "#31941"
+msgid "libplacebo's reshaping"
+msgstr "libplacebo-വിന്റെ റീഷേപ്പിങ്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page: the output offers no 3840x2160 mode at 24 to 60 Hz
+msgctxt "#31942"
+msgid "this output has no 3840x2160 mode at 24 to 60 Hz"
+msgstr "ഈ ഔട്ട്പുട്ടിന് 24 മുതൽ 60 Hz-ൽ 3840x2160 മോഡ് ഇല്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page: the graphics driver refused native output for what Kodi asked; the kernel log says why
+msgctxt "#31943"
+msgid "refused by the driver (see the kernel log)"
+msgstr "ഡ്രൈവർ നിരസിച്ചു (കെർണൽ ലോഗ് കാണുക)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page: the graphics driver does not take the Dolby Vision block of the TV's EDID
+msgctxt "#31944"
+msgid "the graphics driver rejects this TV's DV block"
+msgstr "ഗ്രാഫിക്സ് ഡ്രൈവർ ഈ TV-യുടെ DV ബ്ലോക്ക് നിരസിക്കുന്നു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page: the HDMI link (port, cable, adapter or TV input) cannot carry the mode in RGB at 8 bits
+msgctxt "#31945"
+msgid "the link cannot carry this mode in 8-bit RGB"
+msgstr "ലിങ്കിന് ഈ മോഡ് 8-ബിറ്റ് RGB-യിൽ വഹിക്കാനാകില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page: the HDMI link runs in FRL mode, and native Dolby Vision needs TMDS
+msgctxt "#31946"
+msgid "the HDMI link runs in FRL mode; it needs TMDS"
+msgstr "HDMI ലിങ്ക് FRL മോഡിൽ ഓടുന്നു; TMDS വേണം"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page: the graphics driver drives the TV as DVI or the TV takes no HDMI InfoFrames
+msgctxt "#31947"
+msgid "the TV is driven as DVI (no HDMI InfoFrames)"
+msgstr "TV DVI ആയി പ്രവർത്തിപ്പിക്കുന്നു (HDMI InfoFrame ഇല്ല)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the TV is on a DisplayPort output (an LSPCON on the board, or a DisplayPort or USB-C adapter), not a native HDMI one
+msgctxt "#31948"
+msgid "the TV is on a DisplayPort output or converter"
+msgstr "TV ഒരു DisplayPort ഔട്ട്പുട്ടിലോ കൺവെർട്ടറിലോ ആണ്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the base layer of the stream is in HLG (profile 8.4), and the RPU of its pictures does not declare its HDR picture in PQ (SMPTE ST 2084), which is the only one over an HLG base layer that the bridge composes (kodi.log says what it declares); the video plays as Kodi plays HLG, from its base layer
+msgctxt "#31949"
+msgid "HLG base layer: its RPU declares no PQ picture"
+msgstr "HLG ബേസ് ലെയർ: അതിന്റെ RPU PQ ചിത്രം പ്രഖ്യാപിക്കുന്നില്ല"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: the base layer of the stream is SDR (BT.1886, profile 8.2), and its pictures could not be composed and converted to PQ as ETSI GS CCM 001 clause 5.5 says (kodi.log says why); the video goes on as Kodi plays it, from its SDR base layer
+msgctxt "#31950"
+msgid "the SDR base layer could not be composed"
+msgstr "SDR ബേസ് ലെയർ ചേർക്കാനായില്ല"
+
+#: /xml/Variables.xml
+#. Fidelity step-down row of the Dolby Vision page, after the level: where the frames with GUI elements of a profile 5 picture cannot keep up otherwise, the pixels that the GUI draws over it are converted back with a simplified rounding (at most 1 code apart, in values close to a half)
+msgctxt "#31951"
+msgid "simpler rounding under the GUI"
+msgstr "GUI-ക്ക് കീഴിൽ ലളിതമായ റൗണ്ടിങ്"
+
+#: /xml/Variables.xml
+#. Output depth: the driver chooses the bits per colour, and does not report them
+msgctxt "#31952"
+msgid "the driver chooses"
+msgstr "ഡ്രൈവർ തിരഞ്ഞെടുക്കുന്നു"
+
+#: /xml/Variables.xml
+#. Output depth: before the most bits that the driver may choose (up to 10 bits)
+msgctxt "#31953"
+msgid "up to"
+msgstr "പരമാവധി"
+
+#: /xml/Variables.xml
+#. Output depth: exactly that many bits (nvidia-drm with max bpc below 10)
+msgctxt "#31954"
+msgid "fixed"
+msgstr "സ്ഥിരം"
+
+#: /xml/Variables.xml
+#. Fidelity step-down: before its number (level 2)
+msgctxt "#31955"
+msgid "level"
+msgstr "ലെവൽ"
+
+#: /xml/Variables.xml
+#. Fidelity step-down level 0: the picture is drawn faithfully
+msgctxt "#31956"
+msgid "none (faithful)"
+msgstr "ഇല്ല (വിശ്വസ്തം)"
+
+#: /xml/Variables.xml
+#. Layers: the FEL enhancement layer is being resynchronized (short form of #51680)
+msgctxt "#31957"
+msgid "FEL resynchronizing"
+msgstr "FEL വീണ്ടും സമന്വയിപ്പിക്കുന്നു"
+
+#: /xml/Variables.xml
+#. The audio output is sent a bitstream that Kodi encoded from the decoded audio
+msgctxt "#31958"
+msgid "re-encoded"
+msgstr "വീണ്ടും എൻകോഡ് ചെയ്തു"
+
+#: /xml/Variables.xml
+#. Primaries row: the mastering primaries are not P3-D65, BT.2020 or BT.709
+msgctxt "#31959"
+msgid "other"
+msgstr "മറ്റുള്ളവ"
+
+#: /xml/Variables.xml
+#. A value that is not known
+msgctxt "#31960"
+msgid "not known"
+msgstr "അറിയില്ല"
+
+#: /xml/Variables.xml
+#. None (of trims, of blocks held back, of audio)
+msgctxt "#31961"
+msgid "none"
+msgstr "ഇല്ല"
+
+#: /xml/Variables.xml
+#. A value that the metadata leaves unspecified (0)
+msgctxt "#31962"
+msgid "not given"
+msgstr "നൽകിയിട്ടില്ല"
+
+#: /xml/Variables.xml
+#. A framebuffer of 16-bit floating-point RGB
+msgctxt "#31963"
+msgid "RGB 16-bit float"
+msgstr "RGB 16-ബിറ്റ് ഫ്ലോട്ട്"
+
+#: /xml/Variables.xml
+#. The video is scanned out on a plane of its own, not in the framebuffer of the interface
+msgctxt "#31964"
+msgid "video on a plane of its own"
+msgstr "സ്വന്തം പ്ലെയിനിൽ വീഡിയോ"
+
+#: /xml/Variables.xml
+#. Colorimetry: the default one, which the display takes from the mode (BT.709 for HD, BT.601 for SD)
+msgctxt "#31965"
+msgid "default (by the mode)"
+msgstr "സ്ഥിരം (മോഡ് അനുസരിച്ച്)"
+
+#: /xml/Variables.xml
+#. PCM samples in floating point
+msgctxt "#31966"
+msgid "float"
+msgstr "ഫ്ലോട്ട്"
+
+#: /xml/Variables.xml
+#. There is no audio output
+msgctxt "#31967"
+msgid "no audio output"
+msgstr "ഓഡിയോ ഔട്ട്പുട്ട് ഇല്ല"
+
+#: /xml/Variables.xml
+#. The audio output is sent PCM, decoded from the source
+msgctxt "#31968"
+msgid "PCM, decoded"
+msgstr "PCM, ഡീകോഡ് ചെയ്തത്"
+
+#: /xml/Variables.xml
+#. The audio output is sent the bitstream of the source, undecoded
+msgctxt "#31969"
+msgid "passthrough"
+msgstr "പാസ്ത്രൂ"
+
+#: /xml/Variables.xml
+#. Fidelity step-down row of the overview of the player information, after the level of the frames without GUI elements: the level that the frames with GUI elements over the picture are drawn at where they cannot keep up at that one (shown while GUI elements are over the picture), as in "level 0 · 2 with GUI"
+msgctxt "#31970"
+msgid "with GUI"
+msgstr "GUI ഉള്ളത്"
+
+#: xbmc/video/dialogs/GUIDialogVideoSettings.cpp
+#. Video settings of the player: label and heading of the choice of the output of the Dolby Vision video that plays, for that video only (core #59820)
+msgctxt "#31971"
+msgid "Dolby Vision output (this video)"
+msgstr "Dolby Vision ഔട്ട്പുട്ട് (ഈ വീഡിയോ)"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: another output was chosen for this video in its video settings
+msgctxt "#31972"
+msgid "another output was chosen for this video"
+msgstr "ഈ വീഡിയോയ്ക്ക് മറ്റൊരു ഔട്ട്പുട്ട് തിരഞ്ഞെടുത്തു"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: native output is turned off in the settings (videoscreen.hadesdvnative)
+msgctxt "#31973"
+msgid "turned off in the settings"
+msgstr "ക്രമീകരണങ്ങളിൽ ഓഫ് ചെയ്തിരിക്കുന്നു"
+
+#: /xml/Variables.xml
+#. The frame was rebuilt into a full-precision picture, then packed for HDMI
+msgctxt "#31974"
+msgid "composed"
+msgstr "ചേർത്തത്"
+
+#: /xml/Variables.xml
+#. The frame was rebuilt and packed for HDMI in one pass
+msgctxt "#31975"
+msgid "direct"
+msgstr "നേരിട്ട്"
+
+#: addons/skin.estuary/xml/SettingsSystemInfo.xml
+#. What this build is, and whose product it is not (core #59959)
+msgctxt "#31976"
+msgid "LibreELEC Hades is a modified build of LibreELEC and of the Kodi® media centre. It is not supplied by, endorsed by or a product of the XBMC Foundation, Team Kodi or Team LibreELEC, and they give no support for it: please ask for help where this build is published, not in their forums. Kodi is a registered trademark of the XBMC Foundation.[CR][CR]It is built entirely on their work. To support them: kodi.tv/donate and libreelec.tv"
+msgstr "LibreELEC Hades എന്നത് LibreELEC-ന്റെയും Kodi® മീഡിയ സെന്ററിന്റെയും മാറ്റം വരുത്തിയ ഒരു ബിൽഡാണ്. ഇത് XBMC ഫൗണ്ടേഷൻ, Team Kodi, Team LibreELEC എന്നിവ നൽകുന്നതോ അംഗീകരിച്ചതോ അവരുടെ ഉൽപ്പന്നമോ അല്ല, അവർ ഇതിന് പിന്തുണ നൽകുന്നുമില്ല: ദയവായി ഈ ബിൽഡ് പ്രസിദ്ധീകരിച്ചിടത്ത് സഹായം ചോദിക്കുക, അവരുടെ ഫോറങ്ങളിലല്ല. Kodi XBMC ഫൗണ്ടേഷന്റെ രജിസ്റ്റർ ചെയ്ത വ്യാപാരമുദ്രയാണ്.[CR][CR]ഇത് പൂർണ്ണമായും അവരുടെ പ്രവർത്തനത്തിൽ നിർമ്മിച്ചതാണ്. അവരെ പിന്തുണയ്ക്കാൻ: kodi.tv/donate, libreelec.tv"
+
+#: addons/skin.estuary/xml/SettingsSystemInfo.xml
+#. Name of the page of the system information that says what this build is (core #59958)
+msgctxt "#31977"
+msgid "About this build"
+msgstr "ഈ ബിൽഡിനെക്കുറിച്ച്"
+
+#: addons/skin.estuary/xml/Variables.xml
+#. Reason on the Dolby Vision page of the player information: a view setting keeps the picture on the ordinary output
+msgctxt "#31978"
+msgid "the view settings (zoom, stretch or shift)"
+msgstr "കാഴ്ച ക്രമീകരണങ്ങൾ (സൂം, വലിച്ചുനീട്ടൽ അല്ലെങ്കിൽ നീക്കൽ)"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the TV EDID could not be read when the video started
+msgctxt "#31979"
+msgid "EDID not readable; tried with the next video"
+msgstr "EDID വായിക്കാനായില്ല; അടുത്ത വീഡിയോയിൽ ശ്രമിച്ചു"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the TV's Dolby Vision block is not read (invalid EDID block, or several)
+msgctxt "#31980"
+msgid "the TV's Dolby Vision data is not valid"
+msgstr "TV-യുടെ Dolby Vision ഡാറ്റ സാധുവല്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. The TV has a Dolby Vision block that is not read (invalid EDID block, or several)
+msgctxt "#31981"
+msgid "Dolby Vision, data not valid"
+msgstr "Dolby Vision, ഡാറ്റ സാധുവല്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the display offers Dolby Vision at 2160p up to 30 Hz, the output mode is faster
+msgctxt "#31982"
+msgid "the display takes it at 2160p up to 30 Hz only"
+msgstr "ഡിസ്പ്ലേ ഇത് 2160p-ൽ 30 Hz വരെ മാത്രമേ സ്വീകരിക്കൂ"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the display offers Dolby Vision only with the older signalling, which is not sent
+msgctxt "#31983"
+msgid "older DV signalling (HDMI 1.4b), not sent"
+msgstr "പഴയ DV സിഗ്നലിങ് (HDMI 1.4b), അയച്ചില്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. The TV offers Dolby Vision Standard only with the older signalling (the HDMI 1.4b vendor InfoFrame)
+msgctxt "#31984"
+msgid "DV Standard, HDMI 1.4b signalling"
+msgstr "DV Standard, HDMI 1.4b സിഗ്നലിങ്"
+
+#: /xml/Variables.xml
+#. Help text of the OSD button that opens the player information
+msgctxt "#31985"
+msgid "Player process info"
+msgstr "പ്ലെയർ പ്രോസസ് വിവരങ്ങൾ"
+
+#: /xml/Variables.xml
+#. The FEL enhancement layer is being resynchronized; the picture is drawn without its residual
+msgctxt "#31986"
+msgid "enhancement layer resynchronizing"
+msgstr "എൻഹാൻസ്മെന്റ് ലെയർ വീണ്ടും സമന്വയിപ്പിക്കുന്നു"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Frames that could not be shown
+msgctxt "#31987"
+msgid "failed"
+msgstr "പരാജയപ്പെട്ടത്"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Frames shown
+msgctxt "#31988"
+msgid "frames"
+msgstr "ഫ്രെയിമുകൾ"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Statistics of the last 10 seconds
+msgctxt "#31989"
+msgid "Last 10 s"
+msgstr "അവസാന 10 സെക്കൻഡ്"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. The TV offers no Dolby Vision
+msgctxt "#31990"
+msgid "no Dolby Vision"
+msgstr "Dolby Vision ഇല്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. The TV offers Dolby Vision, but not the Standard interface
+msgctxt "#31991"
+msgid "DV without the Standard mode"
+msgstr "Standard മോഡ് ഇല്ലാത്ത DV"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. The TV offers Dolby Vision Standard
+msgctxt "#31992"
+msgid "Dolby Vision Standard (TV-led)"
+msgstr "Dolby Vision Standard (TV നയിക്കുന്നത്)"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Dolby Vision profile
+msgctxt "#31993"
+msgid "Profile"
+msgstr "പ്രൊഫൈൽ"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: other (e.g. this stream is not eligible)
+msgctxt "#31994"
+msgid "not available for this video"
+msgstr "ഈ വീഡിയോയ്ക്ക് ലഭ്യമല്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the output mode is not 4K
+msgctxt "#31995"
+msgid "the output mode is not 3840x2160 at 24 to 60 Hz"
+msgstr "ഔട്ട്പുട്ട് മോഡ് 24 മുതൽ 60 Hz-ൽ 3840x2160 അല്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the display cannot select the RGB quantization range
+msgctxt "#31996"
+msgid "the TV cannot select the RGB range (NVIDIA)"
+msgstr "TV-ക്ക് RGB ശ്രേണി തിരഞ്ഞെടുക്കാൻ കഴിയില്ല (NVIDIA)"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the video output (driver, connector) cannot do it
+msgctxt "#31997"
+msgid "the video output does not support it"
+msgstr "വീഡിയോ ഔട്ട്പുട്ട് ഇതിനെ പിന്തുണയ്ക്കുന്നില്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: the display lacks the Standard interface
+msgctxt "#31998"
+msgid "this TV input has no Dolby Vision Standard"
+msgstr "ഈ TV ഇൻപുട്ടിൽ Dolby Vision Standard ഇല്ല"
+
+#: /xml/DialogPlayerProcessInfo.xml
+#. Reason: native output failed earlier
+msgctxt "#31999"
+msgid "failed; tried again with a later video"
+msgstr "പരാജയപ്പെട്ടു; പിന്നത്തെ വീഡിയോയിൽ വീണ്ടും ശ്രമിച്ചു"

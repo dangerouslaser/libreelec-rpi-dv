@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<depth>DepthOSD</depth>
+	<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<left>40</left>
+			<top>112</top>
+			<width>1840</width>
+			<height>828</height>
+			<!-- opaque: the video under a translucent panel makes it hard to read -->
+			<control type="image">
+				<texture colordiffuse="FF16191C">colors/white.png</texture>
+			</control>
+			<include content="PlayerInfoHeading">
+				<param name="left" value="40"/>
+				<param name="title" value="Input"/>
+				<param name="primary" value="$VAR[PlayerInfoSourceFormat]"/>
+				<param name="secondary" value="$VAR[PlayerInfoInputAudio]"/>
+			</include>
+			<include content="PlayerInfoHeading">
+				<param name="left" value="640"/>
+				<param name="title" value="Processing"/>
+				<param name="primary" value="$VAR[PlayerInfoProcessing]"/>
+				<param name="secondary" value="$VAR[PlayerInfoProcessingDetail]"/>
+			</include>
+			<include content="PlayerInfoHeading">
+				<param name="left" value="1240"/>
+				<param name="title" value="Output"/>
+				<param name="primary" value="$VAR[PlayerInfoOutput]"/>
+				<param name="secondary" value="$VAR[PlayerInfoOutputAudio]"/>
+			</include>
+			<control type="grouplist">
+				<left>40</left>
+				<top>146</top>
+				<width>560</width>
+				<height>584</height>
+				<itemgap>0</itemgap>
+				<include>PlayerInfoInput</include>
+			</control>
+			<control type="grouplist">
+				<left>640</left>
+				<top>146</top>
+				<width>560</width>
+				<height>584</height>
+				<itemgap>0</itemgap>
+				<include>PlayerInfoProcessingRows</include>
+			</control>
+			<control type="grouplist">
+				<left>1240</left>
+				<top>146</top>
+				<width>560</width>
+				<height>584</height>
+				<itemgap>0</itemgap>
+				<include>PlayerInfoOutputRows</include>
+			</control>
+			<control type="image">
+				<left>24</left>
+				<top>736</top>
+				<width>1792</width>
+				<height>76</height>
+				<texture colordiffuse="FF1E2428">colors/white.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>48</left>
+				<top>744</top>
+				<width>1760</width>
+				<height>60</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<include content="PlayerInfoMeter">
+					<param name="label" value="Engine GPU"/>
+					<param name="value" value="$INFO[Window(playerprocessinfo).Property(Info.RenderLoad),, %]"/>
+					<param name="id" value="100"/>
+					<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.RenderLoad))"/>
+				</include>
+				<include content="PlayerInfoMeter">
+					<param name="label" value="CPU"/>
+					<param name="value" value="$INFO[Window(playerprocessinfo).Property(Info.CPU)]"/>
+					<param name="info" value="System.CPUUsage"/>
+					<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.CPU))"/>
+				</include>
+				<include content="PlayerInfoMeter">
+					<param name="label" value="Memory"/>
+					<param name="value" value="$INFO[Window(playerprocessinfo).Property(Info.Memory)]"/>
+					<param name="id" value="101"/>
+				</include>
+				<include content="PlayerInfoMeter">
+					<param name="label" value="Player cache"/>
+					<param name="value" value="$INFO[Player.CacheLevel,, %]"/>
+					<param name="info" value="Player.CacheLevel"/>
+				</include>
+				<include content="PlayerInfoMeter">
+					<param name="label" value="Drop / skip"/>
+					<param name="value" value="$VAR[PlayerInfoDroppedSkipped]"/>
+					<param name="bar" value="false"/>
+					<param name="visible" value="Player.HasVideo"/>
+				</include>
+				<include content="PlayerInfoMeter">
+					<param name="label" value="Temperature"/>
+					<param name="value" value="$INFO[System.CPUTemperature]"/>
+					<param name="bar" value="false"/>
+					<param name="visible" value="!String.IsEmpty(System.CPUTemperature)"/>
+				</include>
+			</control>
+		</control>
+	</controls>
+</window>

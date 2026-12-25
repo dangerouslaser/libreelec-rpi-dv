@@ -106,7 +106,7 @@
 # Skins to install (Estuary)
 # Space separated list is supported,
 # e.g. SKINS="Estuary"
-  SKINS="Estuary"
+  SKINS="Estuary Hades"
 
 # Default Skin (Estuary)
   SKIN_DEFAULT="Estuary"

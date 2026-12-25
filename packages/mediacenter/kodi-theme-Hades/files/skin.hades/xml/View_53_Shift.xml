@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="View_53_Shift">
+		<control type="group">
+			<visible>Control.IsVisible(53)</visible>
+			<include>OpenClose_Right</include>
+			<include>Visible_Right</include>
+			<control type="fixedlist" id="53">
+				<animation effect="slide" end="-650,0" time="0" condition="Container.Content(images) | Container.Content(videos) | Container.Content(mixed) | Container.Content(favourites) | [Container.Content(musicvideos) + !Skin.HasSetting(show_musicvideoposter)]">Conditional</animation>
+				<focusposition>2</focusposition>
+				<movement>0</movement>
+				<left>10</left>
+				<top>150</top>
+				<width>3200</width>
+				<height>620</height>
+				<orientation>horizontal</orientation>
+				<onleft>53</onleft>
+				<onright condition="$EXP[hades_empty_files]">9702</onright>
+				<onright>53</onright>
+				<onup>9000</onup>
+				<ondown condition="$EXP[hades_empty_files]">9702</ondown>
+				<ondown>5199</ondown>
+				<viewtype label="31100">icon</viewtype>
+				<preloaditems>1</preloaditems>
+				<pagecontrol>5199</pagecontrol>
+				<scrolltime tween="cubic" easing="out">220</scrolltime>
+				<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(musicvideos) | Container.Content(artists) | Container.Content(albums) | Container.Content(mixed) | Container.Content(images) | Container.Content(videos) | Container.Content(games) | Container.Content(favourites) | $EXP[videoasset_true]</visible>
+				<itemlayout width="380" condition="Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | $EXP[videoasset_true] | [Container.Content(musicvideos) + Skin.HasSetting(show_musicvideoposter)]">
+					<control type="group">
+						<left>36</left>
+						<top>45</top>
+						<include content="HadesCard">
+							<param name="list_id" value="53" />
+							<param name="width" value="280" />
+							<param name="height" value="420" />
+							<param name="mask" value="hades/mask-poster.png" />
+							<param name="art" value="$VAR[HadesPosterVar]" />
+							<param name="glyph" value="true" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="380" condition="Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(games) | $EXP[videoasset_true] | [Container.Content(musicvideos) + Skin.HasSetting(show_musicvideoposter)]">
+					<control type="group">
+						<left>6</left>
+						<top>0</top>
+						<include content="HadesCard">
+							<param name="list_id" value="53" />
+							<param name="width" value="340" />
+							<param name="height" value="510" />
+							<param name="mask" value="hades/mask-poster.png" />
+							<param name="art" value="$VAR[HadesPosterVar]" />
+							<param name="glyph" value="true" />
+							<param name="focused" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+				<itemlayout width="380" condition="Container.Content(artists) | Container.Content(albums)">
+					<control type="group">
+						<left>31</left>
+						<top>110</top>
+						<include content="HadesCard">
+							<param name="list_id" value="53" />
+							<param name="width" value="290" />
+							<param name="height" value="290" />
+							<param name="mask" value="hades/mask-square.png" />
+							<param name="art" value="$VAR[HadesWallArtVar]" />
+							<param name="glyph" value="true" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="380" condition="Container.Content(artists) | Container.Content(albums)">
+					<control type="group">
+						<left>-4</left>
+						<top>75</top>
+						<include content="HadesCard">
+							<param name="list_id" value="53" />
+							<param name="width" value="360" />
+							<param name="height" value="360" />
+							<param name="mask" value="hades/mask-square.png" />
+							<param name="art" value="$VAR[HadesWallArtVar]" />
+							<param name="glyph" value="true" />
+							<param name="focused" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+				<itemlayout width="640" condition="Container.Content(images) | Container.Content(videos) | Container.Content(mixed) | Container.Content(favourites) | [Container.Content(musicvideos) + !Skin.HasSetting(show_musicvideoposter)]">
+					<control type="group">
+						<left>66</left>
+						<top>95</top>
+						<include content="HadesCard">
+							<param name="list_id" value="53" />
+							<param name="width" value="480" />
+							<param name="height" value="320" />
+							<param name="mask" value="hades/mask-photo.png" />
+							<param name="art" value="$VAR[HadesWallArtVar]" />
+							<param name="glyph" value="true" />
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="640" condition="Container.Content(images) | Container.Content(videos) | Container.Content(mixed) | Container.Content(favourites) | [Container.Content(musicvideos) + !Skin.HasSetting(show_musicvideoposter)]">
+					<control type="group">
+						<left>0</left>
+						<top>51</top>
+						<include content="HadesCard">
+							<param name="list_id" value="53" />
+							<param name="width" value="612" />
+							<param name="height" value="408" />
+							<param name="mask" value="hades/mask-photo.png" />
+							<param name="art" value="$VAR[HadesWallArtVar]" />
+							<param name="glyph" value="true" />
+							<param name="focused" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+			</control>
+			<include content="HadesShowcase">
+				<param name="left" value="360" />
+				<param name="top" value="734" />
+				<param name="width" value="1200" />
+				<param name="align" value="center" />
+				<param name="lines" value="76" />
+			</include>
+		</control>
+	</include>
+</includes>

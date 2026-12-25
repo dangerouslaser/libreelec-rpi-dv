@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Player information: Input (what the file carries), Processing (what is done with it)
+	     and Output (what leaves the box). The video renderer's rows are window properties. -->
+	<variable name="PlayerInfoSourceFormat">
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">HDR10+</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">HDR10</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">HLG</value>
+		<value condition="Player.HasVideo">SDR</value>
+		<value>$VAR[AudioCodecVar]</value>
+	</variable>
+	<variable name="PlayerInfoInputAudio">
+		<value condition="Player.HasVideo + Integer.IsGreater(VideoPlayer.AudioStreamCount,0)">$VAR[AudioCodecVar]$VAR[AudioChannelsVar, · ]</value>
+		<value condition="Player.HasVideo">No audio</value>
+	</variable>
+	<variable name="PlayerInfoProcessing">
+		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))">[COLOR button_focus]Dolby Vision engine[/COLOR]</value>
+		<value condition="Player.HasVideo">Kodi playback</value>
+		<value>Audio playback</value>
+	</variable>
+	<variable name="PlayerInfoProcessingDetail">
+		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))">$INFO[Window(playerprocessinfo).Property(Info.Engine)] · TV-led</value>
+		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(Info.Signal))">The decoded picture on the video plane</value>
+		<value>$INFO[Player.Process(videodecoder)]</value>
+	</variable>
+	<variable name="PlayerInfoOutput">
+		<value condition="String.IsEqual(Window(playerprocessinfo).Property(Info.Signal),Dolby Vision)">Dolby Vision · TV-led</value>
+		<value condition="!String.IsEmpty(Window(playerprocessinfo).Property(Info.Signal))">$INFO[Window(playerprocessinfo).Property(Info.Signal)]</value>
+		<value condition="Player.HasVideo">$INFO[System.ScreenResolution]</value>
+	</variable>
+	<variable name="PlayerInfoOutputAudio">
+		<value condition="Player.HasVideo + !Integer.IsGreater(VideoPlayer.AudioStreamCount,0)">No audio</value>
+		<value condition="String.StartsWith(Player.Process(audiodecoder),pt-)">Passthrough$INFO[Player.Process(audiochannels), · ]</value>
+		<value>PCM decoded$INFO[Player.Process(audiochannels), · ]</value>
+	</variable>
+	<variable name="PlayerInfoDroppedSkipped">
+		<value condition="String.IsEqual(Window(playerprocessinfo).Property(Info.DroppedSkipped),0 / 0)">$INFO[Window(playerprocessinfo).Property(Info.DroppedSkipped)]</value>
+		<value>[COLOR FFF2C46D]$INFO[Window(playerprocessinfo).Property(Info.DroppedSkipped)][/COLOR]</value>
+	</variable>
+
+	<include name="PlayerInfoHeading">
+		<param name="left"/>
+		<param name="title"/>
+		<param name="primary"/>
+		<param name="secondary"/>
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>24</top>
+				<width>560</width>
+				<height>124</height>
+				<control type="label">
+					<height>50</height>
+					<aligny>center</aligny>
+					<font>font37</font>
+					<textcolor>white</textcolor>
+					<label>$PARAM[title]</label>
+				</control>
+				<control type="label">
+					<top>52</top>
+					<height>32</height>
+					<font>font27</font>
+					<textcolor>FFEEF2F3</textcolor>
+					<label>$PARAM[primary]</label>
+				</control>
+				<control type="label">
+					<top>84</top>
+					<height>32</height>
+					<font>font27</font>
+					<textcolor>FF8C989E</textcolor>
+					<label>$PARAM[secondary]</label>
+				</control>
+				<control type="image">
+					<top>122</top>
+					<height>2</height>
+					<texture colordiffuse="FF2C3134">colors/white.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="PlayerInfoSection">
+		<param name="label"/>
+		<param name="visible" default="true"/>
+		<definition>
+			<control type="group">
+				<height>40</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<top>12</top>
+					<height>26</height>
+					<aligny>center</aligny>
+					<font>font_flag</font>
+					<textcolor>FFA3AFB4</textcolor>
+					<label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="PlayerInfoRow">
+		<param name="label"/>
+		<param name="value"/>
+		<param name="visible" default="true"/>
+		<definition>
+			<control type="group">
+				<height>30</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<width>250</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>font12</font>
+					<textcolor>FF7D898F</textcolor>
+					<label>$PARAM[label]</label>
+				</control>
+				<control type="label">
+					<left>170</left>
+					<width>390</width>
+					<height>30</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>font12</font>
+					<textcolor>FFEEF2F3</textcolor>
+					<label>$PARAM[value]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- A row of a renderer property, shown when it is set -->
+	<include name="PlayerInfoPropertyRow">
+		<param name="label"/>
+		<param name="property"/>
+		<param name="visible" default="true"/>
+		<definition>
+			<include content="PlayerInfoRow">
+				<param name="label" value="$PARAM[label]"/>
+				<param name="value" value="$INFO[Window(playerprocessinfo).Property($PARAM[property])]"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property($PARAM[property])) + $PARAM[visible]"/>
+			</include>
+		</definition>
+	</include>
+	<!-- The Dolby Vision levels in the RPU: "L1 L2 L5", where "L1 " or a trailing "L1" is level 1,
+	     never L10 or L11 -->
+	<include name="PlayerInfoChip">
+		<param name="level"/>
+		<param name="width" default="44"/>
+		<definition>
+			<control type="group">
+				<width>$PARAM[width]</width>
+				<height>32</height>
+				<visible>String.Contains(Window(playerprocessinfo).Property(Info.DV.Levels),"$PARAM[level] ") | String.EndsWith(Window(playerprocessinfo).Property(Info.DV.Levels),$PARAM[level])</visible>
+				<control type="image">
+					<texture colordiffuse="FF2E3539">colors/white.png</texture>
+				</control>
+				<control type="label">
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font_flag</font>
+					<textcolor>FFE6ECEE</textcolor>
+					<label>$PARAM[level]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="PlayerInfoMeter">
+		<param name="label"/>
+		<param name="value"/>
+		<param name="id" default=""/>
+		<param name="info" default=""/>
+		<param name="bar" default="true"/>
+		<param name="visible" default="true"/>
+		<definition>
+			<control type="group">
+				<width>292</width>
+				<height>60</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<width>270</width>
+					<height>22</height>
+					<font>font_flag</font>
+					<textcolor>FF7D8A90</textcolor>
+					<label>[UPPERCASE]$PARAM[label][/UPPERCASE]</label>
+				</control>
+				<control type="label">
+					<top>22</top>
+					<width>270</width>
+					<height>38</height>
+					<aligny>center</aligny>
+					<font>font30_title</font>
+					<textcolor>white</textcolor>
+					<label>$PARAM[value]</label>
+				</control>
+				<control type="progress" id="$PARAM[id]">
+					<left>110</left>
+					<top>40</top>
+					<width>150</width>
+					<height>4</height>
+					<info>$PARAM[info]</info>
+					<texturebg colordiffuse="FF353B3F">colors/white.png</texturebg>
+					<lefttexture/>
+					<midtexture colordiffuse="FFC6CED2">colors/white.png</midtexture>
+					<righttexture/>
+					<overlaytexture/>
+					<visible>$PARAM[bar]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="PlayerInfoInput">
+		<definition>
+			<include content="PlayerInfoSection">
+				<param name="label" value="Video"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Stream"/>
+				<param name="value" value="$INFO[Window(playerprocessinfo).Property(Info.Size)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps), / , fps]"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Codec / decoder"/>
+				<param name="value" value="$VAR[VideoCodecVar]$INFO[Player.Process(videodecoder), / ]"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Pixel format"/>
+				<param name="property" value="Info.PixelFormat"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Colour"/>
+				<param name="property" value="Info.Colour"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Aspect ratio"/>
+				<param name="value" value="$INFO[Player.Process(videodar)]"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Bitrate"/>
+				<param name="value" value="$INFO[Player.Process(videolivebitrate)]"/>
+				<param name="visible" value="Player.HasVideo + !String.IsEmpty(Player.Process(videolivebitrate))"/>
+			</include>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="Audio"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Format"/>
+				<param name="value" value="$VAR[AudioCodecVar]$INFO[Player.Process(audiochannels), · ]"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Sample rate"/>
+				<param name="value" value="$INFO[Player.Process(audiosamplerate),, Hz]$INFO[Player.Process(audiobitspersample), · , bit]"/>
+				<param name="visible" value="Integer.IsGreater(Player.Process(audiosamplerate),0)"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Bitrate"/>
+				<param name="value" value="$INFO[Player.Process(audiolivebitrate)]"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Language"/>
+				<param name="value" value="$INFO[VideoPlayer.AudioLanguage]"/>
+				<param name="visible" value="Player.HasVideo + !String.IsEmpty(VideoPlayer.AudioLanguage)"/>
+			</include>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="Dolby Vision"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.DV.Profile))"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Profile / level"/>
+				<param name="value" value="$INFO[Window(playerprocessinfo).Property(Info.DV.Profile)]$INFO[Window(playerprocessinfo).Property(Info.DV.Level), / ]"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.DV.Profile))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Version"/>
+				<param name="property" value="Info.DV.CM"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Layers"/>
+				<param name="property" value="Info.DV.Layers"/>
+			</include>
+			<include content="PlayerInfoSection">
+				<param name="label" value="RPU metadata"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.DV.Levels))"/>
+			</include>
+			<control type="grouplist">
+				<height>32</height>
+				<orientation>horizontal</orientation>
+				<itemgap>6</itemgap>
+				<visible>!String.IsEmpty(Window(playerprocessinfo).Property(Info.DV.Levels))</visible>
+				<include content="PlayerInfoChip"><param name="level" value="L1"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L2"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L3"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L4"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L5"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L6"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L8"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L9"/><param name="width" value="40"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L10"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L11"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L254"/><param name="width" value="54"/></include>
+				<include content="PlayerInfoChip"><param name="level" value="L255"/><param name="width" value="54"/></include>
+			</control>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="Live TV"/>
+				<param name="visible" value="VideoPlayer.Content(LiveTV)"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="$LOCALIZE[19099]"/>
+				<param name="value" value="$INFO[PVR.ActStreamServiceName]"/>
+				<param name="visible" value="VideoPlayer.Content(LiveTV) + !String.IsEmpty(PVR.ActStreamServiceName)"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="$LOCALIZE[19012]"/>
+				<param name="value" value="$INFO[PVR.ActStreamClient]"/>
+				<param name="visible" value="VideoPlayer.Content(LiveTV) + !String.IsEmpty(PVR.ActStreamClient)"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="$LOCALIZE[19008] / $LOCALIZE[19009]"/>
+				<param name="value" value="$INFO[PVR.ActStreamSignal]$INFO[PVR.ActStreamSNR, / ]"/>
+				<param name="visible" value="VideoPlayer.Content(LiveTV) + !String.IsEmpty(PVR.ActStreamSignal)"/>
+			</include>
+		</definition>
+	</include>
+
+	<include name="PlayerInfoProcessingRows">
+		<definition>
+			<include content="PlayerInfoSection">
+				<param name="label" value="Rendering"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Dolby Vision engine"/>
+				<param name="value" value="Not active"/>
+				<param name="visible" value="Player.HasVideo + String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Decoded surface"/>
+				<param name="value" value="$INFO[Player.Process(pixformat)]"/>
+				<param name="visible" value="Player.HasVideo + !String.IsEmpty(Player.Process(pixformat)) + String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Deinterlacing"/>
+				<param name="value" value="$INFO[Player.Process(deintmethod)]"/>
+				<param name="visible" value="String.IsEqual(Player.Process(videoscantype),i) + !String.IsEmpty(Player.Process(deintmethod))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Reconstruction"/>
+				<param name="property" value="Info.Reconstruction"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Chroma mapping"/>
+				<param name="property" value="Info.ChromaMapping"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Filters"/>
+				<param name="property" value="Info.Filters"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="GPU per picture"/>
+				<param name="property" value="Info.GPU"/>
+			</include>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="Source metadata"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.Mastering)) | !String.IsEmpty(Window(playerprocessinfo).Property(Info.LightLevel)) | !String.IsEmpty(Window(playerprocessinfo).Property(Info.DV.Levels))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Mastering max / min"/>
+				<param name="property" value="Info.Mastering"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="MaxCLL / MaxFALL"/>
+				<param name="property" value="Info.LightLevel"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L1 min / max / avg"/>
+				<param name="property" value="Info.DV.L1"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L2 trim targets"/>
+				<param name="property" value="Info.DV.L2"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L3 offsets"/>
+				<param name="property" value="Info.DV.L3"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L4 anchor / power"/>
+				<param name="property" value="Info.DV.L4"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L5 L / R / T / B"/>
+				<param name="property" value="Info.DV.L5"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L6 max / min"/>
+				<param name="property" value="Info.DV.L6"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L6 MaxCLL / MaxFALL"/>
+				<param name="property" value="Info.DV.L6Light"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L8 trim targets"/>
+				<param name="property" value="Info.DV.L8"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L9 source primaries"/>
+				<param name="property" value="Info.DV.L9"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L10 target displays"/>
+				<param name="property" value="Info.DV.L10"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L11 content"/>
+				<param name="property" value="Info.DV.L11"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L254 mode / version"/>
+				<param name="property" value="Info.DV.L254"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="L255 mode / version"/>
+				<param name="property" value="Info.DV.L255"/>
+			</include>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="HDR10+"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.HDR10Plus.Target)) + String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Target display"/>
+				<param name="property" value="Info.HDR10Plus.Target"/>
+				<param name="visible" value="String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="MaxSCL R / G / B"/>
+				<param name="property" value="Info.HDR10Plus.MaxSCL"/>
+				<param name="visible" value="String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Average MaxRGB"/>
+				<param name="property" value="Info.HDR10Plus.Average"/>
+				<param name="visible" value="String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Bezier curve"/>
+				<param name="property" value="Info.HDR10Plus.Curve"/>
+				<param name="visible" value="String.IsEmpty(Window(playerprocessinfo).Property(Info.Engine))"/>
+			</include>
+		</definition>
+	</include>
+
+	<include name="PlayerInfoOutputRows">
+		<definition>
+			<include content="PlayerInfoSection">
+				<param name="label" value="Video"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Display output"/>
+				<param name="value" value="$INFO[Window(playerprocessinfo).Property(Info.Display)]"/>
+				<param name="visible" value="!String.IsEmpty(Window(playerprocessinfo).Property(Info.Display))"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Display output"/>
+				<param name="value" value="$INFO[System.ScreenResolution]"/>
+				<param name="visible" value="Player.HasVideo + String.IsEmpty(Window(playerprocessinfo).Property(Info.Display))"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Refresh"/>
+				<param name="property" value="Info.Refresh"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Signal"/>
+				<param name="property" value="Info.Signal"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Link"/>
+				<param name="property" value="Info.Link"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Infoframe"/>
+				<param name="property" value="Info.Infoframe"/>
+			</include>
+			<include content="PlayerInfoPropertyRow">
+				<param name="label" value="Metadata sent"/>
+				<param name="property" value="Info.DV.Metadata"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Subtitles"/>
+				<param name="value" value="$VAR[SubtitleCodecVar]$INFO[VideoPlayer.SubtitlesLanguage, · ]"/>
+				<param name="visible" value="VideoPlayer.SubtitlesEnabled + VideoPlayer.HasSubtitles"/>
+			</include>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="Audio"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Transport"/>
+				<param name="value" value="$VAR[PlayerInfoOutputAudio]"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Decoder"/>
+				<param name="value" value="$INFO[Player.Process(audiodecoder)]"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+
+			<include content="PlayerInfoSection">
+				<param name="label" value="Buffers"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Video queue / data"/>
+				<param name="value" value="$INFO[Player.Process(videoqueuelevel),, %]$INFO[Player.Process(videoqueuedatalevel), / , %]"/>
+				<param name="visible" value="Player.HasVideo"/>
+			</include>
+			<include content="PlayerInfoRow">
+				<param name="label" value="Audio queue / data"/>
+				<param name="value" value="$INFO[Player.Process(audioqueuelevel),, %]$INFO[Player.Process(audioqueuedatalevel), / , %]"/>
+				<param name="visible" value="[!Player.HasVideo | Integer.IsGreater(VideoPlayer.AudioStreamCount,0)]"/>
+			</include>
+		</definition>
+	</include>
+</includes>

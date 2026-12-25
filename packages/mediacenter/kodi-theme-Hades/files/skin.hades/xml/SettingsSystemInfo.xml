@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">95</defaultcontrol>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="multiimage">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<fadetime>600</fadetime>
+			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+			<animation effect="fade" time="400">VisibleChange</animation>
+			<imagepath background="true" colordiffuse="D0FFFFFF">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
+			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1920</width>
+			<height>1080</height>
+			<control type="grouplist" id="9000">
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<onright>60</onright>
+				<control type="button" id="95">
+					<description>Button Summary Values</description>
+					<label>$LOCALIZE[20037]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="94">
+					<description>Button Storage</description>
+					<label>$LOCALIZE[13277]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="96">
+					<description>Button Network</description>
+					<label>$LOCALIZE[13279]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="97">
+					<description>Button Video</description>
+					<label>$LOCALIZE[13280]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="98">
+					<description>Button Hardware</description>
+					<label>$LOCALIZE[13281]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="99">
+					<description>Button PVR</description>
+					<label>$LOCALIZE[19191]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="100">
+					<description>Button Privacy policy</description>
+					<label>$LOCALIZE[12389]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<control type="button" id="101">
+					<description>Button "Thank you!"</description>
+					<label>$LOCALIZE[31977]</label>
+					<width>470</width>
+					<include>HadesCategory</include>
+				</control>
+				<left>68</left>
+				<top>210</top>
+				<width>470</width>
+				<height>684</height>
+			</control>
+			<control type="group">
+				<left>592</left>
+				<top>200</top>
+				<width>1232</width>
+				<height>780</height>
+				<include>OpenClose_Right</include>
+				<include content="HadesGroup">
+					<param name="height" value="520" />
+					<param name="visible" value="!Control.IsVisible(102)" />
+				</include>
+				<include content="HadesGroup">
+					<param name="visible" value="Control.IsVisible(102)" />
+				</include>
+				<control type="grouplist">
+					<orientation>vertical</orientation>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="2" />
+						<param name="value_id" value="202" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="3" />
+						<param name="value_id" value="203" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="4" />
+						<param name="value_id" value="204" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="5" />
+						<param name="value_id" value="205" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="6" />
+						<param name="value_id" value="206" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="7" />
+						<param name="value_id" value="207" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="8" />
+						<param name="value_id" value="208" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="9" />
+						<param name="value_id" value="209" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="10" />
+						<param name="value_id" value="210" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="11" />
+						<param name="value_id" value="211" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="12" />
+						<param name="value_id" value="212" />
+					</include>
+					<include content="HadesInfoLine">
+						<param name="name_id" value="13" />
+						<param name="value_id" value="213" />
+					</include>
+					<usecontrolcoords>true</usecontrolcoords>
+					<left>32</left>
+					<top>16</top>
+					<width>1168</width>
+					<height>504</height>
+				</control>
+				<control type="textbox" id="30">
+					<pagecontrol>60</pagecontrol>
+					<autoscroll delay="5000" repeat="7500" time="5000">!Control.HasFocus(60)</autoscroll>
+					<left>32</left>
+					<top>24</top>
+					<width>1168</width>
+					<height>472</height>
+					<wholelines>true</wholelines>
+					<font>HadesMeta</font>
+					<textcolor>silver</textcolor>
+				</control>
+				<control type="scrollbar" id="60">
+					<onleft>9000</onleft>
+					<onright>9000</onright>
+					<visible>Control.IsVisible(30)</visible>
+					<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
+					<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+					<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+					<left>1248</left>
+					<top>20</top>
+					<width>10</width>
+					<height>480</height>
+					<orientation>vertical</orientation>
+				</control>
+				<control type="group" id="102">
+					<description>System Info page that says what this build is (in Kodi, the page of its donations)</description>
+					<control type="textbox">
+						<left>40</left>
+						<top>250</top>
+						<width>1152</width>
+						<height>336</height>
+						<wholelines>true</wholelines>
+						<font>HadesMeta</font>
+						<label>$LOCALIZE[31976]</label>
+						<autoscroll time="2800" delay="4500" repeat="6000">true</autoscroll>
+					</control>
+					<control type="multiimage" id="103">
+						<left>40</left>
+						<top>36</top>
+						<height>190</height>
+						<imagepath>special://xbmc/media/about/</imagepath>
+						<aspectratio align="left">keep</aspectratio>
+						<timeperimage>5000</timeperimage>
+						<fadetime>1000</fadetime>
+						<randomize>false</randomize>
+					</control>
+					<control type="label">
+						<description>The build, as the system names it</description>
+						<left>40</left>
+						<top>640</top>
+						<width>1152</width>
+						<height>44</height>
+						<label>$INFO[System.OSVersionInfo]</label>
+						<font>HadesTab</font>
+						<scroll>true</scroll>
+						<textcolor>silver</textcolor>
+					</control>
+					<control type="label">
+						<description>The version of Kodi that it is made from</description>
+						<left>40</left>
+						<top>684</top>
+						<width>1152</width>
+						<height>44</height>
+						<label>$INFO[System.BuildVersion,Kodi ]</label>
+						<font>HadesTab</font>
+						<scroll>true</scroll>
+						<textcolor>silver</textcolor>
+					</control>
+					<left>0</left>
+					<top>0</top>
+					<width>1232</width>
+					<height>782</height>
+				</control>
+				<control type="group" id="104">
+					<left>0</left>
+					<top>544</top>
+					<width>1232</width>
+					<height>236</height>
+					<include content="HadesGroup">
+						<param name="width" value="604" />
+					</include>
+					<include content="HadesGroup">
+						<param name="left" value="628" />
+						<param name="width" value="604" />
+					</include>
+					<control type="label">
+						<left>32</left>
+						<top>12</top>
+						<width>540</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>grey</textcolor>
+						<label>$LOCALIZE[31030]</label>
+					</control>
+					<control type="label">
+						<left>32</left>
+						<top>42</top>
+						<width>540</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<label>$INFO[system.memory(used)] / $INFO[system.memory(total)], $INFO[system.memory(used.percent)]</label>
+					</control>
+					<control type="progress">
+						<left>32</left>
+						<top>86</top>
+						<width>540</width>
+						<height>10</height>
+						<midtexture border="5" colordiffuse="silver">hades/bar.png</midtexture>
+						<info>system.memory(used)</info>
+					</control>
+					<control type="label">
+						<left>32</left>
+						<top>106</top>
+						<width>540</width>
+						<height>36</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>grey</textcolor>
+						<label>$LOCALIZE[13271]</label>
+						<visible>System.SupportsCPUUsage</visible>
+					</control>
+					<control type="textbox">
+						<description>Each core: two lines of them. The bar is all of them together</description>
+						<left>32</left>
+						<top>138</top>
+						<width>540</width>
+						<height>72</height>
+						<font>HadesKicker</font>
+						<wholelines>true</wholelines>
+						<label>$INFO[System.CPUUsage]</label>
+						<visible>System.SupportsCPUUsage</visible>
+					</control>
+					<control type="progress">
+						<left>32</left>
+						<top>214</top>
+						<width>540</width>
+						<height>10</height>
+						<midtexture border="5" colordiffuse="silver">hades/bar.png</midtexture>
+						<info>System.CPUUsage</info>
+						<visible>System.SupportsCPUUsage</visible>
+					</control>
+					<control type="label">
+						<left>660</left>
+						<top>18</top>
+						<width>540</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesKicker</font>
+						<textcolor>grey</textcolor>
+						<label>$LOCALIZE[31031]</label>
+					</control>
+					<control type="label">
+						<left>660</left>
+						<top>66</top>
+						<width>170</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<textcolor>grey</textcolor>
+						<label>$LOCALIZE[144]</label>
+					</control>
+					<control type="label">
+						<left>836</left>
+						<top>66</top>
+						<width>364</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<label>$INFO[System.BuildVersionShort]$INFO[System.BuildVersionCode, (,)]</label>
+					</control>
+					<control type="label">
+						<left>660</left>
+						<top>114</top>
+						<width>170</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<textcolor>grey</textcolor>
+						<label>Git:</label>
+					</control>
+					<control type="label">
+						<left>836</left>
+						<top>114</top>
+						<width>364</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<label>$INFO[System.BuildVersionGit]</label>
+					</control>
+					<control type="label">
+						<left>660</left>
+						<top>162</top>
+						<width>170</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+						<textcolor>grey</textcolor>
+						<label>$LOCALIZE[174]</label>
+					</control>
+					<control type="label" id="53">
+						<left>836</left>
+						<top>162</top>
+						<width>364</width>
+						<height>44</height>
+						<aligny>center</aligny>
+						<font>HadesMeta</font>
+					</control>
+				</control>
+			</control>
+		</control>
+		<include content="TopBar">
+			<param name="breadcrumbs_label" value="$LOCALIZE[130]" />
+		</include>
+		<include>BottomBar</include>
+	</controls>
+</window>
